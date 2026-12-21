@@ -1,0 +1,6031 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "status": "candidate",
+      "scope": "creator",
+      "source": "art/generated/intro/valley.png",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/intro/prompt.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "859bd60ada00912db969fd0f5d7e0f9d6d620135aec4446abfef93e4b11fa280",
+        "recordedAt": "2026-12-15T05:16:12.508Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1672,
+      "height": 941,
+      "sha256": "92add07eb12076c8730c4b550ecc547078d2f66bff4d4b6f26d1665ecdc81b9c"
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/intro/terrain.png",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/intro/terrain.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "a33128f392dd48589c8932ad7d7f23f8fdc671867acf388feb704815c61da7ea",
+        "recordedAt": "2026-12-15T05:17:49.819Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "39a3d39e19894d2b54815b88c516e267820fc45feaefd0dd1d48e9536722290c"
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/intro/people.png",
+      "usage": "idle-and-portrait",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/intro/people.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "63bf4b684cbf1f6203ea4cce4ecffa242949aa57f76b55d9b9f402f60e5ad3bc",
+        "recordedAt": "2026-12-15T05:19:10.605Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 2172,
+      "height": 724,
+      "sha256": "a421962a93aeb11a566e98adf27020a83227bc61a7e97366a8d8bb01bb83ef89",
+      "frame": {
+        "width": 724,
+        "height": 724,
+        "anchorY": 0.985
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/male.png",
+      "usage": "animation",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "male",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/male.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "fcd2df74034df4999838f00c7a38a02c6ec27d24e1dca15db054726cc6b71e1b",
+        "recordedAt": "2026-12-15T06:07:32.488Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "1d6e127ff46bb3e6e7aa6e4a4eded33c1b38e38dea7b6952e40cd2d4adc3eabe",
+      "grid": {
+        "columns": 4,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/female.png",
+      "usage": "animation",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "female",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/female.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "68eb52634927c1a316efa1036092b1e8bc3a420d1bdd7e7694436bff1fd9d9c4",
+        "recordedAt": "2026-12-15T06:07:32.489Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "beb201af8f7d841b4b6092020795a2b07ea35cc6dba7e3894dd73249b5eefb47",
+      "grid": {
+        "columns": 4,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/rear.png",
+      "usage": "animation",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "rear",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/rear.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "0848a65109c9bbf135ef182c51b0aeaaba64514d85190bb81e86fabe82160d05",
+        "recordedAt": "2026-12-15T06:07:32.490Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 2172,
+      "height": 724,
+      "sha256": "8cd0c759840663782f2b75af4042d4c4d4b6eabd41e8cd4ffa4bf2fba88ba20a",
+      "grid": {
+        "columns": 6,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/actions.png",
+      "usage": "animation",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "actions",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/actions.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "08c04d037400d10a75cf0a5c840a58c4c067708c0af40024d5720bd0c0ebeea1",
+        "recordedAt": "2026-12-15T06:07:32.491Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1247,
+      "height": 1261,
+      "sha256": "9029b5e186b941b1f2e12d98b2ca05e7828cf12be52f56472b477b0c2da418ff",
+      "grid": {
+        "columns": 4,
+        "rows": 3
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/walk.png",
+      "usage": "reference-only",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "walk",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/walk.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "6cf9836cd7c3ef5bbe9b3fad4f2a8080dc21a2781614f3a900e0c7c1ceeeb71b",
+        "recordedAt": "2026-12-15T06:07:32.493Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 2172,
+      "height": 724,
+      "sha256": "a22a82e80ba1aaec3322e1d41aac24d4d4d5eed889661bf157962640a6f286d2",
+      "grid": {
+        "columns": 6,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/villagers.png",
+      "usage": "animation",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "villagers",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/villagers.txt",
+        "references": [
+          "art/generated/motion/walk.png"
+        ],
+        "seed": null,
+        "promptSha256": "f9b231a9bc546366c1e3b27468e8ad82af6c4a9a5ec5050111f9791549670fc7",
+        "recordedAt": "2026-12-15T06:07:32.495Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 2172,
+      "height": 724,
+      "sha256": "18ba4d0df7f26d72ab1cecdb04e85fd4e77649cc0f48e141d005a499190abbf6",
+      "grid": {
+        "columns": 6,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/creek/caravan.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "caravan",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/caravan.txt",
+        "references": [
+          "art/generated/intro/terrain.png"
+        ],
+        "seed": null,
+        "promptSha256": "41cee3ce0a4cd3eea165d9f9217bb1390e7f17e5107c73bdfb3c9502af3005cb",
+        "recordedAt": "2026-12-15T09:30:09.818Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "3d93d3efc07cb9434dc6eec98725fb0bf4e9f95257110d34363fbb1f7f7d2f4a",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/creek/courtyard.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "courtyard",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/courtyard.txt",
+        "references": [
+          "art/generated/intro/terrain.png"
+        ],
+        "seed": null,
+        "promptSha256": "f1178c96a64accd8e7b6816aecc2f4bb4cb395bb7ecbc9ac180179832d23f9ea",
+        "recordedAt": "2026-12-15T09:30:09.823Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c3f9edd3cb2cc12396bfcbff72638ca81ceea4cf3b4384905497af1113d05c9f",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/creek/hunter.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "hunter",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/hunter.txt",
+        "references": [
+          "art/generated/intro/terrain.png"
+        ],
+        "seed": null,
+        "promptSha256": "8996529826c934566394c571a7a88b88e3f937ac7678e1ae525e15dfe9d6b4a4",
+        "recordedAt": "2026-12-15T09:30:09.826Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2b05bec8373299c1d3dfd6e7b5dce3b63fa82750f951ea23e443a724d398d789",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/creek/props.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "props",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/props.txt",
+        "references": [
+          "art/generated/intro/terrain.png"
+        ],
+        "seed": null,
+        "promptSha256": "62ed2f4011e3c86ba7858c53c6b851bb474ccbaa5051b9f4eefd894134fcbca1",
+        "recordedAt": "2026-12-15T09:30:09.828Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ee951a7d06ccbbeea579dba5cc994d845d763f8f51ec1073a77bf8b7d36c26be",
+      "grid": {
+        "columns": 3,
+        "rows": 3
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/creek/contacts.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "contacts",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/contacts.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "c1241b50d7f16dcc74cd24d445f013fd6e24e1b35a76d7a5e952aaea9f6fdd99",
+        "recordedAt": "2026-12-15T09:30:09.833Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b5c345df9fdf926008a373700f418113106a40a640b3b420c8ff6a5cf408e7c8",
+      "grid": {
+        "columns": 3,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/creek/diep.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "diep",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/diep.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "4b9d3ebac93f2803875c4e8d77e3607f81c2b136229a964d54466de174dec53c",
+        "recordedAt": "2026-12-15T09:30:09.836Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 2172,
+      "height": 724,
+      "sha256": "ca1aff31093bc76939d7eec6ab241e1f90fb5ec50dc0e929d412f4b1f6bc5b58",
+      "grid": {
+        "columns": 3,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/creek/rat.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "rat",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/rat.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "541e3585d87e7a18e6f49c3c191cefdbc4d94acdc581386e5c98641da78e072e",
+        "recordedAt": "2026-12-15T09:30:09.838Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "74a82035b5bc81c7f58719762a21cc617b89e635db0927524e5a695b5584c804",
+      "grid": {
+        "columns": 3,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/creek/stances.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "stances",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/stances.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "42ca2a282c576162751d9b45ed31e2b17864d13fdbd7e98a1f5028b4c385dba4",
+        "recordedAt": "2026-12-15T09:30:09.840Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 2172,
+      "height": 724,
+      "sha256": "965859c8ce6228db063cf915c85ba79471a516207cc1e7737e34a1ca0e291ea5",
+      "grid": {
+        "columns": 5,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "ui",
+      "source": "art/generated/creek/icons.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "icons",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/icons.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "284e65dba6a948978a3bed653d5a081a86a59de18d9da060b40b4dcccf8de266",
+        "recordedAt": "2026-12-15T09:30:09.841Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "96decfdbcb8fe4aeb0b22b1ebc0b82c3be5f056845b236370073a65e2e2d584b",
+      "grid": {
+        "columns": 3,
+        "rows": 3
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "ui",
+      "source": "art/generated/creek/talents.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "talents",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/talents.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "403d582aee20d4b500efefb76efc2f56874e5e79264870fa2dbc714e7acde437",
+        "recordedAt": "2026-12-15T09:30:09.842Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4d456f80602f68b210cdb06d7d30595555bf2d715064a102308a0b316552774b",
+      "grid": {
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "ui",
+      "source": "art/generated/creek/province.png",
+      "usage": "world-map",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "province",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/province.txt",
+        "references": [
+          "art/generated/intro/valley.png"
+        ],
+        "seed": null,
+        "promptSha256": "af56ce0894c9ced159320de5173db84d94da036a73b5af1158006df89c1fbfb8",
+        "recordedAt": "2026-12-15T09:44:11.704Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1672,
+      "height": 941,
+      "sha256": "7d3b3d7cc55a9208eabdaa6b0f3d64244cffda0c6d4d408166b04dd2f730527a",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "ui",
+      "source": "art/generated/creek/menus.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "menus",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/menus.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "c5e2f86dc2292a639232de79f4461805fd045c7f1a7c4250ff77dcb2cb3bdd92",
+        "recordedAt": "2026-12-15T09:44:11.706Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d424d2834c02e57100062d9e8a9086e4a7850e6e3469593513c6cabc4f78e0ad",
+      "grid": {
+        "columns": 3,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/creek/garden.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "garden",
+        "east-bank",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/garden.txt",
+        "references": [
+          "art/generated/creek/hunter.png"
+        ],
+        "seed": null,
+        "promptSha256": "e08549cbc65402bc817d4f934e70cd3fd1a8a6f7b473e1baa31d35bb92822593",
+        "recordedAt": "2026-12-15T10:11:31.998Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a2d5e7bdce609bfc1d5f493dd94b8c1fbe49c10f0ade92645f711c794b3d4bdd",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/creek/granary.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "granary",
+        "east-bank",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/granary.txt",
+        "references": [
+          "art/generated/creek/hunter.png"
+        ],
+        "seed": null,
+        "promptSha256": "d60f2c53d52c48f8eb6866a24f10424a6873019cd2b25eeca346cd2308c32bee",
+        "recordedAt": "2026-12-15T10:11:32.006Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ab6b74c181cf7663070644c1b36d4ab18f9f15d1c2c4fbf8b399e7b47ef144e9",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/creek/silk.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "silk",
+        "east-bank",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/silk.txt",
+        "references": [
+          "art/generated/creek/hunter.png"
+        ],
+        "seed": null,
+        "promptSha256": "97af4049608a5efc7d340c90b781fa295ada9064bb1e5ef9e8037783c51cfe7b",
+        "recordedAt": "2026-12-15T10:11:32.020Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2487a63db6da366971a557a164368678a8dbce688558afbd9c139cfc7902e4a4",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/creek/pine.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "pine",
+        "east-bank",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/pine.txt",
+        "references": [
+          "art/generated/creek/hunter.png"
+        ],
+        "seed": null,
+        "promptSha256": "d49436a9f18291644435b330474172cfc238dd6b1d648ec8e6cc27b35c299a02",
+        "recordedAt": "2026-12-15T10:11:32.023Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f2473465ddd960259df34495c0eb04728a0e7a21267232437c99759b92afedd6",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/creek/vendors.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "vendors",
+        "east-bank",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/vendors.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "1d8f835b20948f3f83858f07634dbd9efb768b58ba28ccc4280cbafbc79e6c4f",
+        "recordedAt": "2026-12-15T10:11:32.025Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "5368d1201978f64e8c19b35c37ee8b49f550391a6d25264c2a32368298f4a4c9",
+      "grid": {
+        "columns": 4,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "ui",
+      "source": "art/generated/creek/wares.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "Q0001_BITTER_WATER"
+      ],
+      "variantTags": [
+        "wares",
+        "east-bank",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/creek/wares.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "e317857a4feeffe94fc09562b3c7159b6be7e0b190c3f2d16da997aff70058d8",
+        "recordedAt": "2026-12-15T10:11:32.027Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "3c6459c4f317687a1a6c07e14ca8301382037865f6a21b33842648248f13b504",
+      "grid": {
+        "columns": 3,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/regions/outskirts.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "outskirts"
+      ],
+      "variantTags": [
+        "outskirts",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/regions/outskirts.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "ce8dd05f92d4e5e9c83e1402d3cabab5738c5113a18a95f4a87e93bb449b1c5f",
+        "recordedAt": "2026-12-15T11:42:52.824Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "759ae2a41d33143e6c19a5f4721ad8dac641e610d5bd42768fd046afa631e218",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/regions/grotto.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "grotto"
+      ],
+      "variantTags": [
+        "grotto",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/regions/grotto.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "2294d00772616566e4d904554198b60ac17ba018c788becddfe02b98e48d8ae3",
+        "recordedAt": "2026-12-15T11:42:52.827Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "32a25982881da90e11b4d1bb1ce138a126435a33d46bb27e204b7883508084a3",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/regions/seal.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "seal"
+      ],
+      "variantTags": [
+        "seal",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/regions/seal.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "f1c5382ff73c84683047bd7b4cf0f46cb135c739f48cfb7a2bdf47f193a667cb",
+        "recordedAt": "2026-12-15T11:42:52.829Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "db8934bd49abdaece7fa880863f64208699d2358c9524379f9957c8b6cc2ca37",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/regions/cascade.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "cascade"
+      ],
+      "variantTags": [
+        "cascade",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/regions/cascade.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "8598c7d42c4889cd2d32c4daed8789e11cf46a7b81d78bd261c371f6fbe32855",
+        "recordedAt": "2026-12-15T11:42:52.832Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "dc7337dbf69027a7c2a4be6e6bc6e453e35d5768dc59b12729ea6821a9fac5c8",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/regions/dunes.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "dunes"
+      ],
+      "variantTags": [
+        "dunes",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/regions/dunes.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "38709d31eaa7cea08d5d5780dae9efa862e4278fc38eb0f1c08dbb06496b09ec",
+        "recordedAt": "2026-12-15T11:42:52.835Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "191bf9e98154661c8af82c3614f6d202f1aac1b1df62fb3c6535e68c6dabbafa",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/regions/beasts.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "outskirts",
+        "grotto",
+        "seal",
+        "cascade",
+        "dunes"
+      ],
+      "variantTags": [
+        "beasts",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/regions/beasts.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "f819178bbe20f6f9fec25993331f9936aa39ddfe8ab935ee5e4b8fb9f22b681f",
+        "recordedAt": "2026-12-15T11:42:52.839Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1619,
+      "height": 971,
+      "sha256": "d2885ef1e9d645a269eac2debbda58676db1132594db97e2c4e54cb966b9c691",
+      "grid": {
+        "columns": 5,
+        "rows": 3
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/regions/travel.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "outskirts",
+        "grotto",
+        "seal",
+        "cascade",
+        "dunes"
+      ],
+      "variantTags": [
+        "travel",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/regions/travel.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "fa54156e5c0132ff725e5f12e5175d81f2c1ce10357cc8be7cfe76f2d35fe16a",
+        "recordedAt": "2026-12-15T11:42:52.841Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c4a2a1927b463c1768a4393e6004169311e29070fd8e5ecb2ef1e26468e0ca27",
+      "grid": {
+        "columns": 3,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/gallery/cavern.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "grotto"
+      ],
+      "variantTags": [
+        "cavern",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/cavern.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "9f3277be9effe246e73e99d824d8bea75fa51bcacfb227e6ecc7a7a9484ddae4",
+        "recordedAt": "2026-12-15T14:42:52.421Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "820b3e5ccd519894e7c8455e67c90779865e83296b1179f7b9b27653486ef80c",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/gallery/mesa.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "dunes"
+      ],
+      "variantTags": [
+        "mesa",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/mesa.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "0bba85aec17b7d569f30ddf75aa4e467b05a01a56f61f6e6f9342f91c0b08536",
+        "recordedAt": "2026-12-15T14:42:52.589Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "661d430b834c9c37bdc71d599e7b06796d116d41b65b90e7930dc87085d393f6",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/gallery/terraces.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "cascade"
+      ],
+      "variantTags": [
+        "terraces",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/terraces.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "a9aa2e53ae378f6886b52d12a66beaeff9b64383b9fcea3b558b8f523e1fcedf",
+        "recordedAt": "2026-12-15T14:42:52.703Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "72b43fd97929a34e5cc237c3918eb9c74f37f787403c94f6ad4d2f4ede03552b",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/gallery/sanctum.png",
+      "usage": "terrain",
+      "contentRefs": [
+        "seal"
+      ],
+      "variantTags": [
+        "sanctum",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/sanctum.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "2499f3a9e0db0d6a5f928914d8e705e0fa816d652ec9ed647711e5a347235730",
+        "recordedAt": "2026-12-15T14:42:52.814Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b8c0fb01e8bb2d875f5cfa1e3c5f926f5526e8da7268c047bee3d0f813c6af9e",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/gallery/champions.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "outskirts",
+        "grotto",
+        "seal",
+        "cascade",
+        "dunes"
+      ],
+      "variantTags": [
+        "champions",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/champions.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "b01f56f6e92f2d1a498c36dce7514e992070655fba208c83ac0762cbae7ec7f9",
+        "recordedAt": "2026-12-15T14:39:31.838Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "c59873bb2cbb0e695a418d9e8db3c8d1736d7fb985500f9455624d756a1207b9",
+      "grid": {
+        "columns": 5,
+        "rows": 3
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/codexUI.png",
+      "usage": "panel",
+      "contentRefs": [],
+      "variantTags": [
+        "codexUI",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/codexUI.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "b4bd5651ab8a6925de6746066c4d1e361f008d6031c72b4041df1efe8390ec54",
+        "recordedAt": "2026-12-15T14:39:31.669Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "02fef85c9288638a3891560f4c721b602ccc27855014cb2a5b615d142efdcfb8",
+      "grid": {
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/robes.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "robe0",
+        "robe1",
+        "robe2",
+        "robe3",
+        "robe4",
+        "robe5",
+        "robe6",
+        "robe7",
+        "robe8",
+        "robe9",
+        "robe10",
+        "robe11",
+        "robe12",
+        "robe13",
+        "robe14",
+        "robe15",
+        "robe16",
+        "robe17",
+        "robe18",
+        "robe19",
+        "robe20",
+        "robe21",
+        "robe22",
+        "robe23",
+        "robe24",
+        "robe25",
+        "robe26",
+        "robe27",
+        "robe28",
+        "robe29",
+        "robe30",
+        "robe31"
+      ],
+      "variantTags": [
+        "robes",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/robes.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "fabb3668fddb4abd74c4a01e3a42f5d106271e7a40f47e5c2d54ca0ced1874b9",
+        "recordedAt": "2026-12-15T14:39:31.953Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "c3c431ce651094c59a1cea9517f77d2bbe00fd26b45d8b986459443d9542de86",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/sigils.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "art0",
+        "art1",
+        "art2",
+        "art3",
+        "art4",
+        "art5",
+        "art6",
+        "art7",
+        "art8",
+        "art9",
+        "art10",
+        "art11",
+        "art12",
+        "art13",
+        "art14",
+        "art15",
+        "art16",
+        "art17",
+        "art18",
+        "art19",
+        "art20",
+        "art21",
+        "art22",
+        "art23",
+        "art24",
+        "art25",
+        "art26",
+        "art27",
+        "art28",
+        "art29",
+        "art30",
+        "art31",
+        "art32",
+        "art33",
+        "art34",
+        "art35",
+        "art36",
+        "art37",
+        "art38",
+        "art39",
+        "art40",
+        "art41",
+        "art42",
+        "art43",
+        "art44",
+        "art45",
+        "art46",
+        "art47",
+        "art48",
+        "art49",
+        "art50",
+        "art51",
+        "art52",
+        "art53",
+        "art54",
+        "art55",
+        "art56",
+        "art57",
+        "art58",
+        "art59",
+        "art60",
+        "art61",
+        "art62",
+        "art63"
+      ],
+      "variantTags": [
+        "sigils",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/sigils.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "5092839651ef64dc2c2b425c2a4a38f5c817425cf7464c21c38fb2dce569d486",
+        "recordedAt": "2026-12-15T14:39:32.068Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4dfc3034f46c06b65fb2577e8d5ca816ab3a5d46b61e20eada40d2fbd55a5614",
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/cosmos.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "art64",
+        "art65",
+        "art66",
+        "art67",
+        "art68",
+        "art69",
+        "art70",
+        "art71",
+        "art72",
+        "art73",
+        "art74",
+        "art75",
+        "art76",
+        "art77",
+        "art78",
+        "art79",
+        "art80",
+        "art81",
+        "art82",
+        "art83",
+        "art84",
+        "art85",
+        "art86",
+        "art87",
+        "art88",
+        "art89",
+        "art90",
+        "art91",
+        "art92",
+        "art93",
+        "art94",
+        "art95",
+        "art96",
+        "art97",
+        "art98",
+        "art99"
+      ],
+      "variantTags": [
+        "cosmos",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/cosmos.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "a570ec71d84317ac2122e0b019594e26bb3dc163d9eea1b695a3e914bd262e7d",
+        "recordedAt": "2026-12-15T14:42:53.152Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d862db2c7c1bcd8711dd8bd4db796ab97b96e4c96371ff362b525d7da6704ea6",
+      "grid": {
+        "columns": 6,
+        "rows": 6
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/charms.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "relic0",
+        "relic1",
+        "relic2",
+        "relic3",
+        "relic4",
+        "relic5",
+        "relic6",
+        "relic7",
+        "relic16",
+        "relic17",
+        "relic18",
+        "relic19",
+        "relic20",
+        "relic21",
+        "relic22",
+        "relic23",
+        "relic32",
+        "relic33",
+        "relic34",
+        "relic35",
+        "relic36",
+        "relic37",
+        "relic38",
+        "relic39",
+        "relic48",
+        "relic49",
+        "relic50",
+        "relic51",
+        "relic52",
+        "relic53",
+        "relic54",
+        "relic55",
+        "relic64",
+        "relic65",
+        "relic66",
+        "relic67",
+        "relic68",
+        "relic69",
+        "relic70",
+        "relic71",
+        "relic80",
+        "relic81",
+        "relic82",
+        "relic83",
+        "relic84",
+        "relic85",
+        "relic86",
+        "relic87",
+        "relic96",
+        "relic97",
+        "relic98",
+        "relic99",
+        "relic100",
+        "relic101",
+        "relic102",
+        "relic103",
+        "relic112",
+        "relic113",
+        "relic114",
+        "relic115",
+        "relic116",
+        "relic117",
+        "relic118",
+        "relic119"
+      ],
+      "variantTags": [
+        "charms",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/charms.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "6f36695fab799729200924f9d5cb76cd1dad8ebf3dd313e287e7249101ec5f3b",
+        "recordedAt": "2026-12-15T14:42:52.928Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4d138338aa59bb2d7e8fa5c61040578590a5ff8df07049f6f2e68cd666f23c95",
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/armory.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "relic8",
+        "relic9",
+        "relic10",
+        "relic11",
+        "relic12",
+        "relic13",
+        "relic14",
+        "relic15",
+        "relic24",
+        "relic25",
+        "relic26",
+        "relic27",
+        "relic28",
+        "relic29",
+        "relic30",
+        "relic31",
+        "relic40",
+        "relic41",
+        "relic42",
+        "relic43",
+        "relic44",
+        "relic45",
+        "relic46",
+        "relic47",
+        "relic56",
+        "relic57",
+        "relic58",
+        "relic59",
+        "relic60",
+        "relic61",
+        "relic62",
+        "relic63",
+        "relic72",
+        "relic73",
+        "relic74",
+        "relic75",
+        "relic76",
+        "relic77",
+        "relic78",
+        "relic79",
+        "relic88",
+        "relic89",
+        "relic90",
+        "relic91",
+        "relic92",
+        "relic93",
+        "relic94",
+        "relic95",
+        "relic104",
+        "relic105",
+        "relic106",
+        "relic107",
+        "relic108",
+        "relic109",
+        "relic110",
+        "relic111",
+        "relic120",
+        "relic121",
+        "relic122"
+      ],
+      "variantTags": [
+        "armory",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/armory.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "79a8f782827caeddd2d1d5e1f11d0ea6647f7732ed68e5fc35df729785b17aab",
+        "recordedAt": "2026-12-15T14:42:53.038Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "b3bc3c0075c3090da73e14c1912f1253a44c08b74733c494adb406786750915f",
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/rivercraft.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "art0",
+        "art1",
+        "art2",
+        "art3",
+        "art4",
+        "art5",
+        "art6",
+        "art7",
+        "art8",
+        "art9",
+        "art10",
+        "art11",
+        "art12",
+        "art13",
+        "art14",
+        "art15",
+        "art16",
+        "art17",
+        "art18",
+        "art19",
+        "art20",
+        "art21",
+        "art22",
+        "art23",
+        "art24",
+        "art25",
+        "art26",
+        "art27",
+        "art28",
+        "art29",
+        "art30",
+        "art31",
+        "art32",
+        "art33",
+        "art34",
+        "art35",
+        "art36",
+        "art37",
+        "art38",
+        "art39",
+        "art40",
+        "art41",
+        "art42",
+        "art43",
+        "art44",
+        "art45",
+        "art46",
+        "art47",
+        "art48",
+        "art49",
+        "art50",
+        "art51",
+        "art52",
+        "art53",
+        "art54",
+        "art55",
+        "art56",
+        "art57",
+        "art58",
+        "art59",
+        "art60",
+        "art61",
+        "art62",
+        "art63"
+      ],
+      "variantTags": [
+        "rivercraft",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/rivercraft.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "1f3760ba7af2ca8a5ac95e621488cfce1bdd1f810746f73e0591cce79010edfc",
+        "recordedAt": "2026-12-15T15:11:19.836Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "beaeb29742416737130d8ec1df237c9d1ffdc4afd083f3b1ee6cada44fbcbc31",
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/ascendants.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "art64",
+        "art65",
+        "art66",
+        "art67",
+        "art68",
+        "art69",
+        "art70",
+        "art71",
+        "art72",
+        "art73",
+        "art74",
+        "art75",
+        "art76",
+        "art77",
+        "art78",
+        "art79",
+        "art80",
+        "art81",
+        "art82",
+        "art83",
+        "art84",
+        "art85",
+        "art86",
+        "art87",
+        "art88",
+        "art89",
+        "art90",
+        "art91",
+        "art92",
+        "art93",
+        "art94",
+        "art95",
+        "art96",
+        "art97",
+        "art98",
+        "art99"
+      ],
+      "variantTags": [
+        "ascendants",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/ascendants.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "d726d28acc6e50f23b9773c201d12cc94e558e7c604fa05d02b14cf93a59b227",
+        "recordedAt": "2026-12-15T15:11:19.978Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "8f3caaa1bea77b6bb7a952f0ebade76493d1fde008c3f05f85e53df5a5295bd2",
+      "grid": {
+        "columns": 6,
+        "rows": 6
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/reliquary.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "relic8",
+        "relic9",
+        "relic10",
+        "relic11",
+        "relic12",
+        "relic13",
+        "relic14",
+        "relic15",
+        "relic24",
+        "relic25",
+        "relic26",
+        "relic27",
+        "relic28",
+        "relic29",
+        "relic30",
+        "relic31",
+        "relic40",
+        "relic41",
+        "relic42",
+        "relic43",
+        "relic44",
+        "relic45",
+        "relic46",
+        "relic47",
+        "relic56",
+        "relic57",
+        "relic58",
+        "relic59",
+        "relic60",
+        "relic61",
+        "relic62",
+        "relic63",
+        "relic72",
+        "relic73",
+        "relic74",
+        "relic75",
+        "relic76",
+        "relic77",
+        "relic78",
+        "relic79",
+        "relic88",
+        "relic89",
+        "relic90",
+        "relic91",
+        "relic92",
+        "relic93",
+        "relic94",
+        "relic95",
+        "relic104",
+        "relic105",
+        "relic106",
+        "relic107",
+        "relic108",
+        "relic109",
+        "relic110",
+        "relic111",
+        "relic120",
+        "relic121",
+        "relic122"
+      ],
+      "variantTags": [
+        "reliquary",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/reliquary.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "74f33a2d04b1b02f13d7969aa56ae3056186d221a4708d48be4b68a32a7179a5",
+        "recordedAt": "2026-12-15T15:11:20.206Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "18f74ccbc54161cfa017d3955bf56255e58c6cea0a316a0a4cb405e2c0f31321",
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/wonders.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "relic0",
+        "relic1",
+        "relic2",
+        "relic3",
+        "relic4",
+        "relic5",
+        "relic6",
+        "relic7",
+        "relic16",
+        "relic17",
+        "relic18",
+        "relic19",
+        "relic20",
+        "relic21",
+        "relic22",
+        "relic23",
+        "relic32",
+        "relic33",
+        "relic34",
+        "relic35",
+        "relic36",
+        "relic37",
+        "relic38",
+        "relic39",
+        "relic48",
+        "relic49",
+        "relic50",
+        "relic51",
+        "relic52",
+        "relic53",
+        "relic54",
+        "relic55",
+        "relic64",
+        "relic65",
+        "relic66",
+        "relic67",
+        "relic68",
+        "relic69",
+        "relic70",
+        "relic71",
+        "relic80",
+        "relic81",
+        "relic82",
+        "relic83",
+        "relic84",
+        "relic85",
+        "relic86",
+        "relic87",
+        "relic96",
+        "relic97",
+        "relic98",
+        "relic99",
+        "relic100",
+        "relic101",
+        "relic102",
+        "relic103",
+        "relic112",
+        "relic113",
+        "relic114",
+        "relic115",
+        "relic116",
+        "relic117",
+        "relic118",
+        "relic119"
+      ],
+      "variantTags": [
+        "wonders",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/wonders.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "c5ebe87b7eb73f346cad8d8fadcb673d5ff57c6812fff25eab2e1fefa004c993",
+        "recordedAt": "2026-12-15T15:11:20.095Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c7d9f7231e95b2b282579a3fb9754dbc2bbd4ab094199914b4372d7c088f8273",
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/vestments.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "robe0",
+        "robe1",
+        "robe2",
+        "robe3",
+        "robe4",
+        "robe5",
+        "robe6",
+        "robe7",
+        "robe8",
+        "robe9",
+        "robe10",
+        "robe11",
+        "robe12",
+        "robe13",
+        "robe14",
+        "robe15",
+        "robe16",
+        "robe17",
+        "robe18",
+        "robe19",
+        "robe20",
+        "robe21",
+        "robe22",
+        "robe23",
+        "robe24",
+        "robe25",
+        "robe26",
+        "robe27",
+        "robe28",
+        "robe29",
+        "robe30",
+        "robe31"
+      ],
+      "variantTags": [
+        "vestments",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/vestments.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "815338ccc7e7204d4d752173ed4cc5a6eedba9714615c501eaf6269ee49100e1",
+        "recordedAt": "2026-12-15T15:11:20.322Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "c5bc49205c14995f38c5205c6fa45dc7219ed75752bf08b5b99e281623ec9c7c",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/earth.png",
+      "usage": "atlas",
+      "contentRefs": [
+        "outskirts",
+        "grotto",
+        "seal",
+        "cascade",
+        "dunes"
+      ],
+      "variantTags": [
+        "earth",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/earth.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "8b458ee279848d1f460dd1db303cbcc2a8c01a37cc9ddb106c4e6ff85cc16142",
+        "recordedAt": "2026-12-15T15:34:02.475Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f3f5023f29575353f66a5b82b53fd8bb0d98a5e1a2651e5510778c27749d45e7",
+      "grid": {
+        "columns": 3,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/gallery/lang0.png",
+      "contentRefs": [
+        "thamlang"
+      ],
+      "variantTags": [
+        "lang0",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/lang0.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "8514f7b60bbb23fcccf0b4b2c9b20d00c43240adf70ec09aa43d99d5fe354415",
+        "recordedAt": "2026-12-16T02:46:38.432Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "fe7cf06e6ee5c77cfdfb5749f7ae76e0a6eaaaf19ed28fcb3c203209342d0bb3"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/gallery/lang1.png",
+      "contentRefs": [
+        "thamlang"
+      ],
+      "variantTags": [
+        "lang1",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/lang1.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "06293d3cf5868b00a8296d60a2f688131cc7f1bf4e419712dcb949a035a051ca",
+        "recordedAt": "2026-12-16T02:46:38.436Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "591a0d2bd98b81c5507ec8995ed0e5aa3f184d7597d3ef674e7aa456ad033723"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/gallery/lang2.png",
+      "contentRefs": [
+        "thamlang"
+      ],
+      "variantTags": [
+        "lang2",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/lang2.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "4e7a13960c361a75b12ea3f342c6b9942db1c410eb0e8dca8a2182b04ac7fe29",
+        "recordedAt": "2026-12-16T02:46:38.439Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "90423eb0bc45398f974d7df575ec3b1682e39476a492b23ddb79a26174ac068a"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/gallery/lang3.png",
+      "contentRefs": [
+        "thamlang"
+      ],
+      "variantTags": [
+        "lang3",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/lang3.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "3d1f822d5ab1086bcf86fc7e3134e6a3747b10bf831c934699c6c28e0399e63f",
+        "recordedAt": "2026-12-16T02:46:38.441Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "61365fd6b35d19eb234dc514d3afbb03bd3fcb3abe98369eaa0894413cf123e2"
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/lotus1.png",
+      "contentRefs": [
+        "alchemy"
+      ],
+      "variantTags": [
+        "lotus1",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/lotus1.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "98e71ad87b4c633fb2b33cebe54b93e699e24a203766b82ffef43e5b7c02ac51",
+        "recordedAt": "2026-12-16T02:46:38.444Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "3b78ed9c2e7568882aa1440e7a695b265d327adc3e8bd67f45b760ec070ea676",
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/lotus2.png",
+      "contentRefs": [
+        "alchemy"
+      ],
+      "variantTags": [
+        "lotus2",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/lotus2.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "73e6e41971d88767b6c11921bcc9328d29e5737da2533212d6c4b305a86ce3ce",
+        "recordedAt": "2026-12-16T02:46:38.446Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "5ea63fe70fcb8517cc9f6ea685b6a1d8d8a5ed5c9b900c128bcf09b0ff26bcac",
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/lotus3.png",
+      "contentRefs": [
+        "alchemy"
+      ],
+      "variantTags": [
+        "lotus3",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/lotus3.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "85b80eb3d54bb5f1904072ea90e618ceaa0278a93900f6eca64dd4f2a2105fbd",
+        "recordedAt": "2026-12-16T02:46:38.448Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "64831658408c130f84afd5da263425745cd94e92f7442b806d565114b8d551ab",
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/lotus4.png",
+      "contentRefs": [
+        "alchemy"
+      ],
+      "variantTags": [
+        "lotus4",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/lotus4.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "d95e9a38d831fcd6d0f74a213bf0f797136b68c7a8c8148e64211953c3b049d0",
+        "recordedAt": "2026-12-16T02:46:38.450Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "7fdcb6d6dedca5d679cdc2386ed8edc5c65fe1a0d2e63cab16dc2b82294b3663",
+      "grid": {
+        "columns": 8,
+        "rows": 8
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/fitting0.png",
+      "contentRefs": [
+        "robe0",
+        "robe1",
+        "robe2",
+        "robe3",
+        "robe4",
+        "robe5",
+        "robe6",
+        "robe7"
+      ],
+      "variantTags": [
+        "fitting0",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/fitting0.txt",
+        "references": [
+          "art/generated/intro/people.png",
+          "art/generated/gallery/vestments.png"
+        ],
+        "seed": null,
+        "promptSha256": "6b551f5eec6b5fbb7524cba09caa675a6390cd4e4a8be753dbe4b2a7e4a895d8",
+        "recordedAt": "2026-12-16T03:31:21.225Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "96686cbe38ee7afa463369cc3796e0ac57d92e0de174961bf6b011fdde0c6f7c",
+      "grid": {
+        "columns": 4,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/fitting1.png",
+      "contentRefs": [
+        "robe8",
+        "robe9",
+        "robe10",
+        "robe11",
+        "robe12",
+        "robe13",
+        "robe14",
+        "robe15"
+      ],
+      "variantTags": [
+        "fitting1",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/fitting1.txt",
+        "references": [
+          "art/generated/intro/people.png",
+          "art/generated/gallery/vestments.png"
+        ],
+        "seed": null,
+        "promptSha256": "921c4a698728ce91c79c60a2d389d500ca6080d8686193ec79ec7ac44e6ccc15",
+        "recordedAt": "2026-12-16T03:31:21.228Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c12599f1f7aafb87826ae9e80e8ce42981f18f7cd034beca8fee37786c685c0b",
+      "grid": {
+        "columns": 4,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/fitting2.png",
+      "contentRefs": [
+        "robe16",
+        "robe17",
+        "robe18",
+        "robe19",
+        "robe20",
+        "robe21",
+        "robe22",
+        "robe23"
+      ],
+      "variantTags": [
+        "fitting2",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/fitting2.txt",
+        "references": [
+          "art/generated/intro/people.png",
+          "art/generated/gallery/vestments.png"
+        ],
+        "seed": null,
+        "promptSha256": "8041e058a1869d1f92d4438e54536fa6698d4f53fc772ed2a54480713f38af75",
+        "recordedAt": "2026-12-16T03:31:21.230Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "bf6ecde6216ce4a4f32f1ace8d381af924e8870f22e7f660dfdb1fee09365e21",
+      "grid": {
+        "columns": 4,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/gallery/fitting3.png",
+      "contentRefs": [
+        "robe24",
+        "robe25",
+        "robe26",
+        "robe27",
+        "robe28",
+        "robe29",
+        "robe30",
+        "robe31"
+      ],
+      "variantTags": [
+        "fitting3",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/fitting3.txt",
+        "references": [
+          "art/generated/intro/people.png",
+          "art/generated/gallery/vestments.png"
+        ],
+        "seed": null,
+        "promptSha256": "1fe7a780ff165231c218d001f2f0905558a5918f1d0bbfd7e346ed314009ab8b",
+        "recordedAt": "2026-12-16T03:31:21.233Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f655a4a3d9d148f4f29fc167e3aac36557143f16a164688cc5f7d631a18ad7b1",
+      "grid": {
+        "columns": 4,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "creator",
+      "source": "art/generated/gallery/landing.png",
+      "contentRefs": [
+        "character-preview"
+      ],
+      "variantTags": [
+        "landing",
+        "shared",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/gallery/landing.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "c23652abe7b4eca5b44a1c4a66d003a055d3fc9df18c3edd977ce40c89155457",
+        "recordedAt": "2026-12-16T03:31:21.235Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "70fb054e3473aefa405ec61cdaef5108c1992b7ff4675b9dfc8a3ab968344f19"
+    },
+    {
+      "status": "candidate",
+      "scope": "creator",
+      "source": "art/generated/intro/origins.png",
+      "contentRefs": [
+        "ORG_HERBALIST_FAMILY",
+        "ORG_CARAVAN_HAND",
+        "ORG_FALLEN_CLAN",
+        "ORG_REFUGEE_HUNTER"
+      ],
+      "variantTags": [
+        "origins",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/intro/origins.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "8d86f26fd536594090ebe106c3ebc9e3daed9e7fa8c7f48dc7750d36966a0c16",
+        "recordedAt": "2026-12-16T07:48:07.685Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "232619e531f9d94d22ab83b571898b15345fccacc037e7c8f2879c8a7118f244",
+      "grid": {
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "creator",
+      "source": "art/generated/intro/heroes.png",
+      "contentRefs": [
+        "ORG_HERBALIST_FAMILY",
+        "ORG_CARAVAN_HAND",
+        "ORG_FALLEN_CLAN",
+        "ORG_REFUGEE_HUNTER"
+      ],
+      "variantTags": [
+        "heroes",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/intro/heroes.txt",
+        "references": [
+          "art/generated/intro/people.png"
+        ],
+        "seed": null,
+        "promptSha256": "40c58880e5f0cf08de26263a8e8344c8d54b0579b84d7029894b484138abffef",
+        "recordedAt": "2026-12-16T07:48:07.692Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "955de2adc67353cf3be8ca626d8027a1b5524a33152809cfa8050bcd1b104ff0",
+      "grid": {
+        "columns": 4,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "quest",
+      "source": "art/generated/intro/tales.png",
+      "contentRefs": [
+        "Q0002",
+        "Q0003",
+        "Q0004",
+        "Q0005"
+      ],
+      "variantTags": [
+        "tales",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/intro/tales.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "1e6621438a7b15d1352faea1f2d7ac4ae4432ab4b29489bbe147f3ca4b89d507",
+        "recordedAt": "2026-12-16T07:48:07.694Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "777a2f3d2aac87356f0fa488fb344eee4a6e19f54523c3691a64eefb8c4b6f62",
+      "grid": {
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/herbalist-male.png",
+      "usage": "animation",
+      "contentRefs": [
+        "ORG_HERBALIST_FAMILY"
+      ],
+      "variantTags": [
+        "herbalist",
+        "male",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/herbalist-male.txt",
+        "references": [
+          "art/generated/intro/heroes.png"
+        ],
+        "seed": null,
+        "promptSha256": "f414c129ca919232e4ea8d33e23a986d530931f7f79b5bde802f091abcd77359",
+        "recordedAt": "2026-12-16T08:26:08.783Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "26b3302a3229a0b0917740c4c422d5a6ecd6cd875fd164d58a47a97abfefefd4",
+      "grid": {
+        "columns": 6,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/herbalist-female.png",
+      "usage": "animation",
+      "contentRefs": [
+        "ORG_HERBALIST_FAMILY"
+      ],
+      "variantTags": [
+        "herbalist",
+        "female",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/herbalist-female.txt",
+        "references": [
+          "art/generated/intro/heroes.png"
+        ],
+        "seed": null,
+        "promptSha256": "1f25d3607202a66cd91b1bab3a7988c7f5ec384dff00050b3343c9363a665546",
+        "recordedAt": "2026-12-16T08:27:40.750Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a615c380b0545295922a82eafb60b391affd5f901845096a3f7b844d78e2c2ec",
+      "grid": {
+        "columns": 6,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/caravan-male.png",
+      "usage": "animation",
+      "contentRefs": [
+        "ORG_CARAVAN_HAND"
+      ],
+      "variantTags": [
+        "caravan",
+        "male",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/caravan-male.txt",
+        "references": [
+          "art/generated/intro/heroes.png"
+        ],
+        "seed": null,
+        "promptSha256": "3eef313dcaca5b4a5c889970dc7457c64e309050961ea371e9921080409f2ac6",
+        "recordedAt": "2026-12-16T08:16:32.470Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "64113b600b871d72901556b362dc1df636af0716537c52042c36850030dc3129",
+      "grid": {
+        "columns": 6,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/caravan-female.png",
+      "usage": "animation",
+      "contentRefs": [
+        "ORG_CARAVAN_HAND"
+      ],
+      "variantTags": [
+        "caravan",
+        "female",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/caravan-female.txt",
+        "references": [
+          "art/generated/intro/heroes.png"
+        ],
+        "seed": null,
+        "promptSha256": "ebe4a072859b9f7f8c9acef6d5c98d5f2ccebfe690a28a7b24b7a1a17e644487",
+        "recordedAt": "2026-12-16T08:27:42.807Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d2939d2fe0b11447342f14e45f84a147e0b4f730434ab1d4d0ce9619a34405eb",
+      "grid": {
+        "columns": 6,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/clan-male.png",
+      "usage": "animation",
+      "contentRefs": [
+        "ORG_FALLEN_CLAN"
+      ],
+      "variantTags": [
+        "clan",
+        "male",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/clan-male.txt",
+        "references": [
+          "art/generated/intro/heroes.png"
+        ],
+        "seed": null,
+        "promptSha256": "7781e13b794f3d929582fd94c6fd66e9ac1d9dd395fa4ba07f3d423b8b1fe05d",
+        "recordedAt": "2026-12-16T08:27:28.876Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b3559e15d578d10ab8219361d95ebd61147a580655f596dba5416ed19028da18",
+      "grid": {
+        "columns": 6,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/clan-female.png",
+      "usage": "animation",
+      "contentRefs": [
+        "ORG_FALLEN_CLAN"
+      ],
+      "variantTags": [
+        "clan",
+        "female",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/clan-female.txt",
+        "references": [
+          "art/generated/intro/heroes.png"
+        ],
+        "seed": null,
+        "promptSha256": "0379713b3111932b6481e45ba6c563454dca8d1b790b092351960bc63a510b57",
+        "recordedAt": "2026-12-16T08:27:33.031Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "65a0de8a23bb21b26b903bd3516d3e3e54bbe55a885e54f7d43b5ca4311406a0",
+      "grid": {
+        "columns": 6,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/hunter-male.png",
+      "usage": "animation",
+      "contentRefs": [
+        "ORG_REFUGEE_HUNTER"
+      ],
+      "variantTags": [
+        "hunter",
+        "male",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/hunter-male.txt",
+        "references": [
+          "art/generated/intro/heroes.png"
+        ],
+        "seed": null,
+        "promptSha256": "d5e732b67759f68454b5f73545ed04ed113817521c27ee8721d75c67128d7c6e",
+        "recordedAt": "2026-12-16T08:27:33.308Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "31526b99c7df3e16a10116d19fd1fb7ed1ac593356c4b03fbc0dd10978bc86fd",
+      "grid": {
+        "columns": 6,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/motion/hunter-female.png",
+      "usage": "animation",
+      "contentRefs": [
+        "ORG_REFUGEE_HUNTER"
+      ],
+      "variantTags": [
+        "hunter",
+        "female",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/motion/hunter-female.txt",
+        "references": [
+          "art/generated/intro/heroes.png"
+        ],
+        "seed": null,
+        "promptSha256": "0cd785fa9b86d88ca0b3b2ba78fade0571abad4fc8e5e9f1414baf484592b9c1",
+        "recordedAt": "2026-12-16T08:27:23.016Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "1d565e42b70c10e61b62ab9b69a1ece7ff963d81412525f87ff9d40ccd4f03cd",
+      "grid": {
+        "columns": 6,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/arms-female.png",
+      "usage": "animation",
+      "contentRefs": [
+        "ORG_HERBALIST_FAMILY",
+        "ORG_CARAVAN_HAND",
+        "ORG_FALLEN_CLAN",
+        "ORG_REFUGEE_HUNTER"
+      ],
+      "variantTags": [
+        "arms-female",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/arms-female.txt",
+        "references": [
+          "art/generated/intro/heroes.png"
+        ],
+        "seed": null,
+        "promptSha256": "2a62a03107db4f0381615c215cae826882f52e30e85bae289d5a17762877152e",
+        "recordedAt": "2026-12-18T12:22:52.865Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "4f70a8e47cadef0746d8298c2e207392d5df4a12ad17b95c76094a99ca3ef182",
+      "grid": {
+        "columns": 6,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/arms-male.png",
+      "usage": "animation",
+      "contentRefs": [
+        "ORG_HERBALIST_FAMILY",
+        "ORG_CARAVAN_HAND",
+        "ORG_FALLEN_CLAN",
+        "ORG_REFUGEE_HUNTER"
+      ],
+      "variantTags": [
+        "arms-male",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/arms-male.txt",
+        "references": [
+          "art/generated/intro/heroes.png"
+        ],
+        "seed": null,
+        "promptSha256": "5e8c90b85db25c929a105c546e0af350e286d28e2a1d4d0b59e77b3bf07efc29",
+        "recordedAt": "2026-12-18T12:21:50.149Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "e7e53e91ae6397bb4ca516109e179ab0623af99699e2500705e84c57df4b2eee",
+      "grid": {
+        "columns": 6,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair0.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe0",
+        "robe1"
+      ],
+      "variantTags": [
+        "pair0",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair0.txt",
+        "references": [
+          "art/generated/gallery/fitting0.png"
+        ],
+        "seed": null,
+        "promptSha256": "eee0913118ec398d3659115deda021f26261f5ed5137ac72c65b99cdc07cbe6d",
+        "recordedAt": "2026-12-18T12:22:52.801Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "b9272af118e832f04316a03e11a5f79619de120abe04b0dee87a2b43bfb17c75",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair1.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe2",
+        "robe3"
+      ],
+      "variantTags": [
+        "pair1",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair1.txt",
+        "references": [
+          "art/generated/gallery/fitting0.png"
+        ],
+        "seed": null,
+        "promptSha256": "4907958e0940cfaab1aa99b493666cff67861fa41d0be7d0b1e4571882d01da4",
+        "recordedAt": "2026-12-18T12:21:21.559Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "3bf7ab9b91106ed1397abc6d606c967d36196a61ff204490d9a6c1faf5313a28",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair10.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe20",
+        "robe21"
+      ],
+      "variantTags": [
+        "pair10",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair10.txt",
+        "references": [
+          "art/generated/gallery/fitting2.png"
+        ],
+        "seed": null,
+        "promptSha256": "3780b2312f17c8b7febe717a4664e58777ae7aecd7ab32d172bef44e1ef6a9c4",
+        "recordedAt": "2026-12-18T12:29:05.038Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "7bf151a078994ba8b658439d8d6755a05843b837c530b1cbfcb8d8b9a3c1b68d",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair11.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe22",
+        "robe23"
+      ],
+      "variantTags": [
+        "pair11",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair11.txt",
+        "references": [
+          "art/generated/gallery/fitting2.png"
+        ],
+        "seed": null,
+        "promptSha256": "ec2bb1cb31927b786f7e6107665976d1c312934e4157a20e275de4f38633289f",
+        "recordedAt": "2026-12-18T12:23:35.602Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "f520d461eee71389db56c54d7cbce93da50b80d548079c583bc33747a936d5f0",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair12.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe24",
+        "robe25"
+      ],
+      "variantTags": [
+        "pair12",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair12.txt",
+        "references": [
+          "art/generated/gallery/fitting3.png"
+        ],
+        "seed": null,
+        "promptSha256": "01f82d2d39b890bccde263804e0db64221468b6baecc1f07baf0cfdbcdbb2b8b",
+        "recordedAt": "2026-12-18T12:25:43.328Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "396d9fccfd4d45916c4d0a215e1f4171ebc7ea1055a203822153c1fc53d25714",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair13.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe26",
+        "robe27"
+      ],
+      "variantTags": [
+        "pair13",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair13.txt",
+        "references": [
+          "art/generated/gallery/fitting3.png"
+        ],
+        "seed": null,
+        "promptSha256": "d599aa498d73c4d5bf3ce0849420c09f63a99ba29ab79e3305f671d9f141bd86",
+        "recordedAt": "2026-12-18T12:29:05.769Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "7b583d055fad42f703c50fb58da255c5bbed749a75bb3ddf1fdd7275c3422ea8",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair14.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe28",
+        "robe29"
+      ],
+      "variantTags": [
+        "pair14",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair14.txt",
+        "references": [
+          "art/generated/gallery/fitting3.png"
+        ],
+        "seed": null,
+        "promptSha256": "26d1744edbfae635ef6991c96283dc2feaa755642358c8ade19e18a92b17a72d",
+        "recordedAt": "2026-12-18T12:30:07.693Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "07af9a6369a4e68e3ba81019e47654cd1fe0cc886a52a630a807b5978d035322",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair15.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe30",
+        "robe31"
+      ],
+      "variantTags": [
+        "pair15",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair15.txt",
+        "references": [
+          "art/generated/gallery/fitting3.png"
+        ],
+        "seed": null,
+        "promptSha256": "8f46eefff41cf4c0534b1ad2ae4dabd6c6bfc20d0c94c6d212693b8a6d01651b",
+        "recordedAt": "2026-12-18T12:31:13.397Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "3fc68c07fcd24447249709966990c18f282f4058d9f4cece8ecc25ec9f2fd899",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair2.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe4",
+        "robe5"
+      ],
+      "variantTags": [
+        "pair2",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair2.txt",
+        "references": [
+          "art/generated/gallery/fitting0.png"
+        ],
+        "seed": null,
+        "promptSha256": "4628fad2035b6e5fc1f755bac330d2e0795713b9c6766d0ea54ecd2731fac621",
+        "recordedAt": "2026-12-18T12:22:52.800Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "2425e6bc48c6f3be96d673add005021881a14744d9243b4c3857331572192d25",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair3.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe6",
+        "robe7"
+      ],
+      "variantTags": [
+        "pair3",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair3.txt",
+        "references": [
+          "art/generated/gallery/fitting0.png"
+        ],
+        "seed": null,
+        "promptSha256": "63ca3edb7a64e8e33a6edae05ca896b47bc53f072402ad3d1bb5d8a40b907e65",
+        "recordedAt": "2026-12-18T12:25:43.291Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "2d0ed33172ad6d6c6c375792b655b887a4fdc080cf4c854a15b8662edb320930",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair4.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe8",
+        "robe9"
+      ],
+      "variantTags": [
+        "pair4",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair4.txt",
+        "references": [
+          "art/generated/gallery/fitting1.png"
+        ],
+        "seed": null,
+        "promptSha256": "4b49457e3fd4bc1885b8cd28eeaf0b00c0c79dd5c908a8de00ad808e81610cde",
+        "recordedAt": "2026-12-18T12:20:49.513Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "84dfca320d7bfdc2803e8c0fa4e0bd8e4ef5981ca501c879e282729beec53894",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair5.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe10",
+        "robe11"
+      ],
+      "variantTags": [
+        "pair5",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair5.txt",
+        "references": [
+          "art/generated/gallery/fitting1.png"
+        ],
+        "seed": null,
+        "promptSha256": "46fb3557b5144b6ceaa9b16cfa35f2b8e945d28484ec54cc79034ae17d2b0d19",
+        "recordedAt": "2026-12-18T12:26:52.800Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "def9925ca552b8dc2558b7b68d43fa2e1ac267be171de2a72367c96879456a4c",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair6.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe12",
+        "robe13"
+      ],
+      "variantTags": [
+        "pair6",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair6.txt",
+        "references": [
+          "art/generated/gallery/fitting1.png"
+        ],
+        "seed": null,
+        "promptSha256": "7d6c8e7b4420074652549d275f9e32bf45157d3d6375345179741d2a3e7a5c4e",
+        "recordedAt": "2026-12-18T12:21:21.600Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "d19ce11b0f3119d949d1812d4a8d2c2768e7f0f7ab043ebd3754c32fe1ba3d75",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair7.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe14",
+        "robe15"
+      ],
+      "variantTags": [
+        "pair7",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair7.txt",
+        "references": [
+          "art/generated/gallery/fitting1.png"
+        ],
+        "seed": null,
+        "promptSha256": "31592fafab8df39694fb6d0b8c2386c44a3321eb7fd564938d8aa4fc8f86052d",
+        "recordedAt": "2026-12-18T12:23:35.601Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "1ac33fd7dbdf4fb753fad81de34fdae7c01ae6988b00db2f691371ac5d8999f7",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair8.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe16",
+        "robe17"
+      ],
+      "variantTags": [
+        "pair8",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair8.txt",
+        "references": [
+          "art/generated/gallery/fitting2.png"
+        ],
+        "seed": null,
+        "promptSha256": "73ea1371bd513cc009b71d31a41c80c0840fd133eb5031c7873a4f15b567f7c6",
+        "recordedAt": "2026-12-18T12:25:43.294Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "a628a70eae064e0bf5b119b9b78ca09cf15dd9322422e39c3dbda764d9dd23d2",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/costumes/pair9.png",
+      "usage": "animation",
+      "contentRefs": [
+        "robe18",
+        "robe19"
+      ],
+      "variantTags": [
+        "pair9",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/costumes/pair9.txt",
+        "references": [
+          "art/generated/gallery/fitting2.png"
+        ],
+        "seed": null,
+        "promptSha256": "5282929b9617d1a5bcf1e25458d1dccfd152a1ca8ff33713f5473d5a75016ea1",
+        "recordedAt": "2026-12-18T12:28:00.576Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "1bade1ff02b305d9ff17a8c79d13490165f65a16e58effa12158161a2faa4a24",
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/practice/court.png",
+      "usage": "panel",
+      "contentRefs": [],
+      "variantTags": [
+        "practice",
+        "court",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/practice/court.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "5996b5879b5a1eb0b825529610a13c53d00d30e581ff570cc764176775adcf27",
+        "recordedAt": "2026-12-18T12:58:23.972Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1672,
+      "height": 941,
+      "sha256": "0557148da3e4b37cde9fae049ac32120ec5e9c34540bf3d6ab77fceab5c0a287"
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/practice/dummy.png",
+      "usage": "atlas",
+      "contentRefs": [],
+      "variantTags": [
+        "practice",
+        "dummy",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/practice/dummy.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "dc96ea63f94f7a28669b9957c30ffc7894a0bd2691e72f0747e249eebd223594",
+        "recordedAt": "2026-12-18T12:58:23.980Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 2172,
+      "height": 724,
+      "sha256": "1d909b67029ee1c9d0a452297b7403a4c0012c1351e494ca79383ed9292756cb",
+      "grid": {
+        "columns": 4,
+        "rows": 1
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "gallery",
+      "source": "art/generated/practice/brushes.png",
+      "usage": "atlas",
+      "contentRefs": [],
+      "variantTags": [
+        "practice",
+        "brushes",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/practice/brushes.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "73e7afd5992d9d95167c35d478c26d33e456655e8bd9b22b94da08f6597d5c60",
+        "recordedAt": "2026-12-18T12:58:23.985Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "cc17be9c07d679eb19f496826665edea6ce3aee975e64b66f0a7e5fa8775cfd1",
+      "grid": {
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/society/sect.png",
+      "usage": "background",
+      "contentRefs": [],
+      "variantTags": [
+        "society",
+        "sect",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/society/sect.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "90691c3c829a3f757fff56d1afdbc9b8fe7dc4f464b2486a56c428b9b56edd58",
+        "recordedAt": "2026-12-19T13:09:45.660Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f32e9901ff475fafb1466de92894425ebadfdd3e090b7f4eb924c18a1b98c5ef"
+    },
+    {
+      "status": "candidate",
+      "scope": "world",
+      "source": "art/generated/society/cave.png",
+      "usage": "background",
+      "contentRefs": [],
+      "variantTags": [
+        "society",
+        "cave",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/society/cave.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "1c259d97e0fcc72bbcb41a3006f079283e6b8aa81b1b5314d31739ea350e6643",
+        "recordedAt": "2026-12-19T13:09:45.719Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "016c543b5f471595aecfd44d08dd2d07749f0429cb7f475406d11a65ffe7c296"
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/society/people.png",
+      "usage": "atlas",
+      "contentRefs": [],
+      "variantTags": [
+        "society",
+        "people",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/society/people.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "b9cbe629ac133ee42abca4bd7067c0c50ed107c27af337b602880fb2b30d8114",
+        "recordedAt": "2026-12-19T13:09:45.763Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1448,
+      "height": 1086,
+      "sha256": "e8ed730586538f59addbfb5c849ed7aade41584dc478b648908a86eb578c03cc",
+      "grid": {
+        "columns": 4,
+        "rows": 3
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "ui",
+      "source": "art/generated/society/ore.png",
+      "usage": "atlas",
+      "contentRefs": [],
+      "variantTags": [
+        "society",
+        "ore",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/society/ore.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "81cdfba7600d0e13b1dce6fc1dba664b8ba921c62b121d42a4672ccfae94881c",
+        "recordedAt": "2026-12-19T13:09:45.810Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "371db56b4d740720dbfc640990f0dddf38cf98c9115652c5b18a915c0a48dcd4",
+      "grid": {
+        "columns": 3,
+        "rows": 3
+      }
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/atlas14/cavern.png",
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "cavern",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/cavern.txt",
+        "references": [
+          "art/generated/gallery/cavern.png"
+        ],
+        "seed": null,
+        "promptSha256": "113a72b5fa545f8886f439a5c7aa7ce76132729e2aac38292bffb518d29b3c22",
+        "recordedAt": "2026-12-20T15:15:25.966Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "4b133442e31477a821f3b3f8e4be9cb613d4109d85b5f7c2e455493a04ecc5c8"
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/atlas14/claw.png",
+      "usage": "animation",
+      "grid": {
+        "columns": 5,
+        "rows": 3
+      },
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "claw",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/claw.txt",
+        "references": [
+          "art/generated/regions/beasts.png"
+        ],
+        "seed": null,
+        "promptSha256": "8b628227935cf719baba3a3bcdc3a32177842a9b00bb1c1ecbf1f51021ca870f",
+        "recordedAt": "2026-12-20T15:15:25.970Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1619,
+      "height": 971,
+      "sha256": "43b7e5dfbf9a6b8893b5a8160e5e0ccc276b490f5ac8155f40375c2ed517e401"
+    },
+    {
+      "status": "candidate",
+      "scope": "ui",
+      "source": "art/generated/atlas14/folio.png",
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "folio",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/folio.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "8eef375715c1b136c84738cec74f8274316a0b2c9a026444e0c46ba4098c7156",
+        "recordedAt": "2026-12-20T15:15:25.971Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "98b609cfe8961e11ff10b2a0afab8745f99b369904f85815f0a003bc9b9b3ce7"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/atlas14/halls0.png",
+      "usage": "atlas",
+      "grid": {
+        "columns": 2,
+        "rows": 2
+      },
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "halls0",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/halls0.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "4ed2f7bc7592ba7f0078b99a830c94be5d1f39cff8e1d7c62598b04c1cfb3fcc",
+        "recordedAt": "2026-12-20T15:15:25.973Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "084b2fbc3d66c5cc39c9af94857ce2d6038fd6370d3d8e57a5e8d5d9ee934b1b"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/atlas14/halls1.png",
+      "usage": "atlas",
+      "grid": {
+        "columns": 2,
+        "rows": 2
+      },
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "halls1",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/halls1.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "1a1698a00f2ad1d19e895a40ec5af85903ec68af0f570c0d70783ef02c45b62b",
+        "recordedAt": "2026-12-20T15:15:25.975Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "43a3aa363933aef14ae3cc1bd1f2beeb42a0b509cf16e8bca7b8453928a17ae1"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/atlas14/halls2.png",
+      "usage": "atlas",
+      "grid": {
+        "columns": 2,
+        "rows": 2
+      },
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "halls2",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/halls2.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "2c6274670b66b2d47a31dcca58928cb528d8db9982022ce8f8c7da91124239c7",
+        "recordedAt": "2026-12-20T15:15:25.977Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8b2c2a5b25ee60e7418a14ca5e18551686e6db978071759b86ab0134d7fece7f"
+    },
+    {
+      "status": "candidate",
+      "scope": "ui",
+      "source": "art/generated/atlas14/lacquer.png",
+      "usage": "atlas",
+      "grid": {
+        "columns": 2,
+        "rows": 4
+      },
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "lacquer",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/lacquer.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "44a27a985476f963c4ce0f6dad36a315b222ba7388102752cc1455c04140c61a",
+        "recordedAt": "2026-12-20T15:15:25.980Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "7b3446877432a755c4b09b120e39207e7300583235df2b9490ed0eb4c7defa40"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/atlas14/mesa.png",
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "mesa",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/mesa.txt",
+        "references": [
+          "art/generated/gallery/mesa.png"
+        ],
+        "seed": null,
+        "promptSha256": "113a72b5fa545f8886f439a5c7aa7ce76132729e2aac38292bffb518d29b3c22",
+        "recordedAt": "2026-12-20T15:15:25.982Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "9222d226231ab8e5a9513b6b5b0140446dbb8527b1bb0ad47fc4ff944be22232"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/atlas14/outskirts.png",
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "outskirts",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/outskirts.txt",
+        "references": [
+          "art/generated/regions/outskirts.png"
+        ],
+        "seed": null,
+        "promptSha256": "113a72b5fa545f8886f439a5c7aa7ce76132729e2aac38292bffb518d29b3c22",
+        "recordedAt": "2026-12-20T15:15:25.985Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "703b2a3dca88192ac384c663eefa8984684e134c7379cf1fa599fbd510f5e916"
+    },
+    {
+      "status": "candidate",
+      "scope": "characters",
+      "source": "art/generated/atlas14/pounce.png",
+      "usage": "animation",
+      "grid": {
+        "columns": 5,
+        "rows": 3
+      },
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "pounce",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/pounce.txt",
+        "references": [
+          "art/generated/gallery/champions.png"
+        ],
+        "seed": null,
+        "promptSha256": "bb2f548465e3cfacbe2a452550aedeb2713d2815920f0a97cf5dbd659328c0ae",
+        "recordedAt": "2026-12-20T15:15:25.987Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1774,
+      "height": 887,
+      "sha256": "1fe44261e13961e3c3a91301b06800da01f84cff8d68e6155bc9b29e49d65904"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/atlas14/quarter0.png",
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "quarter0",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/quarter0.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "d7a5f92892d0e1aa95dfa0dec47b1d1a6758c27de91d4b61e9e7ca6aa462dc25",
+        "recordedAt": "2026-12-20T15:15:25.990Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2f7e7795b00056e832e4a71c8c504804498091a9cdeeae39734b0eaa7a260561"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/atlas14/quarter1.png",
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "quarter1",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/quarter1.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "39e909cc08cd86fdfa436a85052f242fd5f04fd5afc889fe3e9da477d7240043",
+        "recordedAt": "2026-12-20T15:15:25.992Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "e4cb5b12c711a9c96f20c6624d2ff0fc822e8ff2e2d4d5d2fd7688e6f2ce3129"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/atlas14/quarter2.png",
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "quarter2",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/quarter2.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "0bff642664f81e3ba7374fbcba04724445c8a6300da9879b62aa3ff6c68a00e0",
+        "recordedAt": "2026-12-20T15:15:25.996Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "21ac0cf83b69ea9879a886fc826ef54d5cd54c7b1d6bb2ddd6b5a89bbf456f2a"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/atlas14/quarter3.png",
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "quarter3",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/quarter3.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "fd54ef1c48057e38394a5f058f03077eae35a7681888e0fecdaa82509bb3331d",
+        "recordedAt": "2026-12-20T15:15:25.998Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ed22d03a157975057f7d9ac725b1f3cc46aa45d7c2732e4b532c11b1358e9b23"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/atlas14/sanctum.png",
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "sanctum",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/sanctum.txt",
+        "references": [
+          "art/generated/gallery/sanctum.png"
+        ],
+        "seed": null,
+        "promptSha256": "113a72b5fa545f8886f439a5c7aa7ce76132729e2aac38292bffb518d29b3c22",
+        "recordedAt": "2026-12-20T15:15:26.001Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "78534793fc3eb91cb1e738589ad090af5f2d48017342108f4ccf7dceb223c33b"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/atlas14/terraces.png",
+      "contentRefs": [],
+      "variantTags": [
+        "atlas14",
+        "terraces",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/atlas14/terraces.txt",
+        "references": [
+          "art/generated/gallery/terraces.png"
+        ],
+        "seed": null,
+        "promptSha256": "113a72b5fa545f8886f439a5c7aa7ce76132729e2aac38292bffb518d29b3c22",
+        "recordedAt": "2026-12-20T15:15:26.004Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "46c2f033c321107f76636eedb6085462b286471f34cf0cece822dd10c29b43be"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/attire0.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "attire0",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/attire0.txt",
+        "references": [
+          "art/generated/gallery/fitting0.png"
+        ],
+        "seed": null,
+        "promptSha256": "b4531087072343921fe47ad8bd62cad6d643bb3c81b4932e66467685749d9410",
+        "recordedAt": "2026-12-21T04:30:06.609Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "b745ab91b9357247243bb27ba97365f4f12bd19cbf403fe521f4670103bb5d29"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/attire1.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "attire1",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/attire1.txt",
+        "references": [
+          "art/generated/gallery/fitting1.png"
+        ],
+        "seed": null,
+        "promptSha256": "b4531087072343921fe47ad8bd62cad6d643bb3c81b4932e66467685749d9410",
+        "recordedAt": "2026-12-21T04:37:33.483Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e6b09621291159bb72b3a0415ecd68c445e6b0391b8f1d609878c9d0da343279"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/attire2.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "attire2",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/attire2.txt",
+        "references": [
+          "art/generated/gallery/fitting2.png"
+        ],
+        "seed": null,
+        "promptSha256": "b4531087072343921fe47ad8bd62cad6d643bb3c81b4932e66467685749d9410",
+        "recordedAt": "2026-12-21T04:36:19.882Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e64669f4cfce52916569c24be29296b6b348fb3a622a78f077c631820e9c1165"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/attire3.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "attire3",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/attire3.txt",
+        "references": [
+          "art/generated/gallery/fitting3.png"
+        ],
+        "seed": null,
+        "promptSha256": "b4531087072343921fe47ad8bd62cad6d643bb3c81b4932e66467685749d9410",
+        "recordedAt": "2026-12-21T04:31:11.669Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c551080f3b300e37e3e1a3ff5561b0f873803066fec241f210c8c224bbbe7f55"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride0.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride0",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride0.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "fb02375d485867ac32c6783b9b2ae4fa88c5a6e25c11106709354eed33314342",
+        "recordedAt": "2026-12-21T04:25:56.906Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2e6fbfdec3f6413733c68dd798e7cfdea872a8a96a648c99ea4e0df47ca6d85b"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride1.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride1",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride1.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "8dc60dca0764fbb1d5aeb757e93c77b367d3f4e37662d2918f9400976a2bc902",
+        "recordedAt": "2026-12-21T04:24:03.174Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "883e926dea11721fc15baf519480ecfb70dc58f5c838324e6d1a723c625a3cf2"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride10.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride10",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride10.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "ac393e12e99c75d9368a3ed19e8d32b1f44652fe8f6d1855f4850f8dd5a076a6",
+        "recordedAt": "2026-12-21T04:30:15.663Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "026d5aea0077d6a1b4e79e8b65d6d2da8849dbe5ee4bc4b7fa6f24c2a591af20"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride11.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride11",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride11.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "7bdfc1103745a80a0c836f24781da8efd3ddbe3f111b1e2932a556225c52bc12",
+        "recordedAt": "2026-12-21T04:37:31.211Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "6b78c24f8ab77d87b4f7207264e92443e4d0aab75134c1953259bc3ce06d57bf"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride12.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride12",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride12.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "8fa4195e842f6d7092f3b0891a6ec083d7f12347a64b61999743c529433ea5e0",
+        "recordedAt": "2026-12-21T04:22:21.114Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2d36ec9e7ca628a8742638f52e6bf98c8a23b692291446e06f5e53d0c5ec1fd3"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride13.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride13",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride13.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "e6b1a1ea4183fd7cc1aca878aec2e7b5de3700d0a06ad6cfb2f812c952f24a33",
+        "recordedAt": "2026-12-21T04:38:22.597Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "7482fe74741ab5d7ba032505507e6f0f7bd7481339a8082161dc2bdb377bf555"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride14.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride14",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride14.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "94da9b966eac8fdb52d6a80df432e843072a968cffb575ac3343188f235d88d9",
+        "recordedAt": "2026-12-21T04:36:35.651Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b738f930675274e22e100f540ce3b915a3a6170ceb2745a5c3060938e2fa96b5"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride15.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride15",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride15.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "0f6a0e60a5ebc27631e57a3bc8d51c9b5f0d664b0d4d18ae0dd6ef726b86ce5e",
+        "recordedAt": "2026-12-21T04:23:12.991Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "46cd143c2f98e0ea592b9754eb7a44f83fef246f76acad2aa105c1e66ff31410"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride2.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride2",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride2.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "ea6756b13e3b590f49bac34541235813d27fd4b548803d8c28bc80f8dde42b57",
+        "recordedAt": "2026-12-21T04:24:58.943Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d195a6fa9760f8533b350d59cf72b442984b58eb4053c64951bb75be7e597061"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride3.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride3",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride3.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "db38439ac0e6a9ee04f2de94102de441c2c7a60d18c7e757522dc6034733823b",
+        "recordedAt": "2026-12-21T04:35:39.714Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "41aada10be14836d47f8af005ad266478c6e07f3b44a243073ee8440b84837d9"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride4.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride4",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride4.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "149dbe08d4bb75adb6dacdab298fb5687a8853bd93762a69d0cdfaf914133346",
+        "recordedAt": "2026-12-21T04:28:25.008Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "bc731cf084963d5e5e15c5addab5c7e4632856119bec55c7e55a9547d1448618"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride5.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride5",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride5.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "74c27f34a3df7d438a989ec4c9e38cd64d0e003620cdc623b3990327ab77161f",
+        "recordedAt": "2026-12-21T04:26:47.627Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8a23195e9f805a8a5b2d381d29c471d3c222d2f2b502aae3c7c15567f83a7d41"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride6.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride6",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride6.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "a0f09feca2408aae5fa885e4c22ef014c548d4b292e126c5df25253c4b9cb24a",
+        "recordedAt": "2026-12-21T04:31:11.438Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ed59ac6a06102209551e72cdd8639f155a7faaf25f5f1b0a3d19f74e51efa555"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride7.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride7",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride7.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "5e3bbd8532b315de5f9b1c361d040d6681741654eca3aebfcd34c72398e90600",
+        "recordedAt": "2026-12-21T04:27:28.899Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "401b5db75e2ecac6f4424591ee7a78badda658e4f2add4bcb7810d2e65b0656d"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride8.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride8",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride8.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "a0924f023fdc1288eee5c7725878913c4033bc99592cfbb45dd1cee3bcaf12e7",
+        "recordedAt": "2026-12-21T04:34:45.070Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "407f940259f72b599654438dd2399d9394f80ca17f98179c3c730434fc27119c"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride9.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "ride9",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride9.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "8c2552d2a8e11692bba79469cab709ffb17892454b82de798271a82eb7535001",
+        "recordedAt": "2026-12-21T04:29:19.995Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f60efdc4d8e0db769d800cc32a6a3b0d6362c980853539f1b238b55242c56cf7"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/riders.png",
+      "contentRefs": [],
+      "variantTags": [
+        "mounts",
+        "riders",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/riders.txt",
+        "references": [
+          "art/generated/intro/heroes.png"
+        ],
+        "seed": null,
+        "promptSha256": "5f3ade8db14cfd7252019943b6b3323ac8b678faa7edf757057a8367e3ae6d14",
+        "recordedAt": "2026-12-21T04:29:29.888Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "fef4b8efb52587f96de29da36094ad5693129c1dea335951e4e5e8b7bffb7ac6"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride16.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "ride16",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride16.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "6d39480af12d5e8236fdb6769f9ff95f1dc3658266de75cf49f6f9bbea4c95be",
+        "recordedAt": "2026-12-21T06:28:09.048Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "1fe92cf6b36704c4308ef768cba5d3fae96f05c5e62bbc6cd7706388724c8515"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride17.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "ride17",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride17.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "5ca85a5ae190bce1ab809db4b7165eb3629f4bef970501cb62f53ced3d6731d5",
+        "recordedAt": "2026-12-21T06:28:09.045Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "25373ce57dfb175292680d7c47a7c791a54cdcd3fe57efec01cd99672f4a79cc"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride18.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "ride18",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride18.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "c134e27f60ed76e52fc3b4f6d53a6beac48c874e00a48442cd0a83dc141dfde7",
+        "recordedAt": "2026-12-21T06:25:39.237Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "29b530c4a234252b477c09be4b04106addfdffd1f5b33327df0953cf0d2cda36"
+    },
+    {
+      "status": "candidate",
+      "scope": "mounts",
+      "source": "art/generated/mounts/ride19.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "ride19",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/mounts/ride19.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "26ae5551fb2fb06ebc6df584cd156105b053d49754000530f88332e2bb7aeac4",
+        "recordedAt": "2026-12-21T06:22:34.093Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "3574d78e691c3d1786b1c7de93e15403d30e5ba30b6c68f4888c160151e3bcac"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/march0.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "march0",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/march0.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "5625d3240fcea4edd30a1d894df784d2156ae2f8784915ece33a28e3768fbbf7",
+        "recordedAt": "2026-12-21T06:24:07.877Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "07f6f2d4008b97bf89b3b10a860d9587419bec078258a7a41a57db0421e77362",
+      "runtimeSha256": "dd51f1b19c2a666a848eac280060e05b0c1a05cca60365d9ac7d21fe60632ce8"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/march1.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "march1",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/march1.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "5310d5b4c3cf4249ae7d88f0dcbb6204d89d552342e248edea423fa64d68e201",
+        "recordedAt": "2026-12-21T06:20:07.543Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "19ae1857f41b01170708db80ad2545574a7c34260e8519c9b776c8f51d56666e",
+      "runtimeSha256": "4cd1ad0535777b6bad86b91351c783d35a95b85e3a88d9436fe54c85bcea0655"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/march2.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "march2",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/march2.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "59b2b6593298e62ec52755d58757925526969964f20f2f15e7bde56624511d47",
+        "recordedAt": "2026-12-21T06:33:22.362Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "4c33db3f2c8bba221dbeb97beb363c172bfc476118f8ce0af6e39912e532ccfa",
+      "runtimeSha256": "2b75aa6cd0a008f56e43434ab7e90b13485d38a2826f5890179ae94ee26859a8"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/march3.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "march3",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/march3.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "09a00c0849dfbfc9844c8398e5845f3abfb6fd9ebad84dba1ea81b283b6edecf",
+        "recordedAt": "2026-12-21T06:30:28.176Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d07749ca22f60eda92e33c6af071aa6d52d51ba1b96302fae4ba38be3b0166c4",
+      "runtimeSha256": "b434bd2687d3532f83d1f1d4720f317ed9b1e955b3523b334bad18dca83bf8c0"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/march4.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "march4",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/march4.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "fdf00c354ec1e0bed02e6a35cdfb2ce6337d00ab26cb39f632b836d83ae84995",
+        "recordedAt": "2026-12-21T06:28:53.407Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "24ac85a78249f76d0bd32dfb765ae39a163f137e68798d941cb4b6d1f9ea1f1d",
+      "runtimeSha256": "754f14a69933e681d396a073d6ea9e247028e7c0809b019d52488a87bb05f928"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/props0.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "props0",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/props0.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "31def7993b656b614a3a811095c93165ad851025dbb56259ac8c36462f20ca98",
+        "recordedAt": "2026-12-21T06:24:48.782Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "067b06fa3789cf81ab03d1f43ddc943ab166170569d0d078f008a82962fc6376",
+      "runtimeSha256": "dfd414b5fd4d01b6743dccb54781f84f0f5709e64634022c81ae32e7edf7755f"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/props1.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "props1",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/props1.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "9be24d8fd0842d40439a8f068c10c51254132878126516f394580fbc065da4db",
+        "recordedAt": "2026-12-21T06:34:21.565Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "994ef92b5675ea7f7660b75e78b011276b355c18742802d2ef3c7a1ce28531f1",
+      "runtimeSha256": "554846cd491e98caba1ca58c0f7af783587dbae4ac7d155b6803dd687e966b2c"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/props2.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "props2",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/props2.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "bcc8deddecc2da6796454deaffffe5e83928953b53dc3ef69148a4e1a0359759",
+        "recordedAt": "2026-12-21T06:18:57.346Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2bbaa252afde5270feaf883ed7c255de7455eb837f46db5ade383eccef476ff1",
+      "runtimeSha256": "2728a5c0569c7e76ddd5c0997ee3b4876d1fb94ccee431290c2d75559831c6a8"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/props3.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "props3",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/props3.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "a74f3a2b5858103930389a8d93ff104e120a8da18fc6bb66ba04d8aec7d9b92e",
+        "recordedAt": "2026-12-21T06:28:09.044Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8ae8db078a89c65cb194920a63999295f61e86a3bb3a21c56688b5bc640da3a6",
+      "runtimeSha256": "7689a9432cf3f516cbfa4bd08a5bdd4a40cf793fe535036df18ccba74200c821"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/props4.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "props4",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/props4.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "7e1c5fb9e26cca53fdc9156850c1870352383162f5fbb7d374f5b72ea6977157",
+        "recordedAt": "2026-12-21T06:23:25.178Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "efaa30a18d8fe1ab60873c28ebac712469af5395cb5defb6e1742f6d455c5201",
+      "runtimeSha256": "bcaa00805d509908716010c4b7f3edadea60fb981a7f5d6b4fda3e908648b798"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/soil0.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "soil0",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/soil0.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "f9103626010c414024c4d236bdaeacd9d9df8d544d0f4b2e948f2f07f54ca7cd",
+        "recordedAt": "2026-12-21T06:34:21.566Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ae78ef4e112cff8dcf58ea3c4db5a49cce76a3db1a9634d23595dceee130add1",
+      "runtimeSha256": "910fc65f9373d3cb7e6e396f79d4f4c9e37b910012467f06493828955a3cb66e"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/soil1.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "soil1",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/soil1.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "148c11799877ce736069787b168cefec43ad2255901da309955e6a80668df54d",
+        "recordedAt": "2026-12-21T06:21:32.317Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c917ca2e95ed1db0bc84d907d2b3801fea2ef7a1b0f57fb17f8782e0c7ad9ab2",
+      "runtimeSha256": "dc5af30bf3efcaa28562bc85ecb2f392f8cb5b2c8ada904609bb73f6dafabb33"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/soil2.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "soil2",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/soil2.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "11317440d8f7ede16e242928da9a5077a3169d0c5e3b54336542fd7cd3970bc4",
+        "recordedAt": "2026-12-21T06:29:40.142Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "9a9251856ab978d745b9b5e7cf7f657e3e5527b66c116a9cae024cb33adf454f",
+      "runtimeSha256": "360636ed9b225d36251a597ff6f5805da7a70ece5f3702100b39ce1a88349f2d"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/soil3.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "soil3",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/soil3.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "283d5692efd3ddb44651cadd7555c1cd9b8c77b3c42d33edf49f5e7656660c18",
+        "recordedAt": "2026-12-21T06:34:21.556Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "3fc6b3289d91436ca1327516e5e43195fffb80410d33e688171ee85fce71502f",
+      "runtimeSha256": "3eece08589f344695f2bff825a2962c81ffbfd45cd590d72c71adab3fe94c72e"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/soil4.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "soil4",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/soil4.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "eb2e3797235eb5d2b5ef8939b5021d4a76ea6d1db05b9e4217074bee1a12b69d",
+        "recordedAt": "2026-12-21T06:20:49.076Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ab5a4fe51ca68bed1fde83031f07865a4dfb04f6a018585daf183a5a5919a92c",
+      "runtimeSha256": "0f5427257f3f51e6fd05117b8b8e0037a4d17c6464767bd7c692a0d71bb358fe"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/south0.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "south0",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/south0.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "f94a76251d33a21dade8fe29fc0c1afc3bb6c9f2ffeb692dc0565e8e2d00939a",
+        "recordedAt": "2026-12-21T06:34:21.559Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "7329f612176c12eab24ba37831855430566f82ae359cc36014320011c3774f0c",
+      "runtimeSha256": "44a8cc3df8bd7281163e0517925779525b90586d4d222ff7849e50e810b67ca6"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/south1.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "south1",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/south1.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "464555513d9ae6438630ed64aa176a9670d9a45ae3a0fcdfe4abdd6ddf18771a",
+        "recordedAt": "2026-12-21T06:32:51.597Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "033974d99d2573e51f3464916dc737926faf7d23a814f09893110da28bd85f60",
+      "runtimeSha256": "babcc258b6b10fa817ed775de83f58d612e0393a961ec7e02275fcb19096f249"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/south2.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "south2",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/south2.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "7f02bc2bedbf4c3ba7b3b318797111010d60f22d41b95f41aaa24cc70f3c7341",
+        "recordedAt": "2026-12-21T06:34:21.556Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c89b48f638b210faa66bda41061ea62e45f0bbcb5be026e307a0a0285dfed151",
+      "runtimeSha256": "ffa496c433db80ee7b3101bd2c5732a379b7bc58d37ca8455533cdc2e9fdcad0"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/south3.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "south3",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/south3.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "8f1561e3ce61457ac53524865460bcbaed9d9e268960e31aa3e0897d04b06f16",
+        "recordedAt": "2026-12-21T06:34:21.576Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f9e7d0ddf2daa9c846c22cd1e764eb8a80e95e738cdf1883e5f8b00c5358402b",
+      "runtimeSha256": "dbced68a0b12f9fa64fd658561006ff02b06292814de139f38eafbec0032b309"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm16/south4.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm16",
+        "south4",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm16/south4.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "85b371a5961fcf2f9e1e6f5751e5fd311f5b56a032b084b54fbdf5e804a98b2b",
+        "recordedAt": "2026-12-21T06:33:35.019Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a323df10bb4c34609694223ce78c9cbb3a4dea8e33353e7bd5d7b44294b7e2b5",
+      "runtimeSha256": "1891f2a55c7b878e08e3102b0ef789258bc99aa69ac89f426b001e15d6044b19"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm17/cascade.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm17",
+        "cascade",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm17/cascade.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "30b802fe25fd83d958c9ebe53429fac58a6a973fa0c2fe454a340833d4e5d07f",
+        "recordedAt": "2026-12-21T12:57:49.740Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1881,
+      "height": 836,
+      "sha256": "6079a332057f915d6c29ca9b6fa54eacbf62c001d7e0c8fc90ee5f4866bd79e7",
+      "runtimeSha256": "08b2a2115fc477bdabc82e588efc68a1824acfda48a51473d05ab1bea12aabfe"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm17/dunes.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm17",
+        "dunes",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm17/dunes.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "69496a2260877ba589e7c74300d0d5c8282428faa08d0c9426832b9283eb254b",
+        "recordedAt": "2026-12-21T12:59:02.361Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1881,
+      "height": 836,
+      "sha256": "b9bf196a724a14572c288310bc9d50053550db9e7a38b4d23bd5acda0f10cfe6",
+      "runtimeSha256": "2f58d07de3fc984b5fd55367e752eff8c8e00fc9bd453a066f1fa92a7b445f2d"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm17/grotto.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm17",
+        "grotto",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm17/grotto.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "2753f745583ff3f682ece6e152f5a6137f973c0ed302744f4c7945ff8c3deafc",
+        "recordedAt": "2026-12-21T12:57:00.316Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1881,
+      "height": 836,
+      "sha256": "a367721cca1ff63eaeb22bf3b0a99767761682d1e2151b1e3cf465a6116d1414",
+      "runtimeSha256": "92821647695b75086c039979e8a6a53165ca13f239599e408ba9c645d39bee1a"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm17/outskirts.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm17",
+        "outskirts",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm17/outskirts.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "c1de61baab0dd30f6d91bf5ea2312d7df5f8ee993e24e2c33422e99fa5b852ad",
+        "recordedAt": "2026-12-21T12:59:02.364Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1881,
+      "height": 836,
+      "sha256": "38ad2cc7884e61958bb133ed91c1b137e6ade46f741727f5dc007254c554348b",
+      "runtimeSha256": "d33ab462ef1675deb78534af7bac1c2f5710e8703ab63bd9d0aac262e135b0a1"
+    },
+    {
+      "status": "candidate",
+      "scope": "society",
+      "source": "art/generated/realm17/reactions.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm17",
+        "reactions",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm17/reactions.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "0ae94462eccbdc67a0fd9bf569c567b0b0e9002a3fa6b465db66a0cf3b072aa4",
+        "recordedAt": "2026-12-21T12:56:59.146Z",
+        "model": null,
+        "transparent": true
+      },
+      "width": 1254,
+      "height": 1254,
+      "sha256": "6deeb07acb4fade313700ca2627bd7978980f79219586fa3df90f3847324c855",
+      "runtimeSha256": "ec3617d73bcf9663a58f6cc2cfc6c7d4e58383d982df5a1fe2ffbf5aadcddd0d"
+    },
+    {
+      "status": "candidate",
+      "scope": "regions",
+      "source": "art/generated/realm17/seal.png",
+      "contentRefs": [],
+      "variantTags": [
+        "realm17",
+        "seal",
+        "draft"
+      ],
+      "approval": {
+        "art": false,
+        "design": false
+      },
+      "generation": {
+        "tool": "image_gen",
+        "prompt": "art/generated/realm17/seal.txt",
+        "references": [],
+        "seed": null,
+        "promptSha256": "0d075e49caa23ed8baba1739a3a77232825715281b7d3282f167ff27fd21794b",
+        "recordedAt": "2026-12-21T12:59:02.456Z",
+        "model": null,
+        "transparent": false
+      },
+      "width": 1881,
+      "height": 836,
+      "sha256": "60295d618b83f5201986ff8794c5c2f772e0cab91d167aa866771783848502e5",
+      "runtimeSha256": "0ab503259f82969e8c91d777b95eaa43dce3260f36af22f7c3fbbb6355a34831"
+    }
+  ]
+}

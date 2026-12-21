@@ -1,0 +1,620 @@
+0001 Narrative Design Bible + Playable Onboarding Specification — VL Game Tu Tiên V0.1
+0002 Cơ sở nghiên cứu, canon tham chiếu và quyết định thiết kế
+0003 Bản thiết kế này không chuyển thể Phàm Nhân Tu Tiên, không dùng Hàn Lập, Hoàng Phong Cốc, Huyết Sắc Cấm Địa hay các nhân vật, địa danh, cốt truyện độc quyền của IP đó. Phần nghiên cứu Phàm Nhân Tu Tiên chỉ được dùng để xác định những nguyên lý khiến mô hình “phàm nhân tu tiên” hoạt động tốt về mặt narrative: nhân vật bắt đầu thật sự yếu; tư chất không hoàn hảo; kiến thức, tài nguyên và thông tin đều quý; tu luyện là quá trình có chi phí; tổ chức tu tiên vừa là nơi bảo hộ vừa là cấu trúc quyền lực; và một quyết định nhỏ ở giai đoạn đầu có thể tạo hậu quả rất lâu về sau. Giới thiệu chính thức của Qidian cũng mô tả tiền đề của nguyên tác là một thiếu niên sơn thôn bình thường bước vào một môn phái võ lâm nhỏ, mang tư chất bình thường rồi từng bước bước vào hàng ngũ tu tiên. [1]
+0004 Về canon, tiểu thuyết của Vong Ngữ đã hoàn thành; cấu trúc xuất bản sớm đi qua Thất Huyền Môn, cơ hội Trúc Cơ, Huyết Sắc Cấm Địa, chiến tranh các phái rồi mới mở rộng sang Loạn Tinh Hải. Đây là một mẫu rất hữu ích về “mở thế giới theo tầng”: người chơi ban đầu chỉ hiểu một thôn, một môn, một chợ; thế giới lớn dần theo cảnh giới và quyền tiếp cận chứ không phải dump toàn bộ lore từ phút đầu. [2]
+0005 Hoạt hình phải được coi là một continuity chuyển thể riêng chứ không dùng để sửa ngược canon tiểu thuyết. Tại thời điểm kiểm tra ngày 15/12/2026, trang chính thức của Bilibili nhóm các tập hiện tại thành các arc như “Phong Khởi Thiên Nam”, “Ma Đạo Tranh Phong”, “Tinh Hải Phi Trì”, “Ngoại Hải Phong Vân”, “Trọng Phản Thiên Nam” và “Mộ Lan Chi Chiến”; trang cũng đang quảng bá giai đoạn chiến tuyến biên giới. Vì vậy V0.1 dưới đây cố tình chỉ lấy nhịp tiến triển phàm nhân → tiếp xúc tu tiên → luyện khí → lựa chọn tổ chức → Trúc Cơ, không cố chạy theo tiến độ hoạt hình hiện tại. [3]
+0006 Bốn repository được dùng theo bốn vai trò khác nhau. FanRen-unity hữu ích nhất để nhìn cách một fan project ưu tiên trải nghiệm cốt truyện trong Unity; chính README nói mục tiêu đầu tiên là đưa người chơi trải nghiệm hoàn chỉnh câu chuyện và combat/luyện khí/luyện đan sẽ được bổ sung dần. Tuy nhiên repository này tuy công khai source nhưng tác giả cấm sử dụng code hoặc asset cho mục đích thương mại, đồng thời cho biết nhiều asset đến từ Internet và một phần lớn từ dự án JYNEW, nên không nên đưa bất kỳ code/asset nào của repo này vào sản phẩm thương mại V0.1. [4]
+0007 Immortality là tài liệu tham chiếu kiến trúc server tốt hơn. Repo hiện mô tả client Tuanjie/C#, backend .NET 8/ASP.NET Core, PostgreSQL, Redis, realtime transport, Docker; cấu trúc dự kiến tách Gateway, AuthService, GameService, RealtimeService và EventSourcing. Đáng chú ý, chính repo hiện xác định mục tiêu gần là vertical slice authentication → character → cultivation → basic combat, đồng thời ghi microservice implementation vẫn còn đang phát triển, vì vậy ta nên mượn boundary và data-flow, không giả định nó là server production hoàn chỉnh. [5]
+0008 xiuxian-structure phù hợp để làm ontology/data dictionary. Phiên bản hiện được repo mô tả có 27 hệ thống, 30 YAML, 269 tài liệu Markdown, 336 quan hệ/249 node và 245 test; các hệ thống bao gồm cảnh giới, linh căn, linh khí, yêu thú, đan dược, pháp khí, trận pháp, phù lục, công pháp, tâm ma, thần thức, tông môn và nhân quả. Đây là một ví dụ tốt cho cách tách lore thành dữ liệu có thể validate thay vì nhét tất cả vào prose. [6]
+0009 cultivation-world-simulator đem lại một nguyên lý quan trọng cho “thế giới sống”: NPC có tính cách, ký ức, quan hệ và logic hành vi; world state, event, region và sect được query riêng, còn thay đổi thế giới đi qua command API. Repo còn khuyến nghị sau một command phải query lại world state thay vì suy đoán kết quả từ cache local. Mẫu query/read model ↔ command/write authority này đặc biệt phù hợp với server-authoritative MMORPG. [7]
+0010 Từ các nguồn trên, quyết định cho VL Tu Tiên V0.1 là: client 2D/2.5D chỉ giữ presentation, input, prediction nhẹ và UI; server sở hữu nhân vật, inventory, RNG, quest state, combat resolution, gathering yield, crafting, breakthrough, reputation, world events và reward. Narrative được data-driven. AI, nếu có sau này, chỉ được phép sinh lời thoại phụ trong constraint; AI không được tự ghi quest flag, phát item, giết NPC, đổi economy hoặc quyết định outcome authoritative.
+0011 Tên làm việc của IP mới: Cửu Khê Giới — Vụ Mạch.
+0012 Fantasy cốt lõi: “Ta không phải thiên mệnh chi tử. Ta chỉ là một người biết sống đủ lâu để hiểu luật của thế giới.”
+0013 Phạm vi V0.1: từ phàm nhân tới Trúc Cơ sơ kỳ, khoảng 18–25 giờ main-path đối với người chơi lần đầu; vertical slice thương mại nội bộ chỉ cần hoàn chỉnh 120 phút đầu.
+0014 Ba nguyên tắc narrative bắt buộc:
+0015 Nguyên tắc | Hệ quả gameplay
+0016 Không có thiên mệnh bắt buộc | Không prophecy nói người chơi là cứu thế; NPC có thể hoàn thành việc quan trọng khi player vắng mặt
+0017 Nhân quả là quan hệ, không phải thanh thiện/ác | Một hành động tạo người mắc nợ, người bị thiệt, nhân chứng, bằng chứng, reputation và điều kiện tương lai
+0018 Tài nguyên khan hiếm nhưng không P2W | Không bán tư chất, Trúc Cơ, RNG reroll hoặc sức mạnh trực tiếp; scarcity phải đến từ world simulation và lựa chọn
+0019 Thế giới V0.1, bí mật trung tâm và dàn nhân vật
+0020 [Thiết kế mới] V0.1 diễn ra tại Thanh Khê Phủ, một vùng biên nhỏ nằm giữa năm con sông đổ về dãy Vụ Sơn. Người phàm chỉ biết rằng ba năm gần đây mùa màng thất thường, thú rừng bỏ núi, một số giếng có vị kim loại và sương đêm xuất hiện ngày càng sớm. Tu sĩ biết một phần khác: linh khí quanh Vụ Sơn đang giảm.
+0021 Sự thật nằm sâu hơn. Bên dưới Vụ Sơn là một linh mạch thủy–mộc đang chuyển pha. Khoảng ba mươi năm trước, một nhóm tu sĩ phát hiện rằng nếu để linh mạch tự chuyển pha, trong một giai đoạn ngắn nó có thể phun linh khí cực mạnh, tạo nhiều linh dược và giúp một số người đột phá, nhưng sau đó các mạch nước ngầm quanh ba huyện có nguy cơ bị phá hủy.
+0022 Một trưởng lão của Vân Trúc Môn, một thương hội phàm–tu sĩ tên Bách Tế Hội, và quan trấn thủ địa phương đã bí mật dựng Nghịch Triều Trận để xả áp từ từ. Trận cứu được hàng vạn dân khỏi một nguy cơ chưa xảy ra, nhưng có ba hậu quả: nó làm khu vực nghèo linh khí dần; năng lượng bị tháo ra trở thành “triều tinh” mà nhóm vận hành bí mật bán đi; và một số làng nằm trên đường phụ mạch bắt đầu nhiễm vụ độc.
+0023 Vì vậy phản diện chính không phải “ma đầu muốn hủy thế giới”. Đối thủ trung tâm là Tạ Vân Kha, chấp sự Trận Các của Vân Trúc Môn. Ông tin rằng nếu công bố sự thật, các môn phái lớn sẽ tranh giành linh mạch, chiến tranh chắc chắn xảy ra. Ông ăn lợi từ hệ thống, che giấu người chết và thủ tiêu bằng chứng, nhưng đồng thời chính hệ thống của ông đã thật sự ngăn một tai biến hai mươi bảy năm trước.
+0024 Câu hỏi cuối V0.1 không phải “giết ác hay cứu thiện”, mà là:
+0025 “Một lời nói dối đã cứu được người có còn là chính nghĩa khi nó bắt đầu cần thêm người chết để tiếp tục tồn tại?”
+0026 Các faction chính
+0027 Faction | Hình ảnh công khai | Nhu cầu thực | Player có thể gia nhập?
+0028 Vân Trúc Môn | môn phái tu sĩ địa phương, giữ an ninh Vụ Sơn | cần linh thạch, đệ tử mới và bí mật của Nghịch Triều Trận không bị lộ | Có
+0029 Bách Tế Hội | thương hội thuốc, khoáng, vận tải | muốn độc quyền triều tinh và đường thương mại | Có quan hệ, không nhập chính thức V0.1
+0030 Tán Tu Minh Ước | mạng lưới đổi tin của tán tu | cần quyền vào linh địa và bảo vệ trước môn phái | Nhánh progression đầy đủ
+0031 Ty Tuần Khê | quan phủ điều tra mất tích, thuế, đường thủy | cần giữ dân ổn định; không hiểu hết tu tiên | Đồng minh tình huống
+0032 Hắc Lô Phường | lò luyện tư nhân | mua nguyên liệu “không hỏi nguồn” | Nhánh xám
+0033 Dân Vụ Sơn | dân làng | nước sạch, đất sống, không bị tu sĩ lấy núi làm bàn cờ | Reputation riêng
+0034 NPC lõi
+0035 Lương Tế An là đại phu phàm nhân 47 tuổi tại Vọng Khê Trấn. Không phải sư phụ tu tiên. Ông là người đầu tiên dạy player rằng “tri thức có giá trị hơn một thanh kiếm”. Lương biết cây thuốc, nguồn nước và hồ sơ người bệnh, từ đó nhận ra vụ độc đi theo đường nước chứ không phải ôn dịch.
+0036 Diệp Ninh là thiếu nữ 19 tuổi, người chuyển thư thuê. Cô có linh căn yếu nhưng không muốn tu tiên; mục tiêu của cô là mua lại trạm ngựa gia đình. Đây là NPC dùng để nhắc player rằng “biết tu tiên” không đồng nghĩa “mọi người đều muốn tu tiên”.
+0037 Cố Trường Phong là ngoại môn chấp sự Vân Trúc Môn, Luyện Khí tầng tám. Ông thực dụng, hay nhận quà, nhưng thật sự bảo vệ đệ tử dưới quyền. Nếu player vào tông môn, Cố là mentor chức năng.
+0038 Tần Sương là tán tu Luyện Khí tầng bảy, sống bằng dẫn đường và săn yêu thú. Cô ghét môn phái vì cha mình từng chết trong một tranh chấp linh điền, nhưng sẵn sàng bán thông tin cho cả hai bên. Nhánh tán tu đi qua cô.
+0039 Tạ Vân Kha ở Trúc Cơ trung kỳ. Player V0.1 không thể thắng ông trong combat công bằng. Cao trào phải giải quyết bằng bằng chứng, faction, trận pháp và hoàn cảnh — một nguyên tắc quan trọng để giữ cảm giác “cảnh giới có nghĩa”.
+0040 Bạch Hạc Sinh là người điều hành Bách Tế Hội tại Thanh Khê. Ông không tu luyện mạnh nhưng kiểm soát kho, người vận chuyển, nợ và giá dược liệu. Đây là antagonist về kinh tế.
+0041 A Liên, 12 tuổi, là con gái một gia đình sống cạnh nhánh nước nhiễm độc. Cô xuất hiện rất sớm và chỉ là một NPC đời thường. Nếu player bỏ qua chuỗi điều tra nước quá lâu, gia đình cô di cư; nếu player giúp, họ ở lại. Không có “quest fail = cô chết” nhằm cưỡng ép đạo đức rẻ tiền.
+0042 Foreshadowing
+0043 Ngay phút thứ 20, player thấy một chiếc bát thuốc để qua đêm có tinh thể trắng rất nhỏ. Phút 90, player thấy tinh thể tương tự trên một xác thú. Ngày 3, một luyện đan sư gọi nó là “vụ muối”. Cuối chương III, player biết “vụ muối” không phải độc tố mà là cặn linh khí bị ép chảy sai đường.
+0044 Một NPC say rượu tại quán trọ thường nói: “Nước chảy xuống núi, tiền lại chảy lên núi.” Ban đầu nghe như than thuế. Sau này hóa ra là clue chính xác về đường vận chuyển triều tinh.
+0045 Từ đăng ký account tới hai giờ đầu chơi
+0046 Account, xác thực và chọn server
+0047 [Thiết kế mới] Flow ban đầu:
+0048 Launcher   ↓Register / Login   ↓Email/phone verification or platform identity   ↓Terms + age gate   ↓Region ping   ↓Server list   ↓Character slots   ↓Character creation   ↓Origin prologue instance   ↓Vọng Khê Trấn shared world
+0049 Account có 3 character slot cơ bản. Không bán slot có tác động gameplay; nếu sau này bán slot bổ sung thì tất cả slot phải dùng cùng rule chống reroll linh căn.
+0050 Server list hiển thị Ping, Population, New Player Bonus = cosmetic/economy catch-up only, Season Start, Friend Presence. Server không hiển thị “server may mắn”.
+0051 Sau khi chọn server, server trả về character_slots[]; client không tự tạo ID nhân vật.
+0052 Tạo nhân vật
+0053 Player chọn:
+0054 Tên: 2–14 ký tự Unicode sau normalize; server kiểm tra blacklist, reserved names, duplicate.
+0055 Giới tính/thân thể: nam, nữ; gameplay identical. Các preset mặt, tóc, chiều cao được giới hạn silhouette để animation 2.5D không phát sinh hàng trăm rig.
+0056 Xuất thân:
+0057 Xuất thân | Mở đầu | Skill nhỏ | Không cho
+0058 Con nhà hái thuốc | Vụ Sơn hạ | Nhận biết herb +10% nhanh hơn | Không tăng yield
+0059 Người của đoàn xe | đường Thanh Khê | Merchant appraisal | Không giảm giá vĩnh viễn
+0060 Chi thứ gia tộc sa sút | huyện thành | biết etiquette tu sĩ | Không cho stat combat
+0061 Dân tị nạn săn rừng | bến Bắc | tracking dấu chân | Không tăng crit
+0062 Xuất thân chỉ thay đổi information advantage và quest route, không tạo sức mạnh cuối game. Sau khoảng 60–90 phút, cả bốn hội tụ ở cùng main quest.
+0063 Linh căn: tự chọn hay random
+0064 Đây là điểm dễ phá game nhất, vì random tư chất mạnh sẽ tạo reroll account, chợ account và P2W ngầm.
+0065 V0.1 có hai chế độ:
+0066 Định căn: player chọn hai trong Ngũ Hành. Server tạo Song Linh Căn phổ thông. Đây là lựa chọn ổn định, không yếu hơn về expected progression.
+0067 Thiên trắc: server roll một profile hiếm hơn hoặc lạ hơn, nhưng không có profile thuần superior. Ví dụ:
+0068 Linh căn | Lợi | Giá
+0069 Thiên Mộc | hấp thu Mộc nhanh | kỹ năng ngoài hệ tiêu hao cao
+0070 Lôi biến | burst/interrupt mạnh | breakthrough instability tăng
+0071 Tạp Ngũ Hành | học nhiều công pháp | cultivation từng hệ chậm
+0072 Hỏa–Thổ | luyện khí/luyện khí cụ dễ | kém linh hoạt thủy pháp
+0073 Thủy–Mộc | hồi phục, độc, khống chế | burst thấp
+0074 Roll được tạo bằng server RNG, commit vào character creation transaction, không có nút reroll. Trước khi bấm “Nhập thế”, player được phép bỏ Thiên Trắc và chuyển sang Định Căn, nhưng không roll lần hai.
+0075 Xóa character không reset “thiên trắc entitlement” trong 30 ngày. Cờ này nằm ở account/server scope, không character scope.
+0076 Cash shop không bán reroll, đổi linh căn, tăng phẩm chất, breakthrough protection hay đan dược progression.
+0077 Preview UI phải nói bằng ngôn ngữ cụ thể:
+0078 Lôi Linh Căn biến dịKhả năng: pháp thuật Lôi dễ tạo trạng thái Tê.Hạn chế: khi đột phá, độ ổn định thấp hơn.Không mạnh hơn Song Linh Căn về tổng tốc độ trưởng thành.Bạn không thể gieo lại kết quả này.
+0079 Cinematic mở đầu
+0080 Cinematic dài tối đa 52 giây, skip được.
+0081 Không chiếu thần tiên đánh nhau.
+0082 Máy quay nhìn một hạt mưa rơi trên mái nhà. Nước theo máng chảy xuống lu, qua ruộng, ra sông. Camera tiếp tục ngược dòng lên Vụ Sơn. Một khoảnh khắc rất ngắn, sâu trong núi có ánh sáng giống mạch máu.
+0083 Voice-over của một người không xác định:
+0084 “Người dưới núi cầu cho nước đủ đầy.Người trên núi cầu cho linh khí không cạn.Hai lời cầu ấy… đôi khi là cùng một chuyện.”
+0085 Logo.
+0086 Phút 0–5: “Một bát nước đắng”
+0087 Player spawn trong origin instance, nhưng mục tiêu của cả bốn origin đều giống nhau về chức năng: movement, interact, inventory, first choice.
+0088 Ví dụ Con nhà hái thuốc.
+0089 Lương Tế An đang tranh luận với một người mẹ có con sốt.
+0090 Lương Tế An:“Đừng cho nó uống nước giếng sau miếu nữa.”
+0091 Người mẹ:“Cả xóm đều uống.”
+0092 Lương:“Vậy nên cả xóm mới đau bụng.”
+0093 Lương quay sang player.
+0094 “Ngươi đi được chứ? Ra bờ suối lấy cho ta ba cọng Thanh Diệp. Đừng hái cây có gân bạc.”
+0095 UI không hiện waypoint chính xác ngay. Player nhìn minimap vùng tìm kiếm bán kính 35 m.
+0096 Tutorial gathering: ba node, trong đó một node có gân bạc. Nếu player hái sai:
+0097 Lương:“Cây thuốc không biết nói. Người hái phải học cách hỏi.”
+0098 Không fail quest. Herb sai vẫn giữ lại và dùng ở quest sau.
+0099 Quest Q0001_BITTER_WATER
+0100 Objective: Gather 3 Thanh Diệp.Optional: inspect contaminated plant.Reward: 8 đồng, 1 băng vải, unlock Herbal Notebook.Flag: noticed_silver_vein.
+0101 Phút 5–15: combat đầu tiên
+0102 Trên đường về, player nghe tiếng đổ xe. Một con Nham Thử kích động đang cắn bao lương.
+0103 Combat tutorial chỉ có light attack, dodge, guard/skill.
+0104 Không bắt player “giết 10 chuột”. Chỉ có một con.
+0105 Nếu HP xuống dưới 20%, NPC hộ tống đánh đuổi nó; quest vẫn hoàn thành nhưng flag first_combat_assisted=true.
+0106 Nếu thắng:
+0107 Diệp Ninh chạy tới nhìn xác chuột.
+0108 “Lạ thật. Loài này ở sườn đá, sao xuống tận đây?”
+0109 Nếu player đã inspect cây gân bạc:
+0110 Player option: “Lông nó cũng có bụi bạc.”Diệp: “Ngươi nhìn kỹ hơn người của Ty Tuần Khê đấy.”
+0111 Đây là kết nối clue đầu tiên.
+0112 Phút 15–30: thị trấn mở ra
+0113 Player bước vào Vọng Khê Trấn. Từ đây là shared world.
+0114 Hệ thống giới thiệu:
+0115 Inn, Market, Apothecary, Blacksmith, River Dock, Notice Board, Shrine, North Gate.
+0116 Không có 17 icon đồng loạt. Chỉ minimap + 3 landmark.
+0117 Main quest yêu cầu đưa thuốc về Lương. Side quest mở tự nhiên vì NPC đang làm việc chứ không có “!” trên đầu.
+0118 Tại hiệu thuốc:
+0119 Lương:“Ngươi có ngửi thấy không?”
+0120 Player chọn:
+0121 A. “Mùi thuốc.”B. “Mùi đất ẩm.”C. “Có vị kim loại.” (mở nếu đã inspect nước/cây)
+0122 Nếu C:
+0123 Lương:“Ta đã thay ba cái nồi. Không phải nồi.”
+0124 Q0002_WATER_HAS_MEMORY mở.
+0125 Phút 30–60: lần đầu thấy tu sĩ
+0126 Ty Tuần Khê phong tỏa một đoạn sông vì một thi thể vô danh.
+0127 Player được thuê mang hồ sơ bệnh tới trạm tuần.
+0128 Khi tới nơi, một đệ tử Vân Trúc Môn đang kiểm tra xác.
+0129 Không cinematic hero landing. Anh ta chỉ dùng một tấm phù khô nước trên quần áo thi thể.
+0130 Player lần đầu thấy phép thuật từ góc nhìn đời thường.
+0131 NPC dân nói nhỏ:
+0132 “Một tờ giấy bằng cả tháng gạo.”
+0133 Đệ tử tên Tống Vi hỏi:
+0134 “Ai đã chạm vào thi thể?”
+0135 Player có thể khai thật, im lặng, hoặc nói đã thấy bụi trắng.
+0136 Nếu nói bụi trắng và có flag trước đó:
+0137 Tống Vi ngừng tay nửa giây.
+0138 “Ngươi thấy ở đâu?”
+0139 Đây là lần đầu hệ thống narrative cho player cảm giác thông tin là tài sản.
+0140 Tống Vi không nói “ngươi có linh căn”. Ông chỉ đưa cho player một miếng giấy cảm ứng khí vì player từng chạm vụ muối.
+0141 “Giữ nó xa lửa. Nếu nó đổi màu, tới trạm phía bắc.”
+0142 Quest không lập tức biến player thành tu sĩ.
+0143 Phút 60–120: cửa vào tu tiên
+0144 Đêm xuống theo server local-world cycle nhưng quest instance dùng phase riêng để người chơi không bị chờ giờ thật.
+0145 Tại trạm bắc, player gặp ba hướng:
+0146 Cố Trường Phong của Vân Trúc Môn đang tuyển người có cảm ứng linh khí.
+0147 Tần Sương đang thuê người dẫn đường lên sườn núi.
+0148 Bách Tế Hội đang treo thưởng cho “đá trắng bất thường”.
+0149 Cả ba dẫn đến cùng một khu Khe Cạn, nhưng mục tiêu khác nhau.
+0150 Nhánh Vân Trúc: thu mẫu, không được mở hòm đánh dấu môn phái.
+0151 Nhánh Tần Sương: tìm dấu một tán tu mất tích.
+0152 Nhánh Bách Tế: mang tinh thể về nguyên vẹn.
+0153 Trong hang, ba mục tiêu xung đột ở cùng một object: một xác tán tu, túi vụ muối và một hòm có ấn Vân Trúc.
+0154 Player phải chọn.
+0155 Không lựa chọn nào khóa faction vĩnh viễn, nhưng mỗi lựa chọn tạo flag.
+0156 Cuối dungeon, player chạm một dòng linh khí rò.
+0157 Màn hình mất saturation, âm thanh giảm.
+0158 Không có NPC hét “ngươi là thiên tài”.
+0159 Server resolve spirit_root_profile.
+0160 Tần Sương, nếu có mặt:
+0161 “Có linh căn.”
+0162 Player:
+0163 “Tốt sao?”
+0164 Tần:
+0165 “Tốt hay không là chuyện của người còn sống đến năm sau.”
+0166 Đây là điểm kết thúc 120-minute vertical slice.
+0167 Cốt truyện V0.1 từ phàm nhân tới Trúc Cơ
+0168 Chương Mở — Nước Có Vị
+0169 Thời lượng 0–2h.
+0170 Mục đích: grounding, movement, combat, gathering, information economy, first supernatural contact.
+0171 Cao trào: Khe Cạn.
+0172 Mystery planted: vụ muối, xác tán tu, hòm Vân Trúc.
+0173 Chương Vụ Khí Nhập Thể
+0174 Thời lượng 2–5h.
+0175 Player học dẫn khí.
+0176 Không nhấn nút “Cultivate” và nhìn timer. Tutorial yêu cầu:
+0177 tìm nơi có qi_density >= 0.2,
+0178 đặt chu kỳ hô hấp,
+0179 giữ meridian pressure dưới threshold,
+0180 chọn hấp thu nguyên tố phù hợp,
+0181 kết thúc trước khi fatigue quá cao.
+0182 Đây là mini-system đầu tiên; về sau có auto-cultivate khi đã mastery để không biến game thành QTE lặp.
+0183 NPC dạy khác nhau theo đường:
+0184 Vân Trúc → Thanh Tức Quyết.Tán tu → Dẫn Khí Tán Pháp.Bách Tế/không faction → mua hoặc đổi một bản Ngũ Hành Thổ Nạp.
+0185 Các công pháp này ngang tier, khác utility.
+0186 Quest chính đưa player tới Luyện Khí tầng 1, mở mana/linh lực thật sự.
+0187 Chương Giá Của Một Viên Đan
+0188 Thời lượng 5–9h.
+0189 Player cần đạt Luyện Khí 3–4 nhưng vùng quanh trấn nghèo linh khí.
+0190 Đây là lúc game dạy economy.
+0191 Một NPC đan sư, Trình Ôn, có thể giúp player luyện Tụ Khí Tán, nhưng cần:
+0192 Thanh Diệp × 8Hồng Sa Căn × 3Vụ Muối tinh luyện × 1
+0193 Vụ Muối là bằng chứng điều tra, đồng thời là reagent tốt.
+0194 Player chọn:
+0195 dùng bằng chứng để luyện đan;
+0196 giao cho Ty Tuần Khê;
+0197 giao Vân Trúc;
+0198 bán Bách Tế;
+0199 giữ.
+0200 Không có tooltip “+10 thiện”.
+0201 Nếu dùng để luyện đan, player nhanh hơn nhưng mất một evidence source. Nếu giao điều tra, quest chính chậm hơn nhưng reputation tăng. Nếu bán, có tiền thật để mua trang bị.
+0202 Trình Ôn:
+0203 “Ngươi hỏi ta vật này có sạch không?”“Đan lô không hỏi vật từ đâu tới. Người uống mới nên hỏi.”
+0204 Chương Người Trên Núi
+0205 Thời lượng 9–14h.
+0206 Player chọn progression chính thức:
+0207 Gia nhập Vân Trúc Môn.
+0208 Có dorm, contribution, nhiệm vụ môn phái, mentor, công pháp ổn định, quyền dùng Tụ Linh thất. Đổi lại player chịu môn quy và bị kiểm soát việc điều tra.
+0209 Trở thành tán tu.
+0210 Không contribution, phải tự thuê động phủ, mua công pháp, tự bảo hiểm death loss. Đổi lại có freedom, black market và quest của Tán Tu Minh Ước.
+0211 Hai đường đều phải có sức mạnh tương đương.
+0212 Để tránh MMO “mọi player đều là đệ tử độc nhất của trưởng môn”, Vân Trúc coi player chỉ là một trong hàng trăm ngoại môn.
+0213 Chương Dòng Nước Ngược
+0214 Thời lượng 14–19h.
+0215 World event bắt đầu tăng.
+0216 Các giếng ở phía đông giảm nước.
+0217 Giá herb tăng.
+0218 Một đoàn Bách Tế bị cướp.
+0219 Vân Trúc thông báo yêu thú di cư do “thời tiết”.
+0220 Player tìm được một căn phòng trận cũ bên dưới một thủy trạm.
+0221 Tại đó có log hai mươi bảy năm trước:
+0222 “Áp mạch đã giảm.”“Tây Khê mất ba giếng.”“Cho dân di chuyển.”“Không được ghi nguyên nhân vào sổ huyện.”
+0223 Player hiểu đây là chính sách kéo dài hàng thập kỷ.
+0224 Tạ Vân Kha lần đầu nói chuyện trực tiếp.
+0225 Tạ:“Ngươi tưởng ngươi phát hiện một vụ án.”
+0226 “Ta đang giữ cho ba huyện không biến thành một cái hố.”
+0227 Player:
+0228 “Vậy người chết ở Khe Cạn?”
+0229 Tạ:
+0230 “Một người tìm được thứ hắn không hiểu, rồi bán tin cho ba nơi.”“Ta không giết hắn.”“Nhưng ta biết ai sẽ giết.”
+0231 Player:
+0232 “Ông vẫn im lặng.”
+0233 Tạ:
+0234 “Đúng.”
+0235 Không boss fight.
+0236 Chương Trúc Cơ
+0237 Trúc Cơ không được đảm bảo chỉ bởi XP.
+0238 Player cần bốn điều kiện:
+0239 Cultivation >= Luyện Khí 9Meridian stability >= thresholdFoundation material setInsight flag >= 1
+0240 Foundation material có ba route:
+0241 Môn phái: contribution + trial.
+0242 Tán tu: tự thu thập + đấu giá + secret recipe.
+0243 Nhân quả: một NPC/faction trả nợ cho player bằng nguyên liệu.
+0244 Không bắt buộc có “Trúc Cơ Đan duy nhất”. Có ba phương pháp với risk khác nhau.
+0245 Phương pháp | Ưu | Rủi ro
+0246 Đan Trúc Mạch | ổn định | đắt
+0247 Linh Tuyền Trúc Cơ | stat nền tốt | tranh chấp địa điểm
+0248 Tự Tỏa Khí Hải | ít nguyên liệu | nguy cơ injury cao
+0249 Breakthrough được server resolve từ preparation + state, không client RNG.
+0250 Nếu fail, không mất nhân vật, không phá toàn bộ tu vi. Player nhận foundation_scar tạo side quest hồi phục và lần sau có pity mechanics dựa trên tri thức đã tích lũy.
+0251 Cao trào V0.1 — Đêm Nghịch Triều
+0252 Ngay khi player chuẩn bị Trúc Cơ, linh mạch tăng áp bất thường.
+0253 Tạ Vân Kha muốn kích hoạt Nghịch Triều Trận ở mức tối đa, hy sinh một nhánh thủy mạch để bảo vệ hai huyện đông dân.
+0254 Ty Tuần Khê muốn sơ tán.
+0255 Bách Tế muốn lấy triều tinh trước khi trận vỡ.
+0256 Tán Tu Minh Ước muốn công khai vị trí linh mạch.
+0257 Player không thể “cứu tất cả”.
+0258 Ba kết cục V0.1:
+0259 Khóa Mạch. Player giúp Tạ. Một làng phải bỏ đất; vùng trung tâm an toàn; Vân Trúc mạnh lên; bí mật chưa hoàn toàn công khai.
+0260 Phá Trận. Player giải áp tự nhiên. Một khu vực bị thiên tai instance/world event trong nhiều ngày; linh khí toàn vùng tăng; các thế lực ngoài bắt đầu chú ý.
+0261 Phân Lưu. Route khó nhất, cần evidence + reputation ở ít nhất ba faction. Giảm thiệt hại nhưng không tối ưu cho ai; Vân Trúc mất độc quyền, thương hội mất lợi nhuận, dân chịu thuế công trình nhiều năm.
+0262 Không ending nào gắn nhãn good/bad.
+0263 Sau sự kiện, player Trúc Cơ.
+0264 Camera trở về chính con suối đầu game.
+0265 Lương Tế An nếm nước.
+0266 “Đỡ đắng rồi.”
+0267 Player có thể trả lời:
+0268 A. “Vậy là xong.”B. “Chưa.”C. “Ta không còn biết nước nào là bình thường.”
+0269 Lương:
+0270 “Biết không chắc… cũng là biết thêm một chút.”
+0271 Fade.
+0272 Quest graph lõi
+0273 Q0001 Bitter Water     ↓Q0002 Water Has Memory     ↓Q0003 Body at the River     ↓Q0004 Paper That Changes Color     ↓Q0005 Dry Ravine    / | \Sect  Free  Merchant    \ | /Q0010 First Breath     ↓Q0012 Price of a Pill     ↓Q0015 Choose a Roof   /       \Sect       Rogue   \       /Q0020 Reverse Current     ↓Q0024 Old Water Station     ↓Q0028 The Man Holding the Gate     ↓Q0031 Foundation Materials     ↓Q0035 Night of Reverse Tide   /       |       \Seal     Break     Divide     ↓Q0039 Foundation
+0274 Bảng quest implementation tối thiểu:
+0275 Quest ID | Prerequisite | Objective | Trigger | Reward | Branch / flag
+0276 Q0001 | character created | gather 3 herb | origin spawn | notebook | noticed_silver_vein
+0277 Q0002 | Q0001 | inspect water/source | talk Lương | copper, rep | water_clue
+0278 Q0003 | Q0002 | reach river corpse | proximity | access north | told_tong_vi
+0279 Q0004 | Q0003 | carry sensing paper | dialogue | spirit test | none
+0280 Q0005 | Q0004 | investigate Dry Ravine | zone | spirit-root reveal | ravine_choice
+0281 Q0010 | Q0005 | complete first circulation | server cultivation state | Qi Lv1 | cultivator=true
+0282 Q0012 | Q0010 | obtain pill materials | inventory/evidence | pill recipe | evidence_spent
+0283 Q0015 | Qi Lv3 | choose support structure | faction dialogue | faction access | sect/rogue
+0284 Q0020 | Q0015 | investigate wells | world-event condition | map clue | east_well
+0285 Q0024 | Q0020 | enter old station | puzzle state | old log | reverse_tide_known
+0286 Q0028 | Q0024 | confront Tạ | dialogue/evidence | no item | ta_stance
+0287 Q0031 | Qi Lv9 | foundation prep | character state | breakthrough permit | method flag
+0288 Q0035 | Q0028+31 | resolve crisis | world event | ending package | v01_ending
+0289 Q0039 | Q0035 | breakthrough | authoritative resolve | Foundation realm | foundation=true
+0290 Quest phụ và ẩn
+0291 SQ_RIVER_01 — Chiếc Nhẫn Không Có Chủ: thi thể Khe Cạn có nhẫn cưới phàm nhân. Trả về gia đình làm giảm quan hệ với Tán Tu Minh Ước vì họ muốn giữ đồ người chết. Giữ nhẫn có thể dùng làm vật dẫn cho trận pháp sau.
+0292 SQ_APOTHECARY_04 — Thuốc Rẻ: Lương phát hiện Bách Tế pha một loại dược rẻ. Nhưng thuốc vẫn chữa được bệnh nhẹ. Đóng cửa lô thuốc khiến dân nghèo không mua nổi thuốc khác. Player có thể buộc họ ghi rõ phẩm cấp thay vì phá hàng.
+0293 HQ_MIST_03 — Người Không Có Bóng: chỉ xuất hiện nếu player đi qua Vụ Sơn lúc world_mist_level > 0.7, đã đọc bia cũ và không mang đèn. Không có quest marker. Reward là insight_flag.
+0294 SQ_DISCIPLE_07 — Một Suất Trong Tụ Linh Thất: sect player phát hiện một đệ tử già gian lận contribution vì em trai bệnh. Report, blackmail, giúp, hoặc bỏ qua đều tạo quan hệ.
+0295 Nhịp retention: ngày đầu tới ngày ba mươi và thế giới sống
+0296 Ngày 1 phải hoàn tất origin, Dry Ravine và ít nhất chạm Luyện Khí tầng 1. Player hiểu ba điều: thế giới có tu tiên; linh khí là tài nguyên; các NPC không nói toàn bộ sự thật.
+0297 Ngày 2 mở crafting và gathering thật sự.
+0298 Ngày 3 mở chợ player, nhưng chỉ giao dịch vật phẩm không soulbound.
+0299 Ngày 4–5 xuất hiện world rumor đầu tiên dựa trên aggregate action của server.
+0300 Ngày 7 xảy ra Phiên Chợ Khê Thượng, một event cố định nhưng inventory/giá phụ thuộc state của server.
+0301 Ngày 10–14 faction pressure tăng.
+0302 Ngày 15 dự kiến đa số active players chạm Luyện Khí trung/hậu kỳ.
+0303 Ngày 21 bắt đầu material hunt cho Trúc Cơ.
+0304 Ngày 30 có Nghịch Triều Crisis Window cho cohort đầu, nhưng đây không phải một event chỉ diễn ra đúng một lần khiến late joiner mất story.
+0305 Personal story và shared world
+0306 Đây là distinction quan trọng nhất.
+0307 Personal story state chứa:
+0308 quest progressdialogue choicesNPC trust toward that characterevidence discoveredoriginsect membershippersonal injuriesfoundation methodpersonal ending interpretation
+0309 World state chứa:
+0310 spirit vein pressureriver contaminationregional herb supplyfaction treasurymarket indexesworld boss statepublicly known evidenceterritorial controlevent phaseNPC macro schedule
+0311 Một player có thể kết thúc story bằng Break the Array nhưng server world không thể đổi theo mỗi người.
+0312 Cách xử lý: personal climax chạy trong story phase, nhưng lựa chọn của tất cả players tạo world_influence_points.
+0313 Ví dụ trong một season:
+0314 Seal     41%Break    37%Divide   22%
+0315 Server narrative team/world rule engine resolve một world outcome theo formula đã công bố hoặc hidden-but-auditable rule.
+0316 Character vẫn giữ lựa chọn cá nhân.
+0317 Khi một NPC hỏi:
+0318 “Đêm đó ngươi đã làm gì?”
+0319 player nhận dialogue theo personal flag, không theo majority.
+0320 NPC schedules
+0321 Không cần LLM cho toàn bộ NPC.
+0322 Mỗi NPC có:
+0323 HomeWorkplaceRoutineNeedsRelationshipsKnowledgeFearFactionEventOverrides
+0324 Ví dụ Lương:
+0325 06:00-08:00 collect herbs08:00-12:00 apothecary12:00-13:00 eat13:00-19:00 apothecary19:00-21:00 river records21:00-06:00 home
+0326 Nếu river_contamination > 0.6, schedule override:
+0327 13:00-16:00 east village clinic
+0328 Nếu player đến hiệu thuốc lúc đó, UI không teleport Lương về.
+0329 Một bé học việc nói:
+0330 “Lương tiên sinh sang Đông Khê rồi.”
+0331 Waypoint chuyển thành vùng Đông Khê.
+0332 Đây là cách tạo living world mà vẫn deterministic và test được. Ý tưởng NPC có personality, memory, relationships và hành vi theo state tương đồng mục tiêu của Cultivation World Simulator, nhưng V0.1 nên dùng state/rules trước, không phụ thuộc LLM để đảm bảo MMO deterministic. [8]
+0333 Co-op và solo
+0334 Mọi main quest phải solo được.
+0335 Dungeon 2–4 người scale mechanics chứ không chỉ scale HP.
+0336 Trong Khe Cạn:
+0337 Solo → player tự kéo lever, fight nhỏ.
+0338 2 người → hai phòng mở đồng thời, cần phối hợp.
+0339 4 người → thêm elite và optional chest.
+0340 Quest ownership per character.
+0341 Một player nhặt evidence không làm evidence biến mất với người khác.
+0342 World gathering nodes dùng personal/short-respawn instances ở khu onboarding để tránh race condition.
+0343 Late join
+0344 Story không gắn với “ngày server”.
+0345 Một người tạo account ngày 70 vẫn chơi được từ Bitter Water.
+0346 World presentation phản ánh hiện trạng hiện tại:
+0347 Ví dụ nếu server đã công khai Nghịch Triều, NPC đầu game không thể giả vờ chưa ai biết chuyện đó.
+0348 Giải pháp narrative:
+0349 Main quest của late join được rewrite thành “điều tra nguồn gốc” thay vì “phát hiện bí mật lần đầu”.
+0350 Một dòng dialogue thay đổi:
+0351 Season early:
+0352 “Đừng nói chuyện này với ai.”
+0353 Season late:
+0354 “Người ta ngoài chợ nói đủ thứ. Ta muốn ngươi tự nhìn rồi quyết định.”
+0355 Reconnect
+0356 Quest transition chỉ commit server-side.
+0357 Nếu disconnect sau boss death nhưng trước cinematic:
+0358 combat resolved = truereward transaction = committedcinematic_seen = false
+0359 Reconnect → không đánh boss lại; cinematic resume hoặc skip; reward không cấp lần hai.
+0360 Reward idempotency
+0361 Mỗi reward có key:
+0362 reward_key =character_id +quest_instance_id +reward_stage
+0363 Database unique constraint trên key.
+0364 Client có thể gọi ClaimQuestReward mười lần; chỉ một transaction thành công.
+0365 Kiến trúc server-authoritative, dữ liệu và API đủ để implement
+0366 Kiến trúc đề xuất cố ý đơn giản hơn blueprint microservice đầy đủ của Immortality. Repo đó mô tả CQRS/Event Sourcing với Gateway, Auth, Game, Realtime, PostgreSQL/Redis/EventStoreDB; đồng thời roadmap của nó cho thấy nhiều thành phần vẫn đang được xây, vì vậy V0.1 không nên tự tạo operational complexity chỉ để giống reference. [9]
+0367 MVP production topology:
+0368                 ┌──────────────┐                │ Unity Client │                └──────┬───────┘                       │ HTTPS/WSS                ┌──────▼───────┐                │ API Gateway  │                └──────┬───────┘                       │       ┌───────────────┼────────────────┐       │               │                │┌──────▼───────┐ ┌─────▼──────┐ ┌──────▼───────┐│ Auth Module  │ │ Game Server│ │ Realtime Hub │└──────┬───────┘ └─────┬──────┘ └──────────────┘       │               │       │        ┌──────┴───────┐       │        │              │   PostgreSQL  Redis       Event Log
+0369 Không cần EventStoreDB trong vertical slice. PostgreSQL có thể giữ authoritative current state + append-only game_event table. Khi scale đủ lớn mới tách event store.
+0370 Đề xuất module:
+0371 AuthAccountServerDirectoryCharacterInventoryQuestDialogueCultivationCombatGatheringCraftingFactionReputationNPCWorldEventEconomyTelemetryAdmin
+0372 Account schema
+0373 {  "account_id": "uuid",  "identity_provider": "email",  "identity_hash": "...",  "created_at": "timestamp",  "status": "active",  "age_region": "VN",  "entitlements": {    "base_character_slots": 3  },  "anti_reroll": {    "heaven_test_used_at": "timestamp",    "cooldown_until": "timestamp"  }}
+0374 Character schema
+0375 {  "character_id": "uuid",  "account_id": "uuid",  "server_id": "vn_s1",  "name": "Tạ An",  "body_type": "male_02",  "origin": "herbalist",  "spirit_root": {    "mode": "heaven_test",    "elements": ["lightning"],    "grade": "variant",    "seed_commit": "server_hash"  },  "realm": "qi_refining",  "realm_stage": 1,  "cultivation_xp": 35,  "meridian_stability": 82,  "location": "watch_creek",  "sect_id": null,  "created_at": "..."}
+0376 Quest state
+0377 {  "character_id": "uuid",  "quest_id": "Q0005_DRY_RAVINE",  "version": 4,  "state": "ACTIVE",  "stage": "inspect_body",  "objectives": {    "body_inspected": true,    "salt_collected": false,    "sect_chest_opened": false  },  "started_at": "...",  "completed_at": null}
+0378 Flag system
+0379 Không lưu hàng nghìn boolean column.
+0380 {  "scope": "character",  "owner_id": "uuid",  "key": "noticed_silver_vein",  "value": true,  "source": "Q0001",  "set_at": "..."}
+0381 Scope:
+0382 ACCOUNTCHARACTERFACTION_RELATIONSERVER_WORLDSEASON
+0383 Reputation
+0384 Không chỉ là một số.
+0385 {  "character_id": "...",  "faction_id": "mist_mountain_villagers",  "trust": 24,  "fear": 3,  "debt": 12,  "notoriety": 0}
+0386 NPC/faction dialogue có thể check riêng trust, fear, debt.
+0387 Quest definition data-driven
+0388 {  "id": "Q0002_WATER_HAS_MEMORY",  "type": "main",  "prerequisites": [    {"quest": "Q0001_BITTER_WATER", "state": "COMPLETED"}  ],  "start": {    "npc": "npc_liang_jian",    "dialogue": "dlg_q0002_start"  },  "stages": [    {      "id": "inspect_well",      "objectives": [        {          "type": "INTERACT",          "target": "well_temple_east",          "count": 1        }      ],      "on_complete": [        {          "type": "SET_FLAG",          "key": "water_clue",          "value": true        }      ]    }  ],  "reward": {    "transaction_id_template": "{character}:{quest}:final",    "items": [      {"id": "cloth_bandage", "qty": 1}    ],    "currency": {"copper": 8}  }}
+0389 Dialogue tree
+0390 {  "dialogue_id": "dlg_liang_metal_water",  "nodes": {    "root": {      "speaker": "LIANG",      "text": "Ngươi có ngửi thấy không?",      "choices": [        {          "id": "medicine",          "text": "Mùi thuốc.",          "next": "medicine_reply"        },        {          "id": "metal",          "text": "Có vị kim loại.",          "conditions": [            {"flag": "noticed_silver_vein", "equals": true}          ],          "effects": [            {"flag": "liang_notices_player", "value": true}          ],          "next": "metal_reply"        }      ]    }  }}
+0391 Client chỉ render choice mà server cho phép.
+0392 Client gửi:
+0393 POST /v1/dialogue/choose
+0394 {  "dialogue_session_id": "uuid",  "node_id": "root",  "choice_id": "metal",  "client_request_id": "uuid"}
+0395 Server:
+0396 load sessionverify nodeverify conditionslock/version checkapply effectsappend eventreturn next node
+0397 Authentication flow
+0398 POST /auth/registerPOST /auth/verifyPOST /auth/loginGET  /serversGET  /servers/{id}/charactersPOST /charactersPOST /characters/{id}/enterWSS  /world/connect
+0399 Token không chứa authoritative gameplay state.
+0400 Character creation flow
+0401 Client → request creation rulesServer → origins / cosmetics / root optionsClient → CreateCharacterCommandServer:  validate name  verify slot  verify anti-reroll state  generate spirit root if needed  begin transaction  create character  create initial quest  create inventory  append CharacterCreated  commitServer → CharacterCreatedResult
+0402 Combat flow
+0403 Client:Move / Attack intent       ↓Realtime Server:position sanitycooldownresource checktarget validity       ↓combat calculation       ↓damage/state event       ↓snapshot/broadcast
+0404 Không bao giờ:
+0405 Client → "I dealt 822 damage"
+0406 Client chỉ nói:
+0407 "I attempted skill X at target Y at sequence 4812"
+0408 Gathering
+0409 Request:
+0410 {  "node_instance_id": "...",  "tool_id": "herb_knife_01",  "client_request_id": "..."}
+0411 Server check:
+0412 distancenode availabilitycharacter statetool possessiongather cooldownquest override
+0413 Sau đó server roll yield.
+0414 Luyện đan
+0415 Client submit recipe + slot.
+0416 Server khóa nguyên liệu trong transaction.
+0417 Validate recipe→ reserve ingredients→ resolve modifiers→ server RNG→ consume materials→ create outputs→ append CraftCompleted→ commit
+0418 Disconnect giữa chừng không duplicate item.
+0419 Đột phá
+0420 POST /cultivation/breakthrough/preparePOST /cultivation/breakthrough/start
+0421 start phải idempotent.
+0422 Input server-side:
+0423 realmcultivationmeridian stabilityinjuriesmethodmaterialslocation qibuffsprevious failures
+0424 Output:
+0425 {  "result": "SUCCESS",  "new_realm": "foundation",  "foundation_quality": "stable",  "injuries": [],  "consumed": [...],  "event_id": "..."}
+0426 World event model
+0427 {  "event_id": "reverse_tide_crisis_s1",  "type": "REGIONAL_CRISIS",  "phase": "PRESSURE_RISING",  "starts_at": "...",  "metrics": {    "vein_pressure": 73,    "river_health": 48  },  "influence": {    "seal": 12493,    "break": 11017,    "divide": 6711  },  "version": 1821}
+0428 Cultivation World Simulator hiện công khai một separation khá tương đồng giữa read-only /query/* và controlled-write /command/*, đồng thời yêu cầu re-query world state sau command thay vì dựa vào local inference; đây nên là nguyên tắc API cho world events của VL V0.1. [10]
+0429 Quest state machine
+0430 LOCKED  ↓ prerequisites satisfiedAVAILABLE  ↓ acceptACTIVE  ↓ objective eventsREADY_TO_COMPLETE  ↓ authoritative turn-inCOMPLETED
+0431 Các state phụ:
+0432 FAILED_RETRYABLEABANDONEDSUSPENDEDEXPIRED_WORLD_EVENT
+0433 Main story không có FAILED_PERMANENT.
+0434 Mỗi transition:
+0435 expected_version→ validate→ atomic state update→ reward/effect→ event append→ new_version
+0436 Điều này giải race condition khi hai event tới cùng lúc.
+0437 Acceptance tests, asset checklist và roadmap vertical slice
+0438 Acceptance tests bắt buộc
+0439 Account / character
+0440 ID | Test | Expected
+0441 AT-A01 | spam CreateCharacter 10 lần cùng request ID | tạo đúng 1 char
+0442 AT-A02 | xóa char sau Thiên Trắc | không được reroll
+0443 AT-A03 | hai player đặt cùng tên đồng thời | chỉ 1 commit
+0444 AT-A04 | disconnect sau creation commit | char vẫn tồn tại đúng
+0445 Quest
+0446 ID | Test | Expected
+0447 AT-Q01 | kill target trước khi nhận quest | không credit trừ khi quest định nghĩa retroactive
+0448 AT-Q02 | hai party member interact evidence cùng lúc | cả hai có progression cá nhân
+0449 AT-Q03 | spam turn-in | reward một lần
+0450 AT-Q04 | disconnect giữa turn-in | reconnect ở state consistent
+0451 AT-Q05 | late join sau world phase đổi | dialogue dùng variant mới
+0452 Dialogue
+0453 ID | Test | Expected
+0454 AT-D01 | client gửi choice bị khóa | server reject
+0455 AT-D02 | modify local flag | không ảnh hưởng server
+0456 AT-D03 | NPC đang schedule ở East Village | không xuất hiện đồng thời ở shop
+0457 Combat
+0458 ID | Test | Expected
+0459 AT-C01 | client báo damage tùy ý | ignored
+0460 AT-C02 | skill ngoài range | reject
+0461 AT-C03 | reconnect sau enemy death | không respawn quest boss
+0462 Crafting
+0463 ID | Test | Expected
+0464 AT-CF01 | double-click craft | consume một recipe
+0465 AT-CF02 | disconnect sau consume trước UI result | output vẫn tồn tại
+0466 AT-CF03 | gửi recipe ID không sở hữu | reject
+0467 Breakthrough
+0468 ID | Test | Expected
+0469 AT-B01 | spam request | chỉ resolve một lần
+0470 AT-B02 | thiếu material do trade đồng thời | breakthrough transaction fail sạch
+0471 AT-B03 | failure | không mất char, tạo scar state đúng
+0472 Checklist asset cho 120 phút
+0473 Maps
+0474 Asset | Scope
+0475 Origin micro-map ×4 | dùng chung 70% geometry
+0476 Vọng Khê Trấn | hub hoàn chỉnh
+0477 Riverbank | quest corpse
+0478 North Road | combat/gather
+0479 Dry Ravine | mini dungeon
+0480 Dry Ravine interior | climax slice
+0481 Characters
+0482 Player base rigs: 2 body types × modular hair/clothes.
+0483 NPC unique silhouette: Lương, Diệp Ninh, Tống Vi, Cố Trường Phong, Tần Sương.
+0484 Generic: villager male/female, guard, merchant, disciple.
+0485 Enemies
+0486 Nham Thử.
+0487 Vụ Nhiễm Lang.
+0488 Một humanoid rogue cultivator mini-boss.
+0489 Không làm 25 monster cho slice.
+0490 VFX
+0491 Basic melee hit.
+0492 Qi sensing.
+0493 Water contamination shimmer.
+0494 Spirit-root reveal.
+0495 Three elemental starter VFX.
+0496 UI
+0497 Login.
+0498 Server select.
+0499 Character slots.
+0500 Character creator.
+0501 Dialogue.
+0502 Inventory.
+0503 Quest tracker.
+0504 World map.
+0505 Cultivation panel.
+0506 Gather/craft.
+0507 Death/reconnect.
+0508 Audio
+0509 Vọng Khê daytime.
+0510 Night fog.
+0511 River.
+0512 Apothecary.
+0513 Dry Ravine.
+0514 Combat light.
+0515 Qi awakening.
+0516 Không dùng BGM/asset từ FanRen-unity vì repo đó nói rõ dự án phi thương mại và cấm dùng code/asset của nó cho mục đích thương mại. [4]
+0517 Roadmap implementation
+0518 Milestone Foundation
+0519 Server skeleton, auth, account, server select, character DB, world connection, logging, telemetry.
+0520 Exit criterion:
+0521 đăng ký → login → chọn server → tạo char → reconnect không mất state.
+0522 Milestone Mortal
+0523 Vọng Khê, movement, interaction, NPC schedule, gathering, inventory, Q0001–Q0004.
+0524 Exit criterion:
+0525 player mới chơi 30 phút mà chưa cần GM command.
+0526 Milestone First Blood
+0527 Combat authoritative, Nham Thử, death/revive, loot, party basics.
+0528 Exit criterion:
+0529 không có client-controlled damage/reward.
+0530 Milestone First Qi
+0531 Dry Ravine, spirit-root system, first cultivation, dialogue flags.
+0532 Exit criterion:
+0533 hoàn chỉnh 120 phút onboarding.
+0534 Đây nên là checkpoint public playtest đầu tiên. Nó trùng khá tốt với logic vertical slice mà Immortality hiện tự đặt ra — authentication, character, cultivation, basic combat — nhưng scope ở đây nhỏ và kiểm thử được hơn. [11]
+0535 Milestone Living Creek
+0536 NPC schedules, economy index, river contamination, first world event, day-7 market.
+0537 Milestone Sect or Road
+0538 Vân Trúc vs tán tu progression.
+0539 Luyện Khí 1–9.
+0540 Crafting, alchemy.
+0541 Milestone Reverse Tide
+0542 Old station.
+0543 Tạ Vân Kha.
+0544 Evidence system.
+0545 Three crisis outcomes.
+0546 Milestone Foundation
+0547 Breakthrough.
+0548 Epilogue.
+0549 Season world resolve.
+0550 Blocker cần giải trước production
+0551 Blocker lớn nhất không phải code mà là content-state explosion. Nếu 40 quest đều có 8 lựa chọn tạo branch hoàn toàn riêng, narrative team sẽ không thể duy trì.
+0552 V0.1 áp dụng rule:
+0553 70% choice → local consequence20% choice → medium-term branch10% choice → major branch
+0554 Phần lớn lựa chọn thay đổi:
+0555 dialoguetrustdebtpriceNPC availabilityoptional solution
+0556 chứ không tạo map mới.
+0557 Blocker thứ hai là simulation. Không nên đưa LLM vào authoritative NPC reasoning ở V0.1. Cultivation World Simulator thể hiện rõ tiềm năng của NPC có memory/personality/relations và emergent narrative, nhưng MMO có economy và progression cần outcome kiểm soát, reproducible và testable hơn một sandbox AI. [12]
+0558 Blocker thứ ba là world-state kể chuyện. Mọi quest writer phải phân biệt:
+0559 PERSONAL FACTWORLD FACTHISTORICAL FACTRUMORNPC BELIEF
+0560 NPC không được biết một PERSONAL FACT nếu không có nguồn truyền tin.
+0561 Đây là nền cho một hệ rumor sau này.
+0562 Scope MVP được chốt
+0563 Có trong V0.1
+0564 Phàm nhân → Trúc Cơ.
+0565 Một phủ.
+0566 Một đại môn phái địa phương.
+0567 Một route tán tu đầy đủ.
+0568 Một thương hội.
+0569 Một mystery trung tâm.
+0570 Khoảng 40 main/side quest.
+0571 Khoảng 25 NPC có schedule.
+0572 3 dungeon/instance.
+0573 Gathering.
+0574 Alchemy cơ bản.
+0575 Crafting nhẹ.
+0576 Player market.
+0577 Party 1–4.
+0578 World events.
+0579 Faction/reputation/debt.
+0580 Server-authoritative progression.
+0581 Không có trong V0.1
+0582 Kim Đan.
+0583 Nguyên Anh.
+0584 Phi hành tự do.
+0585 Guild player sở hữu lãnh thổ.
+0586 Siege.
+0587 Marriage.
+0588 Housing lớn.
+0589 Pet breeding.
+0590 Procedural quest bằng LLM.
+0591 Full NPC LLM agents.
+0592 Cross-server.
+0593 Open-world PvP toàn bản đồ.
+0594 Hướng mở rộng Kim Đan và Nguyên Anh
+0595 Kim Đan không nên chỉ là “Trúc Cơ nhưng số lớn hơn”.
+0596 Expansion Kim Đan mở:
+0597 personal Dao tendencycore formation choiceflying artifactregional political influencesect officelarge auction economylong-distance expeditions
+0598 Nguyên Anh mở:
+0599 avatar / second-body mechanicsterritorial causalitysect leadershipcross-region warancient domainlong-term NPC generations
+0600 Cửu Khê Giới lúc đó mới dần hé ra rằng Thanh Khê Phủ chỉ là một vùng rất nhỏ.
+0601 Cấu trúc này giữ đúng cảm giác quan trọng nhất học được từ dòng “phàm nhân tu tiên”: thế giới không thu nhỏ để xoay quanh player. Qidian giới thiệu nguyên tác từ một thiếu niên thôn quê và một môn phái nhỏ, còn phạm vi câu chuyện về sau mới mở ra thế giới rộng hơn; repository FanRen cũng nói ưu tiên trải nghiệm tuyến truyện trước các hệ thống phụ, trong khi xiuxian-structure cho thấy hệ thống tu tiên có thể được tách thành các domain dữ liệu độc lập. [13]
+0602 Với V0.1 này, “đăng ký account → tạo một phàm nhân → bước vào Vọng Khê → phát hiện nước có vấn đề → lần đầu thấy tu sĩ → tự mình chạm linh khí → lựa chọn môn phái hay tán tu → phát hiện bí mật của linh mạch → quyết định ai phải trả giá → Trúc Cơ” là một đường narrative duy nhất, có đầu–giữa–cuối rõ ràng, nhưng đủ state và consequence để MMORPG vẫn cho cảm giác mỗi nhân vật đã sống một đời khác nhau.
+0603 [1] [13] 〖神作top100〗_好看的网络小说书单推荐_起点中文网
+0604 https://book.qidian.com/booklist/detail/652808/?utm_source=chatgpt.com
+0605 [2] 开山流派鼻祖小说书_好看的网络小说书单推荐_起点中文网
+0606 https://book.qidian.com/booklist/detail/528135/?utm_source=chatgpt.com
+0607 [3] 凡人修仙传 _ 国创 _ bilibili _ 哔哩哔哩弹幕视频网
+0608 https://www.bilibili.com/bangumi/media/md28223043%0D?utm_source=chatgpt.com
+0609 [4] GitHub - flyarong/FanRen-unity: 免费开源单机凡人修仙传RPG游戏 · GitHub
+0610 https://github.com/flyarong/FanRen-unity
+0611 [5] [11] GitHub - yingsiqi/Immortality: open-source web mmorpg · GitHub
+0612 https://github.com/yingsiqi/Immortality
+0613 [6] GitHub - shushuzn/xiuxian-structure · GitHub
+0614 https://github.com/shushuzn/xiuxian-structure
+0615 [7] [8] [10] [12] GitHub - 4thfever/cultivation-world-simulator: 基于 AI Agent 工作流的修仙世界模拟器，旨在还原智能、开放的仙侠世界。| An open-source Cultivation World Simulator using Agentic Workflow to create a dynamic, emerging Xianxia world. · GitHub
+0616 https://github.com/4thfever/cultivation-world-simulator
+0617 [9] Immortality/PROJECT_STRUCTURE.md at main · yingsiqi/Immortality · GitHub
+0618 https://github.com/yingsiqi/Immortality/blob/main/PROJECT_STRUCTURE.md
+0619 
+0620 

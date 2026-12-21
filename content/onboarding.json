@@ -1,0 +1,804 @@
+{
+  "version": "0.2.0-draft.17",
+  "questId": "Q0001_BITTER_WATER",
+  "reward": {
+    "copper": 8,
+    "itemId": "item_bandage_plain",
+    "quantity": 1,
+    "unlock": "herbal_notebook"
+  },
+  "origins": [
+    {
+      "id": "ORG_HERBALIST_FAMILY",
+      "starters": ["art1", "art3"],
+      "title": "Con nhà hái thuốc",
+      "shortTitle": "Hái thuốc",
+      "location": "Vụ Sơn hạ",
+      "affiliation": "CIVILIAN_DAN_VU_SON",
+      "description": "Cha dặn ngươi tránh lá có gân bạc. Sáng nay, cả luống Thanh Diệp sau nhà đều ánh lên màu ấy.",
+      "advantage": "Quen cây thuốc và đường núi",
+      "lens": "herbs",
+      "stageVariantId": "draft.herbalist.gather",
+      "contactName": "Lương Tế An",
+      "contactRole": "Đại phu",
+      "objective": "Hái ba cọng Thanh Diệp",
+      "targetName": "Thanh Diệp",
+      "itemId": "herb_qingye",
+      "opening": "Ra bờ suối lấy cho ta ba cọng Thanh Diệp. Đừng hái cây có gân bạc. Nước giếng sau miếu… hôm nay lại đắng hơn rồi.",
+      "completion": "Đúng lá rồi. Còn cây có gân bạc, cứ để riêng. Cây thuốc không biết nói. Người hái phải học cách hỏi."
+    },
+    {
+      "id": "ORG_CARAVAN_HAND",
+      "starters": ["art1", "art2"],
+      "title": "Người của đoàn xe",
+      "shortTitle": "Đoàn xe",
+      "location": "Trạm đoàn Bách Tế",
+      "affiliation": "CONTRACTOR_BACHTE",
+      "description": "Bảy năm theo xe Bách Tế, ngươi nhớ vị nước từng bến. Chỉ chuyến này, nước trong thùng lại tanh như sắt.",
+      "advantage": "Quen vận chuyển và xem hàng",
+      "lens": "logistics",
+      "stageVariantId": "draft.caravan.inspect",
+      "contactName": "Người quản chuyến",
+      "contactRole": "Đoàn Bách Tế",
+      "objective": "Kiểm tra ba thùng nước của đoàn",
+      "targetName": "Thùng nước",
+      "itemId": null,
+      "opening": "Ba thùng nước ở cạnh đường cần kiểm tra trước khi lên xe. Nhìn cả đáy thùng. Gần đây người uống cứ than có vị kim loại.",
+      "completion": "Ta ghi lại chuyến hàng và bến lấy nước. Một thùng hỏng có thể do gỗ. Cả ba cùng để cặn thì phải hỏi dòng nước."
+    },
+    {
+      "id": "ORG_FALLEN_CLAN",
+      "starters": ["art5", "art2"],
+      "title": "Chi thứ gia tộc sa sút",
+      "shortTitle": "Chi tộc",
+      "location": "Ngoại viện Vân Trúc",
+      "affiliation": "DEPENDENT_VANTRUC",
+      "description": "Gia tộc lụn bại, ngươi đổi việc quét sân lấy chỗ trú ở Vân Trúc. Đêm qua, nước trong máng chảy ngược.",
+      "advantage": "Quen lễ nghi và ngoại viện",
+      "lens": "courtyard",
+      "stageVariantId": "draft.clan.inspect",
+      "contactName": "Người coi ngoại viện",
+      "contactRole": "Ngoại viện Vân Trúc",
+      "objective": "Xem ba điểm dẫn nước ngoại viện",
+      "targetName": "Máng dẫn nước",
+      "itemId": null,
+      "opening": "Đi xem ba điểm dẫn nước quanh ngoại viện. Đừng động tới phù ấn. Việc của chúng ta hôm nay là tìm xem nước đắng từ đâu.",
+      "completion": "Ta sẽ chuyển ghi chép lên người phụ trách. Ở ngoại viện cũng có điều đáng học, trước cả khi ai đó dạy ngươi một phép thuật."
+    },
+    {
+      "id": "ORG_REFUGEE_HUNTER",
+      "starters": ["art1", "art5"],
+      "title": "Dân tị nạn săn rừng",
+      "shortTitle": "Săn rừng",
+      "location": "Bến Bắc · rìa rừng",
+      "affiliation": "CONTACT_TANTU",
+      "description": "Rời quê trong đêm lũ, ngươi lần dấu thú nuôi cả nhà. Sáng nay, hươu và sói cùng bỏ chạy khỏi một bến nước.",
+      "advantage": "Đọc dấu chân và lối rừng",
+      "lens": "tracks",
+      "stageVariantId": "draft.hunter.inspect",
+      "contactName": "Người dẫn lối",
+      "contactRole": "Bến Bắc",
+      "objective": "Lần theo ba dấu thú gần nguồn nước",
+      "targetName": "Dấu thú",
+      "itemId": null,
+      "opening": "Xem ba dấu thú quanh bờ suối. Chúng xuống núi sớm quá. Nếu thấy bụi trắng ở nguồn nước, đừng đưa tay lên miệng.",
+      "completion": "Dấu chân đều về cùng một phía. Có thứ đã đổi trên núi. Ta sẽ nhớ đường này, còn ngươi hãy nhớ điều vừa nhìn thấy."
+    }
+  ],
+  "worlds": {
+    "herbs": {
+      "width": 3680,
+      "height": 1280,
+      "spawn": {
+        "x": 680,
+        "y": 855
+      },
+      "contact": {
+        "x": 570,
+        "y": 745
+      },
+      "obstacles": [
+        {
+          "x": 380,
+          "y": 350,
+          "width": 440,
+          "height": 255
+        },
+        {
+          "x": 900,
+          "y": 250,
+          "width": 260,
+          "height": 185
+        },
+        {
+          "x": 215,
+          "y": 860,
+          "width": 305,
+          "height": 210
+        },
+        {
+          "x": 1325,
+          "y": 0,
+          "width": 300,
+          "height": 745
+        },
+        {
+          "x": 1325,
+          "y": 840,
+          "width": 300,
+          "height": 440
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 215
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 365,
+          "height": 690
+        },
+        {
+          "x": 0,
+          "y": 845,
+          "width": 210,
+          "height": 435
+        },
+        {
+          "x": 0,
+          "y": 1145,
+          "width": 1920,
+          "height": 135
+        },
+        {
+          "x": 1625,
+          "y": 0,
+          "width": 295,
+          "height": 740
+        },
+        {
+          "x": 1625,
+          "y": 875,
+          "width": 295,
+          "height": 405
+        },
+        {
+          "x": 1920,
+          "y": 0,
+          "width": 210,
+          "height": 700
+        },
+        {
+          "x": 1920,
+          "y": 855,
+          "width": 210,
+          "height": 425
+        },
+        {
+          "x": 2130,
+          "y": 0,
+          "width": 1550,
+          "height": 610
+        },
+        {
+          "x": 2130,
+          "y": 1010,
+          "width": 1550,
+          "height": 270
+        },
+        {
+          "x": 3410,
+          "y": 610,
+          "width": 270,
+          "height": 400
+        },
+        {
+          "x": 2130,
+          "y": 610,
+          "width": 175,
+          "height": 90
+        },
+        {
+          "x": 2970,
+          "y": 940,
+          "width": 440,
+          "height": 70
+        }
+      ],
+      "targets": [
+        {
+          "id": "sample_a",
+          "x": 800,
+          "y": 700
+        },
+        {
+          "id": "sample_b",
+          "x": 1010,
+          "y": 790
+        },
+        {
+          "id": "sample_c",
+          "x": 1120,
+          "y": 610
+        }
+      ],
+      "cart": {
+        "x": 1224,
+        "y": 807
+      },
+      "clue": {
+        "x": 1110,
+        "y": 990
+      },
+      "vendor": {
+        "x": 2630,
+        "y": 680,
+        "name": "Bà Tần",
+        "shop": "Dược quán Kim Cúc",
+        "greeting": "Hoa vừa khô tới. Cầm nhẹ thôi, rụng cánh thì tiếc lắm.",
+        "stock": [
+          {
+            "item": "stone",
+            "currency": "copper",
+            "buy": 4,
+            "sell": 3
+          },
+          {
+            "item": "flower",
+            "currency": "copper",
+            "buy": 3,
+            "sell": 2
+          },
+          {
+            "item": "flower",
+            "currency": "stone",
+            "buy": 1,
+            "sell": null
+          }
+        ]
+      },
+      "warden": {
+        "x": 660,
+        "y": 1030
+      }
+    },
+    "logistics": {
+      "width": 3680,
+      "height": 1280,
+      "spawn": {
+        "x": 680,
+        "y": 855
+      },
+      "contact": {
+        "x": 585,
+        "y": 735
+      },
+      "targets": [
+        {
+          "id": "sample_a",
+          "x": 431,
+          "y": 830
+        },
+        {
+          "id": "sample_b",
+          "x": 935,
+          "y": 700
+        },
+        {
+          "id": "sample_c",
+          "x": 1110,
+          "y": 935
+        }
+      ],
+      "clue": {
+        "x": 1244,
+        "y": 602
+      },
+      "cart": {
+        "x": 1210,
+        "y": 797
+      },
+      "obstacles": [
+        {
+          "x": 310,
+          "y": 260,
+          "width": 575,
+          "height": 326
+        },
+        {
+          "x": 890,
+          "y": 190,
+          "width": 343,
+          "height": 224
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 243
+        },
+        {
+          "x": 0,
+          "y": 220,
+          "width": 310,
+          "height": 520
+        },
+        {
+          "x": 0,
+          "y": 760,
+          "width": 292,
+          "height": 520
+        },
+        {
+          "x": 245,
+          "y": 949,
+          "width": 133,
+          "height": 328
+        },
+        {
+          "x": 370,
+          "y": 1060,
+          "width": 166,
+          "height": 220
+        },
+        {
+          "x": 0,
+          "y": 1155,
+          "width": 1920,
+          "height": 125
+        },
+        {
+          "x": 1320,
+          "y": 0,
+          "width": 600,
+          "height": 750
+        },
+        {
+          "x": 1320,
+          "y": 835,
+          "width": 600,
+          "height": 445
+        },
+        {
+          "x": 1920,
+          "y": 0,
+          "width": 210,
+          "height": 700
+        },
+        {
+          "x": 1920,
+          "y": 855,
+          "width": 210,
+          "height": 425
+        },
+        {
+          "x": 2130,
+          "y": 0,
+          "width": 1550,
+          "height": 605
+        },
+        {
+          "x": 2130,
+          "y": 1010,
+          "width": 1550,
+          "height": 270
+        },
+        {
+          "x": 3410,
+          "y": 605,
+          "width": 270,
+          "height": 405
+        },
+        {
+          "x": 2130,
+          "y": 605,
+          "width": 175,
+          "height": 90
+        },
+        {
+          "x": 2970,
+          "y": 940,
+          "width": 440,
+          "height": 70
+        }
+      ],
+      "vendor": {
+        "x": 2640,
+        "y": 680,
+        "name": "Trịnh Kha",
+        "shop": "Kho gạo Bách Tế",
+        "greeting": "Gạo chuyến này còn thơm mùi trấu. Gặp mưa thì bọc thêm một lớp vải.",
+        "stock": [
+          {
+            "item": "stone",
+            "currency": "copper",
+            "buy": 4,
+            "sell": 3
+          },
+          {
+            "item": "rice",
+            "currency": "copper",
+            "buy": 3,
+            "sell": 2
+          },
+          {
+            "item": "rice",
+            "currency": "stone",
+            "buy": 1,
+            "sell": null
+          }
+        ]
+      },
+      "warden": {
+        "x": 680,
+        "y": 1030
+      }
+    },
+    "courtyard": {
+      "width": 3680,
+      "height": 1280,
+      "spawn": {
+        "x": 827,
+        "y": 815
+      },
+      "contact": {
+        "x": 626,
+        "y": 663
+      },
+      "targets": [
+        {
+          "id": "sample_a",
+          "x": 936,
+          "y": 516
+        },
+        {
+          "id": "sample_b",
+          "x": 1190,
+          "y": 650
+        },
+        {
+          "id": "sample_c",
+          "x": 1175,
+          "y": 950
+        }
+      ],
+      "clue": {
+        "x": 1225,
+        "y": 490
+      },
+      "cart": {
+        "x": 1216,
+        "y": 775
+      },
+      "obstacles": [
+        {
+          "x": 30,
+          "y": 308,
+          "width": 863,
+          "height": 263
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 300
+        },
+        {
+          "x": 850,
+          "y": 296,
+          "width": 373,
+          "height": 135
+        },
+        {
+          "x": 0,
+          "y": 300,
+          "width": 235,
+          "height": 385
+        },
+        {
+          "x": 0,
+          "y": 920,
+          "width": 398,
+          "height": 350
+        },
+        {
+          "x": 0,
+          "y": 1090,
+          "width": 1920,
+          "height": 190
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 94,
+          "height": 1280
+        },
+        {
+          "x": 1310,
+          "y": 0,
+          "width": 610,
+          "height": 732
+        },
+        {
+          "x": 1310,
+          "y": 809,
+          "width": 610,
+          "height": 471
+        },
+        {
+          "x": 1920,
+          "y": 0,
+          "width": 210,
+          "height": 700
+        },
+        {
+          "x": 1920,
+          "y": 855,
+          "width": 210,
+          "height": 425
+        },
+        {
+          "x": 2130,
+          "y": 0,
+          "width": 1550,
+          "height": 610
+        },
+        {
+          "x": 2130,
+          "y": 1010,
+          "width": 1550,
+          "height": 270
+        },
+        {
+          "x": 3410,
+          "y": 610,
+          "width": 270,
+          "height": 400
+        },
+        {
+          "x": 2130,
+          "y": 610,
+          "width": 175,
+          "height": 90
+        },
+        {
+          "x": 2970,
+          "y": 940,
+          "width": 440,
+          "height": 70
+        }
+      ],
+      "vendor": {
+        "x": 2680,
+        "y": 678,
+        "name": "Vân Nương",
+        "shop": "Phường dệt Vân Trúc",
+        "greeting": "Nhìn nghiêng dưới nắng mới thấy đường vân trên lụa.",
+        "stock": [
+          {
+            "item": "stone",
+            "currency": "copper",
+            "buy": 4,
+            "sell": 3
+          },
+          {
+            "item": "silk",
+            "currency": "copper",
+            "buy": 3,
+            "sell": 2
+          },
+          {
+            "item": "silk",
+            "currency": "stone",
+            "buy": 1,
+            "sell": null
+          }
+        ]
+      },
+      "warden": {
+        "x": 520,
+        "y": 930
+      }
+    },
+    "tracks": {
+      "width": 3680,
+      "height": 1280,
+      "spawn": {
+        "x": 738,
+        "y": 873
+      },
+      "contact": {
+        "x": 606,
+        "y": 683
+      },
+      "targets": [
+        {
+          "id": "sample_a",
+          "x": 379,
+          "y": 808
+        },
+        {
+          "id": "sample_b",
+          "x": 888,
+          "y": 567
+        },
+        {
+          "id": "sample_c",
+          "x": 1155,
+          "y": 930
+        }
+      ],
+      "clue": {
+        "x": 1199,
+        "y": 480
+      },
+      "cart": {
+        "x": 1200,
+        "y": 775
+      },
+      "obstacles": [
+        {
+          "x": 294,
+          "y": 225,
+          "width": 534,
+          "height": 334
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 224
+        },
+        {
+          "x": 0,
+          "y": 201,
+          "width": 296,
+          "height": 490
+        },
+        {
+          "x": 0,
+          "y": 675,
+          "width": 191,
+          "height": 605
+        },
+        {
+          "x": 0,
+          "y": 910,
+          "width": 324,
+          "height": 369
+        },
+        {
+          "x": 865,
+          "y": 211,
+          "width": 302,
+          "height": 202
+        },
+        {
+          "x": 0,
+          "y": 1120,
+          "width": 1920,
+          "height": 160
+        },
+        {
+          "x": 1281,
+          "y": 0,
+          "width": 639,
+          "height": 736
+        },
+        {
+          "x": 1281,
+          "y": 810,
+          "width": 639,
+          "height": 470
+        },
+        {
+          "x": 1920,
+          "y": 0,
+          "width": 210,
+          "height": 700
+        },
+        {
+          "x": 1920,
+          "y": 855,
+          "width": 210,
+          "height": 425
+        },
+        {
+          "x": 2130,
+          "y": 0,
+          "width": 1550,
+          "height": 597
+        },
+        {
+          "x": 2130,
+          "y": 997,
+          "width": 1550,
+          "height": 283
+        },
+        {
+          "x": 3410,
+          "y": 597,
+          "width": 270,
+          "height": 400
+        },
+        {
+          "x": 2130,
+          "y": 597,
+          "width": 175,
+          "height": 90
+        },
+        {
+          "x": 2970,
+          "y": 927,
+          "width": 440,
+          "height": 70
+        }
+      ],
+      "vendor": {
+        "x": 2630,
+        "y": 647,
+        "name": "Lão Ngư",
+        "shop": "Lò hong Bến Bắc",
+        "greeting": "Cá vừa dỡ khỏi giàn. Mang qua núi ba ngày vẫn ăn được.",
+        "stock": [
+          {
+            "item": "stone",
+            "currency": "copper",
+            "buy": 4,
+            "sell": 3
+          },
+          {
+            "item": "fish",
+            "currency": "copper",
+            "buy": 3,
+            "sell": 2
+          },
+          {
+            "item": "fish",
+            "currency": "stone",
+            "buy": 1,
+            "sell": null
+          }
+        ]
+      },
+      "warden": {
+        "x": 580,
+        "y": 950
+      }
+    }
+  },
+  "goods": {
+    "beast_core": {
+      "name": "Yêu đan",
+      "description": "Linh khí ngưng lại sau khi hạ đại yêu. Có thể ký gửi tại chợ.",
+      "icon": 6
+    },
+    "stone": {
+      "name": "Linh thạch",
+      "description": "Trong thớ đá có một vân sáng. Các chủ quầy dùng nó để đổi hàng.",
+      "icon": 0
+    },
+    "flower": {
+      "name": "Kim cúc khô",
+      "description": "Hoa phơi trên nong tre bên sườn Vụ Sơn.",
+      "icon": 1
+    },
+    "rice": {
+      "name": "Gạo Bách Tế",
+      "description": "Gạo mới xay, khâu kín miệng bao để đi đường dài.",
+      "icon": 2
+    },
+    "silk": {
+      "name": "Lụa Vân Trúc",
+      "description": "Tơ dệt dưới mái ngoại viện, mát tay như nước.",
+      "icon": 3
+    },
+    "fish": {
+      "name": "Cá hun khói",
+      "description": "Cá sông hong qua một đêm trên khói gỗ thông.",
+      "icon": 4
+    }
+  }
+}

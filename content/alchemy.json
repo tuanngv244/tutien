@@ -1,0 +1,911 @@
+{
+  "groups": [
+    "Linh hoa",
+    "Thảo diệp",
+    "Căn củ",
+    "Chi nấm",
+    "Linh quả",
+    "Hạt giống",
+    "Thủy thảo",
+    "Hoa núi",
+    "Bảo ngọc",
+    "Quặng thô",
+    "Tinh thể",
+    "Kỳ thạch",
+    "Sa khoáng",
+    "Linh mộc",
+    "Nhựa cây",
+    "Hóa ngọc",
+    "Yêu huyết",
+    "Yêu đan",
+    "Yêu giác",
+    "Linh vũ",
+    "Vảy giáp",
+    "Nha cốt",
+    "Trứng kén",
+    "Lông thú",
+    "Linh lộ",
+    "Nguồn nước",
+    "Khí tượng",
+    "Dịch chiết",
+    "Linh hỏa",
+    "Dược dẫn",
+    "Hoa vườn"
+  ],
+  "names": [
+    "Xích Liên",
+    "Bích Không Lan",
+    "Mai Tuyết Sơn",
+    "Diễm Bách Hợp",
+    "Mẫu Đơn Tím",
+    "Kim Linh Hoa",
+    "Vong Ưu Lam",
+    "Dạ Tường Vi",
+    "Quyển Sơn Quyết",
+    "Phong Huyết Diệp",
+    "Trúc Thanh Tâm",
+    "Đằng Vân",
+    "Hắc Ma Diệp",
+    "Tứ Diệp Thảo",
+    "Ngân Tu Thảo",
+    "Ngọc Nha",
+    "Kim Nhân Sâm",
+    "Tử La Căn",
+    "Khương Long",
+    "Hồng Tơ Rễ",
+    "Bạch Ngọc Củ",
+    "Gai Hắc Kinh",
+    "Lam Địa Căn",
+    "Tinh Mang Căn",
+    "Xích Linh Chi",
+    "Ngọc Cô",
+    "Dương Đỗ Khuẩn",
+    "Thanh Nhĩ",
+    "Tử Vân Nhĩ",
+    "Địa Hắc Trân",
+    "Đông Trùng Kim",
+    "Bạch Hầu Đầu",
+    "Chu Sa Tử",
+    "Hỏa Long Quả",
+    "Hồng Thu",
+    "Mận Băng Lam",
+    "Dâu Huyết Vân",
+    "Thanh Vô Hoa",
+    "Ngọc Bồ Đào",
+    "Khế Ngũ Tinh",
+    "Đài Liên Tâm",
+    "Đậu Huyền",
+    "Lạt Hỏa Tử",
+    "Tuệ Kim Mạch",
+    "Bồ Công Vân",
+    "Mè Ngọc",
+    "Lật Gai",
+    "Tùng Quả Đỏ",
+    "Đá Rêu Ngọc",
+    "Kim Địa Y",
+    "Thụy Liên",
+    "Đới Hải Tảo",
+    "Lam Lộc Tảo",
+    "Bồ Vĩ",
+    "Bèo Tử Ngọc",
+    "Tóc Suối",
+    "Bạch Miên",
+    "Hợp Hoan Đỏ",
+    "Diên Vĩ Dại",
+    "Hướng Dương Kim",
+    "Dạ Bức Hoa",
+    "Tuyết Nhung",
+    "Cẩm Tú Lam",
+    "Đào Sơn",
+    "Huyết Hồng Ngọc",
+    "Lam Bảo",
+    "Lục Trụ Ngọc",
+    "Phách Trùng",
+    "Ngũ Sắc Ngọc",
+    "Minh Châu",
+    "Tử Tinh",
+    "Hắc Diệu",
+    "Thiết Vân",
+    "Đồng Sơn",
+    "Mạch Bạc",
+    "Sa Kim",
+    "Đồng Lục",
+    "Thần Sa",
+    "Thanh Kim Thạch",
+    "Hoàng Thiết",
+    "Động Ngọc",
+    "Nhũ Tím",
+    "Tuyết Lăng",
+    "Quạt Xích Tinh",
+    "Tháp Thủy Tinh",
+    "Thạch Anh Khói",
+    "Thang Thất Sắc",
+    "Diêm Hồng",
+    "Phù Thạch",
+    "Đá Tâm Hỏa",
+    "Thiên Thiết",
+    "Mã Não Rêu",
+    "Cát Kết Tầng",
+    "Lưu Ly Hỏa Sơn",
+    "Đá Bạch Phấn",
+    "Tử Lôi Thạch",
+    "Bụi Kim",
+    "Bột Hải Lam",
+    "Phấn Đan Sa",
+    "Diêm Tinh",
+    "Mạt Huyền",
+    "Cát Lục",
+    "Tinh Trần Tím",
+    "Phấn Hồng Sa",
+    "Gỗ Tùng Già",
+    "Vỏ Bạch Dương",
+    "Trầm Vụn",
+    "Gỗ Trôi Khe",
+    "Lõi Xích Mộc",
+    "Ống Trúc Non",
+    "Gốc Than Sét",
+    "Hoàng Tâm Mộc",
+    "Phách Lệ",
+    "Dịch Bạch Thụ",
+    "Nhựa Tùng Xanh",
+    "Sơn Đỏ",
+    "Nhựa Băng Lam",
+    "Hạt Nhũ Hương",
+    "Tử Giao",
+    "Hắc Lịch",
+    "Mộc Hóa Ngọc",
+    "San Hô Son",
+    "Thạch Loa",
+    "Lục Tùng Thạch",
+    "Hổ Nhãn",
+    "Vân Mẫu Vàng",
+    "Khổng Tước Thạch",
+    "Nguyệt Quang",
+    "Huyết Lang Nha",
+    "Huyết Kim Ưng",
+    "Huyết Bích Trai",
+    "Huyết Ma Giác",
+    "Huyết Lam Giao",
+    "Huyết Hổ Trảo",
+    "Huyết Ngân Hồ",
+    "Huyết Cốt Yêu",
+    "Đan Hỏa Ly",
+    "Đan Hải Kình",
+    "Đan Lang Vương",
+    "Đan Hỏa Phượng",
+    "Đan Ngọc Xà",
+    "Đan Vân Hổ",
+    "Đan Lôi Thú",
+    "Đan Băng Lộc",
+    "Xích Dương Giác",
+    "Nhung Bạch Lộc",
+    "Sừng Hắc Ngưu",
+    "Lam Độc Giác",
+    "Sừng Kim Dương",
+    "Thanh Long Giác",
+    "Tử Kỳ Giác",
+    "Sừng Vỡ Hỏa Tê",
+    "Vĩ Vũ Hỏa Phượng",
+    "Lông Khổng Tước",
+    "Vũ Bạch Hạc",
+    "Vũ Ô Nha",
+    "Lông Bói Cá",
+    "Vũ Kim Điêu",
+    "Lông Cú Đốm",
+    "Cánh Bướm Tím",
+    "Vảy Hồng Lý",
+    "Vảy Thanh Long",
+    "Giáp Quy",
+    "Vảy Thất Sắc",
+    "Giáp Xuyên Sơn",
+    "Da Xà Lột",
+    "Xác Thiền Vàng",
+    "Giáp Lam Trùng",
+    "Răng Bạch Lang",
+    "Vuốt Đại Hổ",
+    "Nanh Sơn Trư",
+    "Mỏ Huyền Điểu",
+    "Nanh Ngọc Xà",
+    "Xương Ngân Ngư",
+    "Sọ Tiểu Yêu",
+    "Móng Kim Ưng",
+    "Trứng Chu Điểu",
+    "Trứng Lục Ban",
+    "Tổ Kim Phong",
+    "Kén Bạch Tằm",
+    "Vỏ Thất Thải",
+    "Ốc Hồng Âm",
+    "Càng Lam Giải",
+    "Tơ Hắc Chu",
+    "Đuôi Hồng Hồ",
+    "Da Vằn Hổ",
+    "Nhung Tuyết Thố",
+    "Bờm Phong Mã",
+    "Râu Ngọc Long",
+    "Len Miên Dương",
+    "Ấn Hùng Chưởng",
+    "Ngân Nga",
+    "Diệp Sương",
+    "Giọt Nhật Quang",
+    "Vũ Hoàn",
+    "Phong Lộ Đỏ",
+    "Tử Tinh Lệ",
+    "Hàn Sương",
+    "Lệ Trăng Non",
+    "Hắc Lộ",
+    "Suối Thanh Khê",
+    "Nước Thác Ngọc",
+    "Nước Ôn Tuyền",
+    "Triều Hải",
+    "Vũ Trúc",
+    "Nước Động Tím",
+    "Nước Giếng Rêu",
+    "Thiên Hà Thủy",
+    "Tuyết Đầu Mùa",
+    "Băng Trụ",
+    "Tinh Chớp",
+    "Vụ Khí",
+    "Hỏa Tinh",
+    "Lốc Sơn Cốc",
+    "Vân Nghê",
+    "Sa Vũ",
+    "Mật Hồng Hoa",
+    "Dịch Thanh Hồ",
+    "Mật Đào Hoa",
+    "Dầu Đèn Kim",
+    "Chàm Biếc",
+    "Sữa Linh Dương",
+    "Mực Huyền Trì",
+    "Tửu Tử Quả",
+    "Tro Lư Hương",
+    "Than Hồng",
+    "Lửa Ma Lam",
+    "Đốm Lửa Vàng",
+    "Hương Vòng Trắng",
+    "Khói Đàn Xanh",
+    "Tử Huỳnh",
+    "Lôi Đình Dịch",
+    "Mảnh Lưu Ly",
+    "Tàn Thư",
+    "Chuông Đồng",
+    "Ngọc Bội Vỡ",
+    "Cuộn Chỉ Son",
+    "Lá Vàng",
+    "Bánh Trà Xanh",
+    "Cối Ngọc Trai",
+    "Lam Liên",
+    "Quế Hoa Kim",
+    "Bỉ Ngạn",
+    "Nhài Trắng",
+    "Mai Hồng",
+    "Lan Ngọc",
+    "Nghệ Tây Tím",
+    "Trà Hoa Son"
+  ],
+  "potions": {
+    "blood": {
+      "name": "Bình Tinh Huyết",
+      "amount": 60,
+      "price": 4
+    },
+    "vigor": {
+      "name": "Bình Tinh Lực",
+      "amount": 100,
+      "price": 5
+    }
+  },
+  "recipes": [
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb0",
+        "herb64",
+        "herb192"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb1",
+        "herb65",
+        "herb193",
+        "herb136"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb73",
+        "herb146",
+        "herb219"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb44",
+        "herb117",
+        "herb190",
+        "herb15"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb88",
+        "herb161",
+        "herb234"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb59",
+        "herb132",
+        "herb205",
+        "herb30"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb103",
+        "herb176",
+        "herb74"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb147",
+        "herb220",
+        "herb45",
+        "herb118"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb191",
+        "herb16",
+        "herb89"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb162",
+        "herb235",
+        "herb60",
+        "herb133"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb206",
+        "herb31",
+        "herb104"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb177",
+        "herb2",
+        "herb75",
+        "herb148"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb221",
+        "herb46",
+        "herb119"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb17",
+        "herb90",
+        "herb163",
+        "herb236"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb61",
+        "herb134",
+        "herb207"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb32",
+        "herb105",
+        "herb178",
+        "herb3"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb76",
+        "herb149",
+        "herb222"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb47",
+        "herb120",
+        "herb18",
+        "herb91"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb164",
+        "herb237",
+        "herb62"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb135",
+        "herb208",
+        "herb33",
+        "herb106"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb179",
+        "herb4",
+        "herb77"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb150",
+        "herb223",
+        "herb48",
+        "herb121"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb194",
+        "herb19",
+        "herb92"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb165",
+        "herb238",
+        "herb63",
+        "herb209"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb34",
+        "herb107",
+        "herb180"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb5",
+        "herb78",
+        "herb151",
+        "herb224"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb49",
+        "herb122",
+        "herb195"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb20",
+        "herb93",
+        "herb166",
+        "herb239"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb137",
+        "herb210",
+        "herb35"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb108",
+        "herb181",
+        "herb6",
+        "herb79"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb152",
+        "herb225",
+        "herb50"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb123",
+        "herb196",
+        "herb21",
+        "herb94"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb167",
+        "herb240",
+        "herb138"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb211",
+        "herb36",
+        "herb109",
+        "herb182"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb7",
+        "herb80",
+        "herb153"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb226",
+        "herb51",
+        "herb124",
+        "herb197"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb22",
+        "herb95",
+        "herb168"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb241",
+        "herb66",
+        "herb139",
+        "herb212"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb37",
+        "herb110",
+        "herb183"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb8",
+        "herb81",
+        "herb154",
+        "herb227"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb52",
+        "herb125",
+        "herb198"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb23",
+        "herb96",
+        "herb169",
+        "herb242"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb67",
+        "herb140",
+        "herb213"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb38",
+        "herb111",
+        "herb184",
+        "herb9"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb82",
+        "herb155",
+        "herb228"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb53",
+        "herb126",
+        "herb199",
+        "herb24"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb97",
+        "herb170",
+        "herb243"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb68",
+        "herb141",
+        "herb214",
+        "herb39"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb112",
+        "herb185",
+        "herb10"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb83",
+        "herb156",
+        "herb229",
+        "herb54"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb127",
+        "herb200",
+        "herb25"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb98",
+        "herb171",
+        "herb244",
+        "herb69"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb142",
+        "herb215",
+        "herb40"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb113",
+        "herb186",
+        "herb11",
+        "herb84"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb157",
+        "herb230",
+        "herb55"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb128",
+        "herb201",
+        "herb26",
+        "herb99"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb172",
+        "herb245",
+        "herb70"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb143",
+        "herb216",
+        "herb41",
+        "herb114"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb187",
+        "herb12",
+        "herb85"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb158",
+        "herb231",
+        "herb56",
+        "herb129"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb202",
+        "herb27",
+        "herb100"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb173",
+        "herb246",
+        "herb71",
+        "herb144"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb217",
+        "herb42",
+        "herb115"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb188",
+        "herb13",
+        "herb86",
+        "herb159"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb232",
+        "herb57",
+        "herb130"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb203",
+        "herb28",
+        "herb101",
+        "herb174"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb247",
+        "herb72",
+        "herb145"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb218",
+        "herb43",
+        "herb116",
+        "herb189"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb14",
+        "herb87",
+        "herb160"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb233",
+        "herb58",
+        "herb131",
+        "herb204"
+      ]
+    },
+    {
+      "product": "blood",
+      "ingredients": [
+        "herb29",
+        "herb102",
+        "herb175"
+      ]
+    },
+    {
+      "product": "vigor",
+      "ingredients": [
+        "herb128",
+        "herb72",
+        "herb53",
+        "herb203"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Chơi thử trên điện thoại · Cửu Khê Giới</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        color: #f4e3b8;
+        background: radial-gradient(at 50% 30%, #1c3931, #091511);
+        font:
+          16px Georgia,
+          serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 14px 5vw;
+        border-bottom: 1px solid #b6946055;
+        flex-wrap: wrap;
+      }
+      strong {
+        font:
+          600 20px Georgia,
+          serif;
+        letter-spacing: 0.02em;
+        margin-right: auto;
+      }
+      a {
+        color: #edcea1;
+        text-underline-offset: 4px;
+      }
+      select,
+      button {
+        color: inherit;
+        font: inherit;
+        background: #172921;
+        padding: 10px;
+        border: 1px solid #b08e52;
+        cursor: pointer;
+      }
+      button {
+        background: #782f1a;
+      }
+      main {
+        position: relative;
+        overflow: hidden;
+      }
+      iframe {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        border: 0;
+        outline: 3px double #b6965c;
+        box-shadow: 0 16px 50px #0007;
+        transform: translate(-50%, -50%) scale(var(--factor, 1));
+      }
+      @media (max-width: 720px) {
+        strong {
+          display: none;
+        }
+        header {
+          font-size: 14px;
+          gap: 9px;
+          padding: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Cửu Khê Giới · Bản điện thoại</strong>
+      <select aria-label="Kích thước màn hình">
+        <option>852 × 393</option>
+        <option>844 × 390</option>
+        <option>932 × 430</option>
+        <option>667 × 375</option>
+        <option>568 × 320</option>
+      </select>
+      <button>Xoay màn hình</button><a href="/">Bản máy tính</a>
+    </header>
+    <main><iframe title="Vụ Mạch" allow="fullscreen"></iframe></main>
+    <script type="module">
+      const frame = document.querySelector("iframe");
+      const select = document.querySelector("select");
+      const main = document.querySelector("main");
+      let tall = false;
+      function fit() {
+        const size = select.value.split(" × ").map(Number);
+        const [w, h] = tall ? size.reverse() : size;
+        frame.width = w;
+        frame.height = h;
+        frame.style.setProperty(
+          "--factor",
+          Math.min(
+            (main.clientWidth - 26) / w,
+            (main.clientHeight - 26) / h,
+            1.45,
+          ),
+        );
+      }
+      if (navigator.maxTouchPoints && Math.min(innerHeight, innerWidth) <= 890)
+        location.replace("/");
+      else {
+        select.onchange = fit;
+        document.querySelector("button").onclick = () => {
+          tall = !tall;
+          fit();
+        };
+        new ResizeObserver(fit).observe(main);
+        fit();
+        frame.src = "/?mobile=1";
+      }
+    </script>
+  </body>
+</html>

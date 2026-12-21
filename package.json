@@ -1,0 +1,29 @@
+{
+  "name": "cuu-khe-gioi",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:lan": "npm run build && node scripts/dev.mjs --lan",
+    "dev:web": "vite --config apps/web-game/vite.config.ts",
+    "dev:server": "node scripts/server.mjs",
+    "build": "npm run check && vite build --config apps/web-game/vite.config.ts",
+    "check": "tsc --noEmit && node scripts/validate-content.mjs",
+    "test": "node scripts/test-server.mjs",
+    "test:browser": "playwright test",
+    "validate:content": "node scripts/validate-content.mjs"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.2.6",
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.15.0",
+    "ajv": "^8.17.1",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "vite": "^6.4.1"
+  }
+}

@@ -1,0 +1,561 @@
+#drawer .profile-scene {
+  position: relative;
+}
+#drawer .profile-scene #show-rider {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 26px;
+  font-size: 12px;
+  padding: 3px 8px;
+  border: 1px solid #c6a36b;
+  color: #ffe7b4;
+  background: #11291ee0;
+}
+#drawer .identity .saddle-choice {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 9px 0 4px;
+}
+#drawer #owned-mount {
+  min-width: 0;
+  width: 100%;
+  padding: 4px 5px;
+  height: 34px;
+  font: 600 14px var(--brush);
+  background: #f2dfb9;
+  color: #37200c;
+  border: 2px ridge #d1a963;
+}
+#app #drawer .saddle-choice #saddle {
+  font-size: 14px;
+  min-height: 36px;
+  padding: 5px 14px;
+}
+#drawer .identity .ride-note {
+  color: #ebd6a8;
+  display: block;
+  line-height: 1.4;
+  font-size: 12px;
+}
+#drawer .dossier .identity #portrait {
+  height: clamp(163px, 29vh, 315px);
+}
+#drawer .identity #portrait[data-ride] {
+  object-fit: contain;
+  max-width: 100%;
+}
+#drawer #stable[data-tier="4"] .paddock {
+  background:
+    linear-gradient(170deg, #201b32dc, #2e475666, #102c2ade),
+    var(--valley) center/cover;
+}
+#drawer #stable[data-tier="4"] .stalls button {
+  background: linear-gradient(#352940, #191a2a);
+  border-color: #d0a864;
+}
+#drawer #stable[data-tier="4"] .stalls button[aria-pressed="true"] {
+  background: linear-gradient(#793f34, #4e221c);
+}
+#stable .mount-info strong {
+  color: #8c3924;
+  font: 600 14px var(--brush);
+  border: 3px double #a35537;
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+#stable .mount-info {
+  padding-top: 9px;
+}
+#stable .mount-info h3 {
+  font-size: clamp(17px, 1.6vw, 23px);
+}
+#stable .beast-bonus {
+  color: #234933;
+  font-weight: 600;
+  font-size: 14px;
+  border-top: 1px solid #9e723f80;
+  margin-top: 4px;
+  padding-top: 5px;
+}
+#drawer #stable .beast-lore {
+  font: italic 16px/1.35 var(--brush);
+  color: #513620;
+  margin: 4px 0 0;
+}
+#stable .ranks button {
+  font-size: clamp(12px, 1.2vw, 16px);
+  white-space: nowrap;
+}
+#stable .paddock {
+  min-height: clamp(206px, 34dvh, 394px);
+}
+#stable .stalls canvas {
+  max-height: 88px;
+}
+#drawer .lang-stalls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 6px 0 10px;
+}
+#drawer .lang-stalls button {
+  padding: 10px 12px 10px 34%;
+  text-align: left;
+  position: relative;
+  color: #f1d699;
+  background:
+    linear-gradient(105deg, #172f27aa, #10261ffa),
+    var(--valley) center/cover;
+  border: 3px double #c29b5b;
+  min-height: 78px;
+  font-size: 13px;
+}
+#drawer .lang-stalls button b {
+  display: block;
+  color: #ffe7b1;
+  font: 600 20px var(--brush);
+}
+#drawer .lang-stalls button:hover {
+  filter: brightness(1.15);
+}
+#drawer .lang-stalls button:before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 30%;
+  background: url("../../../art/generated/gallery/vestments.png") 71.43%
+    100%/800% 400% no-repeat;
+}
+#drawer .lang-stalls button + button:before {
+  background: url("../../../art/generated/mounts/ride1.png") 0 100%/400% 400%
+    no-repeat;
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #app #drawer .dossier {
+    grid-template-columns: 33% 1fr;
+  }
+  #drawer .dossier .identity #portrait {
+    height: clamp(85px, 29vh, 158px);
+    margin-bottom: 0;
+  }
+  #drawer .identity #owned-mount {
+    height: 27px;
+    font-size: 12px;
+  }
+  #drawer .identity .saddle-choice {
+    margin: 4px 0;
+  }
+  #app #drawer .saddle-choice #saddle {
+    min-height: 28px;
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+  #drawer .identity .ride-note {
+    font-size: 10px;
+  }
+  #drawer .profile-scene #show-rider {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+  #app #drawer #stable .paddock {
+    min-height: 36dvh;
+  }
+  #app #drawer #stable .ranks button {
+    font-size: 11px;
+  }
+  #stable .beast-bonus,
+  #drawer #stable .beast-lore {
+    font-size: 11px;
+    margin: 2px 0;
+  }
+  #drawer #stable .mount-info h3 {
+    font-size: 15px;
+  }
+  #stable .mount-info {
+    padding: 4px 0 0;
+  }
+  #app #drawer #buy-mount {
+    font-size: 12px;
+    min-height: 30px;
+    padding: 5px 10px;
+  }
+  #drawer #stable .stalls span {
+    font-size: 10.5px;
+  }
+}
+
+#drawer #stable .mount-info strong {
+  background: #f6dfb8ed;
+}
+#drawer #stable .beast-lore,
+#stable .beast-bonus {
+  background: #fff0d2b5;
+  text-shadow: 0 0 3px #ffefc2;
+}
+#hud #imperial-post:not([hidden]) {
+  display: flex;
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  align-items: stretch;
+  max-width: 600px;
+  width: min(47vw, calc(100% - 720px));
+  min-width: 240px;
+  color: #ffedc5;
+  box-shadow: 0 2px 6px #0b1516a8;
+  background: linear-gradient(#183831ef, #0e211df5);
+  padding: 0;
+  border: 1px solid #af894f;
+  font:
+    500 13px/28px "Be Vietnam Pro",
+    sans-serif;
+  white-space: nowrap;
+}
+#imperial-post b {
+  display: flex;
+  align-items: center;
+  font: 700 15px/28px var(--brush);
+  background: linear-gradient(#993f27, #622316);
+  padding: 0 13px;
+  border-right: 1px solid #c49d61;
+  color: #ffe4a3;
+}
+#imperial-post div {
+  min-width: 0;
+  overflow: hidden;
+  flex: 1;
+  text-align: left;
+  margin-inline: 9px;
+}
+#imperial-post span {
+  display: inline-block;
+  width: max-content;
+  min-width: 100%;
+  padding-right: 3em;
+  animation: courier-line linear infinite;
+}
+#imperial-post:is(:hover, :focus-visible) span {
+  animation-play-state: paused;
+}
+@keyframes courier-line {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+.no-effects #imperial-post span {
+  padding: 0;
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #imperial-post span {
+    padding: 0;
+    animation: none;
+  }
+}
+#announcements .decree {
+  color: #fff0d3;
+  padding: 18px 22px;
+  border: 3px double #b18a4e;
+  background:
+    linear-gradient(95deg, #102b24fa, #112821bf),
+    var(--valley) center 56% / cover;
+}
+#drawer #announcements h3 {
+  font: 700 22px var(--brush);
+  margin: 18px 0 8px;
+}
+#drawer #announcements .decree h3 {
+  margin: 0;
+  color: #fbd998;
+}
+#drawer #announcements p {
+  color: inherit;
+  margin: 6px 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#fairs article {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 6px;
+  border-block: 1px solid #96682d66;
+  background: #fff3d87d;
+}
+#fairs h4 {
+  font: 700 19px var(--brush);
+  color: #742e1b;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#fairs time,
+#announcements small {
+  font-size: 13px;
+  color: #744222;
+}
+#fairs .gift {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  font: 700 14px var(--brush);
+}
+#fairs .gift i {
+  display: block;
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 3px 3px #44261177);
+}
+#announcements small {
+  display: block;
+  margin-top: 8px;
+}
+@media (max-height: 550px), (max-width: 940px) {
+  #hud #imperial-post:not([hidden]) {
+    top: 40px;
+    min-width: 0;
+    width: 39vw;
+    font-size: 11px;
+    line-height: 23px;
+  }
+  #imperial-post b {
+    font-size: 12px;
+    line-height: 23px;
+    padding-inline: 6px;
+  }
+  #fairs article {
+    gap: 8px;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+  }
+  #drawer #fairs button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  #drawer #announcements p,
+  #fairs time {
+    font-size: 12px;
+  }
+  #announcements .decree {
+    padding: 9px 14px;
+  }
+}
+/* Leave room on both sides for the portrait and three map controls. */
+.touch-game #hud #imperial-post:not([hidden]) {
+  --portrait-space: 246px;
+  position: absolute;
+  left: calc(var(--left-safe) + var(--portrait-space));
+  right: calc(var(--right-safe) + var(--map-width) + 143px);
+  width: auto;
+  transform: none;
+  margin: auto;
+  min-width: 0;
+  min-height: 0;
+  height: 32px;
+  line-height: 30px;
+  top: var(--top-safe);
+}
+@media (max-width: 700px), (max-height: 355px) {
+  .touch-game #hud #imperial-post:not([hidden]) {
+    --portrait-space: 218px;
+  }
+  .touch-game #imperial-post b {
+    display: none;
+  }
+  .touch-game #imperial-post div {
+    margin-inline: 5px;
+  }
+}
+@media (max-width: 580px) {
+  #fairs article {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  #fairs button {
+    grid-column: 2;
+  }
+  html:not(.touch-game) #hud #imperial-post:not([hidden]) {
+    top: 98px;
+    width: 72vw;
+  }
+}
+
+#app.playing:not(.outside):has(#imperial-post:not([hidden])) #toast {
+  top: 126px;
+  pointer-events: none;
+}
+@media (max-height: 550px), (max-width: 940px) {
+  #app.playing:not(.outside):has(#imperial-post:not([hidden])) #toast {
+    top: 70px;
+  }
+}
+#app #drawer:has(#announcements) {
+  width: min(810px, calc(100vw - 44px));
+  max-height: calc(100dvh - 32px);
+}
+#app #drawer:has(#announcements) header {
+  margin-bottom: 12px;
+}
+#drawer #fairs button:disabled {
+  background: #324e3b;
+  color: #f3e5bb;
+  opacity: 0.86;
+}
+#announcements .decree p {
+  font:
+    500 16px/1.6 "Be Vietnam Pro",
+    sans-serif;
+}
+#fairs .gift {
+  color: #633919;
+}
+#fairs article + article {
+  border-top: none;
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #app #drawer:has(#announcements) {
+    padding: 14px 28px;
+    max-height: calc(100dvh - 14px);
+  }
+  #app #drawer:has(#announcements) header {
+    margin-bottom: 4px;
+  }
+  #drawer #announcements h3 {
+    font-size: 17px;
+    margin: 7px 0 3px;
+  }
+  #drawer #announcements .decree h3 {
+    margin: 0;
+  }
+  #drawer #fairs article {
+    padding-block: 5px;
+  }
+  #drawer #announcements p {
+    margin: 3px 0;
+  }
+}
+.hunt-hours {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #6b4524;
+}
+.hunt-hours strong {
+  font: 700 20px var(--brush);
+  color: #ffedbe;
+  background: #802d18;
+  padding: 4px 12px;
+  border: 3px double #d7a457;
+}
+#hunt-calendar {
+  margin: 8px 0;
+  padding: 0;
+  border-block: 3px double #a68349;
+}
+#hunt-calendar li {
+  display: grid;
+  grid-template-columns: auto 1fr minmax(90px, 34%);
+  align-items: center;
+  gap: 12px;
+  padding: 5px 10px;
+  border-bottom: 1px solid #83531d54;
+}
+#hunt-calendar li:nth-child(odd) {
+  background: #ad7d3817;
+}
+#hunt-calendar i {
+  background: url("../../../art/generated/regions/beasts.png") no-repeat;
+  background-size: 500% 275%;
+  width: 52px;
+  aspect-ratio: 1;
+}
+#hunt-calendar b {
+  font: 700 16px var(--brush);
+  color: #22362b;
+}
+#hunt-calendar em {
+  font-size: 13px;
+  color: #604129;
+  font-style: normal;
+}
+#hunt-calendar strong {
+  color: #872f16;
+  text-align: right;
+  font-size: 14px;
+}
+@media (max-height: 480px), (max-width: 560px) {
+  #hunt-calendar i {
+    width: 38px;
+  }
+  #hunt-calendar b,
+  #hunt-calendar strong {
+    font-size: 13px;
+  }
+  #hunt-calendar li {
+    gap: 6px;
+    padding: 4px;
+  }
+}
+#drawer .price-slip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  padding: 5px 9px;
+  margin: 4px 0;
+  border-block: 1px solid #b48a4c;
+  background: linear-gradient(97deg, #142822, #234035 75%, #142822);
+  color: #ffefd1;
+  font:
+    500 12px/1.4 "Be Vietnam Pro",
+    sans-serif;
+}
+#drawer .price-slip strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffdc8e;
+  font-size: 14px;
+}
+#drawer .price-slip strong i {
+  width: 22px;
+  height: 22px;
+  display: inline-block;
+}
+#drawer .price-slip[data-currency="stone"] strong {
+  color: #a2f3e6;
+}
+#drawer .price-slip b {
+  color: #ffb796;
+}
+#drawer .practice-actions:has(.price-slip) {
+  flex-wrap: wrap;
+}
+#drawer .practice-actions .price-slip {
+  flex-basis: 100%;
+  grid-column: 1/-1;
+}
+@media (max-height: 510px), (max-width: 850px) {
+  #drawer .price-slip {
+    padding: 3px 6px;
+    font-size: 10px;
+    gap: 2px 5px;
+  }
+  #drawer .price-slip strong {
+    font-size: 12px;
+  }
+  #drawer .price-slip strong i {
+    width: 18px;
+    height: 18px;
+  }
+  #stable .stalls small {
+    font-size: 10px;
+  }
+}

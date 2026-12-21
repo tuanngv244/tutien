@@ -1,0 +1,80 @@
+0001 VL Cửu Khê Giới — Vụ Mạch: Bộ tài liệu đồng bộ V0.2
+0002 Kết quả cập nhật
+0003 Ba tài liệu gốc đã được đọc, đối chiếu chéo và dựng thành ba bản thay thế hoàn chỉnh cùng version V0.2 — Synchronized Replacement — 15/12/2026, thay vì chỉ bổ sung appendix. Narrative gốc xác lập tuyến phàm nhân → Khe Cạn → tu luyện → lựa chọn tổ chức → Trúc Cơ và các stable quest IDs; Technical Architecture xác lập Web-first/server-authoritative; UI/UX Bible xác lập progressive disclosure, 2.5D pipeline và Codex workflow. fileciteturn0file5 fileciteturn0file4 fileciteturn1file0
+0004 Tôi không ghi đè trực tiếp ba attachment gốc. Ba file dưới đây là replacement documents, đã render lại và kiểm tra toàn bộ trang sau khi đồng bộ:
+0005 Narrative Design Bible + Playable Onboarding Specification — V0.2 Synchronized
+0006 Technical Architecture — V0.2 Synchronized
+0007 2.5D UI/UX & AI Art Production Bible + Codex Prompt Engineering Handbook — V0.2 Synchronized
+0008 Canon multi-origin đã được khóa theo hướng không branch explosion
+0009 V0.2 không thêm origin mới một cách tùy tiện. Bốn origin hiện có được giữ nguyên stable ID và được nâng từ “flavor của character creation” thành một hệ thống narrative thật:
+0010 Stable ID | Xuất thân | Không gian bắt đầu | Quan hệ ban đầu
+0011 ORG_HERBALIST_FAMILY | Con nhà hái thuốc | Vụ Sơn hạ | CIVILIAN_DAN_VU_SON
+0012 ORG_CARAVAN_HAND | Người của đoàn xe | Đoàn Bách Tế | CONTRACTOR_BACHTE
+0013 ORG_FALLEN_CLAN | Chi thứ gia tộc sa sút | Ngoại viện Vân Trúc | DEPENDENT_VANTRUC
+0014 ORG_REFUGEE_HUNTER | Dân tị nạn săn rừng | Bến Bắc / rìa rừng | CONTACT_TANTU
+0015 Điểm quan trọng nhất là Origin ≠ Initial Affiliation ≠ Faction Membership ≠ Cultivation Path. Ví dụ ORG_FALLEN_CLAN thực sự có thể bắt đầu ngay trong không gian Vân Trúc, biết quy tắc ngoại viện, gặp người của Vân Trúc từ phút đầu, nhưng không mặc nhiên là đệ tử, không có cultivation privilege và không bị khóa faction. ORG_CARAVAN_HAND có thể bắt đầu trong đoàn Bách Tế nhưng chỉ là contractor; về sau vẫn có thể vào Vân Trúc hoặc đi tán tu.
+0016 Mẫu thiết kế này lấy bài học cấu trúc, không lấy nội dung IP: Dragon Age: Origins cho thấy nhiều origin có thể tạo những prologue rất khác nhưng hội tụ về campaign chung; Guild Wars 2 dùng biography/personal-story branch sớm rồi hội tụ; Baldur’s Gate 3 cho thấy góc nhìn origin vẫn có thể cùng tồn tại với multiplayer/co-op. [1]
+0017 Vì vậy V0.2 dùng nguyên tắc:
+0018 shared spine + origin lens + conditional variants + reconvergence, không phải bốn campaign riêng.
+0019 Q0001 vẫn là Q0001_BITTER_WATER cho mọi origin, nhưng có stage variant khác nhau. Người hái thuốc tiếp cận qua Thanh Diệp; người đoàn xe qua thùng nước và route logistics; chi tộc sa sút qua ngoại viện Vân Trúc; dân săn rừng qua dấu thú và nguồn nước. Tất cả học cùng một mystery fact nhưng từ bốn góc nhìn khác nhau. Cách recombine branch thay vì nesting sâu cũng phù hợp với pattern mà ink khuyến khích cho interactive narrative có nhiều lựa chọn. [2]
+0020 World state, personal state, knowledge và co-op đã được tách thành contract riêng
+0021 Một nguồn mâu thuẫn lớn của bản cũ là đôi khi “server biết”, “nhân vật biết” và “thế giới đã xảy ra” bị dùng gần như cùng nghĩa. V0.2 tách thành bốn scope rõ ràng:
+0022 Scope | Ví dụ | Có tự truyền cho người chơi khác?
+0023 WORLD | river contamination, market shortage, public Reverse Tide phase | Có, theo season/server rule
+0024 PERSONAL | ravine choice, evidence spent, Tạ stance, ending | Không
+0025 KNOWLEDGE | K_VUSALT_OBSERVED, K_REVERSE_TIDE_VERIFIED | Chỉ qua explicit transmission
+0026 PARTY_EPHEMERAL | host quest stage, assist checkpoint | Chỉ trong session/instance
+0027 Knowledge node có level HEARD → OBSERVED → VERIFIED → UNDERSTOOD. Vì vậy một world event đã public không có nghĩa character tự nhiên biết mọi bí mật hậu trường; late join chỉ nhận public history, rumor và những gì narrative rule cho phép.
+0028 Co-op V0.1 được chuẩn hóa theo ba Story Credit Mode:
+0029 HOST_OWNED dành cho irreversible choice và ending; SHARED_OBJECTIVE cho objective mà cả party có thể cùng đóng góp; ASSIST_ONLY cho guest đang giúp nhưng không được copy personal flag của host.
+0030 Party vẫn 1–4. Late join chỉ nhập tại checkpoint hợp lệ; guest không tự nhận ravine_choice, ending, faction membership hay evidence irreversible của host. Reward claim vẫn per-character/idempotent.
+0031 Quest spine, timeline và hai ADR pending đã được làm đồng nhất
+0032 Stable quest spine được giữ nguyên:
+0033 Q0001 → Q0002 → Q0003 → Q0004 → Q0005 → Q0010 → Q0012 → Q0015 → Q0020 → Q0024 → Q0028 → Q0031 → Q0035 → Q0039
+0034 Không tạo lại IDs cho từng origin. Variation nằm ở stageVariantId, dialogueVariantId, objectivePatchId và QuestLens.
+0035 Hai blocker canon được ghi giống hệt nhau trong cả ba tài liệu:
+0036 ADR | Trạng thái | V0.2 xử lý
+0037 ADR-SPIRIT-ROOT | Pending Canon Approval | Giữ A/B/C; code/UI không được tự chọn
+0038 ADR-FIRST-CULTIVATION-TIMELINE | Pending Canon Approval | T1 là working baseline, không phải canon đã duyệt
+0039 Với ADR-SPIRIT-ROOT, ba phương án vẫn là: A — roll + reveal ở creation; B — roll ở creation nhưng sealed tới Khe Cạn; C — chưa roll tới Q0005.
+0040 Với timeline, T1 đang là baseline kỹ thuật để toàn bộ tài liệu không còn tự mâu thuẫn: external vertical slice khoảng 120 phút kết thúc ở Q0005 / Khe Cạn / spirit-root reveal; Q0010 First Breath bắt đầu sau mốc 120 phút, trong chapter 2–5h. Nếu sau này bạn duyệt T2 thì Q0010 có thể được compress vào khoảng phút 105–120. Việc dùng T1 làm working baseline không được ghi thành user approval.
+0041 Điểm mâu thuẫn cũ trong roadmap “First Qi = Q0005 + Q0010 = 120 phút” đã được tách thành First Contact — Q0005 và First Qi — Q0010.
+0042 Kiến trúc kỹ thuật và data contracts
+0043 Stack hiện có được giữ vì không có lý do kỹ thuật đủ mạnh để đổi:
+0044 Phaser + TypeScript + Vite → Capacitor Android → ASP.NET Core .NET 10 modular monolith → PostgreSQL 18 → HTTPS/WSS, với Valkey/Redis chỉ thêm khi multi-process scaling thực sự cần. Phaser tiếp tục phù hợp với game browser 2D/2.5D và Capacitor giữ được đường nâng cấp từ web app sang Android; .NET 10 là nhánh LTS cho backend của scope này. [3]
+0045 Technical Bible V0.2 thêm các contract chính:
+0046 OriginDefinition, FactionMembership, KnowledgeState, QuestLens, UiCapability, PartyStorySession.
+0047 Database model tương ứng bổ sung character_origins, faction_memberships, faction_membership_history, knowledge_definitions, character_knowledge, knowledge_provenance, party_story_sessions, party_story_credit, cùng capability grant khi thực sự cần persist.
+0048 FactionMembership.status dùng:
+0049 NONE | AFFILIATE | PROBATIONARY | MEMBER | SUSPENDED | EXPELLED
+0050 và tuyệt đối không được suy ra membership từ origin.
+0051 Content/schema contract được định hướng dùng JSON Schema 2020-12 để client TS, server C# và content tooling cùng validate một semantic contract thay vì share domain implementation trực tiếp. [4]
+0052 Acceptance tests mới bao phủ origin convergence, faction separation, knowledge leak, party story credit, late join, reward idempotency, replayability và balance. Sau Q0015, expected combat/progression delta do origin phải nằm trong khoảng ±5%; origin chủ yếu tạo information advantage, relationship advantage và route familiarity, không tạo build mạnh hơn cố định.
+0053 UI, asset registry và Codex generation contract
+0054 UI V0.2 đã chuyển hẳn từ time-gated sang knowledge/capability-gated.
+0055 Các mốc 0–5, 15–30, 60–120 phút, 2–5h vẫn tồn tại trong Bible nhưng chỉ là pacing targets cho UX/playtest. Runtime không được viết:
+0056 playedMinutes >= 30
+0057 mà phải dùng dạng:
+0058 UI_CAP_LOCAL_MAP, UI_CAP_EVIDENCE, UI_CAP_EVIDENCE_LINKING, UI_CAP_QI_SENSE, UI_CAP_CULTIVATION, UI_CAP_FACTION, UI_CAP_WORLD_INFLUENCE
+0059 kết hợp với K_*, quest state hoặc server-granted capability.
+0060 Điều đó cho phép hai người chơi ở cùng phút chơi nhưng nhìn UI khác nhau vì một người đã quan sát vụ muối, một người đã xác minh nguồn nước, một người sinh ra trong Vân Trúc, còn một người chỉ mới nghe rumor.
+0061 Asset registry cũng được đổi từ filename-centric thành stable-content-centric. Asset có assetId, contentRefs, variantTags, provenance, approval state và responsive states. Ví dụ một origin card có thể reference đồng thời ORG_FALLEN_CLAN và FAC_VANTRUC, nhưng UI phải biết đó là visual/context association, không phải MEMBER.
+0062 Codex handbook bây giờ bắt agent làm theo thứ tự canon → schema → manifest → implementation → tests → provenance, không được tự invent stable IDs, quest reward, spirit-root timing, Q0010 timing hoặc client-authoritative state.
+0063 Phần Codex được cập nhật dựa trên tài liệu chính thức OpenAI: Codex nhận AGENTS.md làm repository instructions; OpenAI cũng khuyến nghị dùng repository instructions như bản đồ dẫn tới system-of-record thay vì nhét toàn bộ project context vào một prompt khổng lồ. GPT-6.3 Astra hiện được OpenAI mô tả cho các workflow coding/research/visual phức tạp, nhưng handbook vẫn buộc agent kiểm tra tool thực tế thay vì giả định mọi Codex session đều có image generation. [5]
+0064 Scope sản xuất V0.1 và changelog đồng bộ
+0065 Scope được khóa theo hướng solo dev/nhóm nhỏ: 4 origins, không thêm origin V0.1; 6 faction canon nhưng chỉ Vân Trúc và Tán Tu có progression đầy đủ; Bách Tế là relationship/contract route; một quest spine; một shared world mystery; party 1–4; ba breakthrough methods; ba Reverse Tide outcomes.
+0066 Guardrail content quan trọng nhất là ít nhất khoảng 65% geometry/map encounter được reuse giữa origins; shared dialogue core mục tiêu ≥50%; mỗi origin chỉ cần khoảng 12–20 phút content thật sự exclusive trước Q0005. Replayability đến từ viewpoint, knowledge graph, evidence economy, faction route, relationship state và ending combination chứ không đến từ việc copy bốn lần main campaign.
+0067 Migration V0.1 → V0.2 giữ stable Q IDs, thêm stable ORG_*, FAC_*, K_*, UI_CAP_*; alias cũ được giữ trong migration window thay vì rename phá save; old UI minute conditions chuyển sang capability/knowledge; old sect_id semantics chuyển sang faction membership; existing spirit-root save không bị resolve lại chỉ vì ADR còn pending.
+0068 Ba replacement documents hiện dùng cùng một crosswalk, cùng origin/faction semantics, cùng quest spine, cùng T1 working baseline, cùng hai Pending ADR, cùng world/personal/knowledge model và cùng asset/Codex contract.
+0069 [1] Electronic Arts - BioWare Reveals All Six Dragon Age Origin Stories
+0070 https://news.ea.com/press-releases/press-releases-details/2009/BioWare-Reveals-All-Six-Dragon-Age-Origin-Stories/default.aspx
+0071 [2] GitHub - inkle/ink: inkle's open source scripting language for writing interactive narrative. · GitHub
+0072 https://github.com/inkle/ink
+0073 [3] Phaser.Tilemaps | Phaser Help
+0074 https://docs.phaser.io/api-documentation/4.2.1/namespace/tilemaps
+0075 [4] JSON Schema - Specification [#section]
+0076 https://json-schema.org/specification?session_ref=direct
+0077 [5] Iterating Development Workflows with Codex
+0078 https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex
+0079 
+0080 

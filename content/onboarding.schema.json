@@ -1,0 +1,373 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "questId",
+    "worlds",
+    "reward",
+    "origins",
+    "goods"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "questId": {
+      "const": "Q0001_BITTER_WATER"
+    },
+    "reward": {
+      "type": "object",
+      "required": [
+        "copper",
+        "itemId",
+        "quantity",
+        "unlock"
+      ],
+      "properties": {
+        "copper": {
+          "const": 8
+        },
+        "itemId": {
+          "const": "item_bandage_plain"
+        },
+        "quantity": {
+          "const": 1
+        },
+        "unlock": {
+          "const": "herbal_notebook"
+        }
+      },
+      "additionalProperties": false
+    },
+    "origins": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "shortTitle",
+          "location",
+          "affiliation",
+          "description",
+          "advantage", "starters",
+          "lens",
+          "stageVariantId",
+          "contactName",
+          "contactRole",
+          "objective",
+          "targetName",
+          "itemId",
+          "opening",
+          "completion"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "ORG_HERBALIST_FAMILY",
+              "ORG_CARAVAN_HAND",
+              "ORG_FALLEN_CLAN",
+              "ORG_REFUGEE_HUNTER"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "shortTitle": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "affiliation": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "starters": {"type":"array","minItems":2,"maxItems":2,"uniqueItems":true,"items":{"enum":["art1","art2","art3","art5"]}},
+          "advantage": {
+            "type": "string"
+          },
+          "lens": {
+            "enum": [
+              "herbs",
+              "logistics",
+              "courtyard",
+              "tracks"
+            ]
+          },
+          "stageVariantId": {
+            "type": "string",
+            "pattern": "^draft\\."
+          },
+          "contactName": {
+            "type": "string"
+          },
+          "contactRole": {
+            "type": "string"
+          },
+          "objective": {
+            "type": "string"
+          },
+          "targetName": {
+            "type": "string"
+          },
+          "itemId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "opening": {
+            "type": "string"
+          },
+          "completion": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "worlds": {
+      "type": "object",
+      "required": [
+        "herbs",
+        "logistics",
+        "courtyard",
+        "tracks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "herbs": {
+          "$ref": "#/$defs/world"
+        },
+        "logistics": {
+          "$ref": "#/$defs/world"
+        },
+        "courtyard": {
+          "$ref": "#/$defs/world"
+        },
+        "tracks": {
+          "$ref": "#/$defs/world"
+        }
+      }
+    },
+    "goods": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z_]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description",
+          "icon"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "icon": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "world": {
+      "type": "object",
+      "required": [
+        "width",
+        "height",
+        "spawn",
+        "warden",
+        "contact",
+        "obstacles",
+        "targets",
+        "clue",
+        "cart",
+        "vendor"
+      ],
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 800
+        },
+        "height": {
+          "type": "number",
+          "minimum": 600
+        },
+        "warden": { "$ref": "#/$defs/point" },
+        "spawn": {
+          "$ref": "#/$defs/point"
+        },
+        "contact": {
+          "$ref": "#/$defs/point"
+        },
+        "cart": {
+          "$ref": "#/$defs/point"
+        },
+        "clue": {
+          "$ref": "#/$defs/point"
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "x",
+              "y"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "obstacles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "vendor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "name",
+            "shop",
+            "greeting",
+            "stock"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "shop": {
+              "type": "string",
+              "minLength": 1
+            },
+            "greeting": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stock": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "item",
+                  "currency",
+                  "buy",
+                  "sell"
+                ],
+                "properties": {
+                  "item": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "currency": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "buy": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 999
+                  },
+                  "sell": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 999
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

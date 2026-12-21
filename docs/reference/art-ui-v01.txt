@@ -1,0 +1,369 @@
+0001 VL Game Cửu Khê Giới — Vụ Mạch: 2.5D UI/UX & AI Art Production Bible + Codex Prompt Engineering Handbook
+0002 Thiết kế gốc, canon UI và các quyết định phải khóa trước khi sản xuất
+0003 Hai tài liệu hiện tại đã định nghĩa rất rõ “loại game” cần xây: một MMORPG/RPG tu tiên Web-first, 2D/2.5D, server-authoritative, mở đầu bằng một đời sống phàm nhân nghèo tài nguyên, rồi từng bước mở ra linh khí, tu luyện, faction, kinh tế, nhân quả và cuối V0.1 đạt Trúc Cơ. Client Phaser/TypeScript chỉ giữ presentation, input, prediction nhẹ và UI; quest state, inventory, RNG, combat, gathering, crafting, breakthrough, reputation, world state và reward thuộc server. fileciteturn2file0 fileciteturn2file1
+0004 Điều này quyết định luôn triết lý UI: game không được trông như một “MMO tu tiên” ngay phút đầu. Trong hai giờ đầu, interface phải trông gần một game đời sống/phiêu lưu cổ phong: túi đồ nhỏ, sổ thảo dược, vài đồng tiền, bản đồ chưa đầy đủ, không có hàng icon skill phát sáng, không có panel “chiến lực 12.8M”. Khi nhân vật thật sự bước vào tu luyện, UI mới “tiến hóa” cùng nhận thức của nhân vật. Narrative Bible yêu cầu chính xác nhịp đó: phút 0–5 chỉ movement/interact/inventory; phút 5–15 thêm combat tối giản; phút 15–30 mới mở Vọng Khê Trấn nhưng chỉ giới thiệu ba landmark thay vì dump toàn bộ icon; phút 30–60 người chơi lần đầu nhìn thấy phép thuật dưới dạng một tấm phù đời thường; phút 60–120 mới đi vào Khe Cạn và chạm linh khí. fileciteturn2file0
+0005 Tôi chia toàn bộ hình ảnh thành hai lớp độc lập về kỹ thuật:
+0006 Lớp | Định nghĩa | Renderer | Ví dụ
+0007 World Art Assets | Những thứ tồn tại trong không gian game | Phaser/WebGL canvas | terrain, nhà cửa, sông, NPC sprite, player sprite, quái, cây thuốc, fog, VFX, projectile
+0008 Interface UI | Những thứ tồn tại trong không gian thông tin | HTML/CSS overlay ưu tiên; một số HUD realtime có thể nằm trong Phaser | login, inventory, quest, dialogue, cultivation, market, codex, tooltips, reconnect
+0009 Không trộn hai lớp này. Một icon Thanh Diệp trong túi đồ là UI asset; cụm Thanh Diệp nằm bên bờ suối là world prop. Portrait của Lương Tế An là UI/narrative asset; sprite Lương đang đứng hái thuốc là world asset. Việc tách này rất quan trọng vì HTML/CSS xử lý responsive, accessibility, text Việt, focus và mobile layout tốt hơn, trong khi Phaser chịu trách nhiệm camera, depth, particles và scene. Đây cũng khớp stack đã được chốt trong tài liệu kỹ thuật: Phaser + TypeScript + Vite cho client, HTML/CSS overlay cho UI, Capacitor cho Android và ASP.NET Core authoritative backend. fileciteturn2file1
+0010 Có hai blocker canon không được để Codex tự quyết.
+0011 ADR-SPIRIT-ROOT vẫn Pending Canon Approval. Tài liệu kỹ thuật xác định ba lựa chọn: A — roll và reveal tại character creation; B — roll lúc creation nhưng sealed đến Khe Cạn; C — chưa roll cho đến Khe Cạn. Không một prompt UI nào được mặc định A/B/C cho tới khi ADR được duyệt. fileciteturn2file1
+0012 First Cultivation Timeline Conflict. Narrative Bible kết thúc vertical slice 120 phút tại việc “có linh căn” ở cuối Khe Cạn; chương “Vụ Khí Nhập Thể”, bao gồm Q0010 First Breath và cultivation thực sự, được đặt ở khoảng 2–5 giờ. Nhưng roadmap kỹ thuật lại gom Q0005 và Q0010 vào milestone First Qi rồi nói khi milestone này pass thì vertical slice 120 phút có thể external playtest. Hai cách hiểu này không đồng nhất. fileciteturn2file0 fileciteturn2file1 Vì vậy production handbook phải ghi:
+0013 BLOCKER: ADR-FIRST-CULTIVATION-TIMELINEOption T1:120-minute slice ends at spirit-root reveal.First cultivation occurs after minute 120.Faithful to Narrative Bible pacing.Option T2:Compress Q0010 into minutes 105–120.120-minute slice ends at first successful Qi circulation.Better mechanical showcase, but changes current narrative pacing.Codex MUST NOT choose.Any cultivation HUD prior to approval must be implemented behind a feature flag.
+0014 Visual identity: “phàm nhân trước, tiên đạo sau”
+0015 Visual identity nguyên bản của Cửu Khê Giới nên lấy thủy – mộc – đá ướt – giấy – tre – vải thô – đồng xỉn – sương – bùn – gỗ ngấm nước làm nền, không dùng visual shorthand của bất kỳ IP tu tiên cụ thể nào. Narrative Bible đã đặt Thanh Khê Phủ, Vụ Sơn, năm con sông, linh mạch thủy–mộc, vụ muối và Nghịch Triều làm hệ biểu tượng trung tâm; art direction nên phát triển từ chính các motif này. fileciteturn2file0
+0016 Palette đề xuất:
+0017 Token | Hex | Vai trò
+0018 ink-950 | #171B18 | text chính, charcoal
+0019 ink-800 | #27302B | panel tối
+0020 paper-100 | #E7E0CC | nền giấy
+0021 paper-200 | #D2C7A9 | parchment phụ
+0022 water-900 | #17383B | đêm / nước sâu
+0023 water-700 | #28565A | UI chủ đạo
+0024 water-500 | #4A7776 | active muted
+0025 moss-800 | #334A34 | mộc / herb
+0026 moss-600 | #527052 | success tự nhiên
+0027 bamboo-400 | #829576 | accent dịu
+0028 mist-200 | #BBC6BE | fog / disabled
+0029 clay-600 | #815744 | đất / warning nhẹ
+0030 copper-500 | #A47748 | tiền / craft
+0031 salt-100 | #D8E1DB | vụ muối
+0032 danger-700 | #7A3431 | injury/danger
+0033 qi-cyan | #78B8B1 | linh khí Thủy
+0034 qi-wood | #8EB178 | linh khí Mộc
+0035 qi-fire | #C4744D | Hỏa
+0036 qi-earth | #A88C62 | Thổ
+0037 qi-metal | #B3B7B1 | Kim
+0038 qi-lightning | #AAA3C9 | Lôi
+0039 Không dùng màu elemental như neon RGB nguyên chất. Trước Luyện Khí, saturation UI nên thấp; khi lần đầu cảm ứng linh khí, accent được thêm nhưng vẫn bị pha xám/sương. Tới Trúc Cơ mới cho phép glow rõ hơn, đường viền mảnh như khoáng chất và animation “breathing” nhẹ. Đây là một visual progression system, không phải chỉ đổi skin.
+0040 Typography nên ưu tiên một sans hỗ trợ tiếng Việt tốt cho tất cả text gameplay, với serif/calligraphic chỉ dùng cho heading, bia đá, công pháp và diegetic labels. Không rasterize text Việt vào PNG. Body UI nên tối thiểu khoảng 16 CSS px trên desktop và 17–18 px trên mobile trong các màn hình đọc nhiều; contrast text thường phải đạt ít nhất 4.5:1 để phù hợp WCAG AA, và interactive target tối thiểu nên hướng tới ≥44 CSS px trên touch dù WCAG 2.2 đặt mức tối thiểu cơ bản là 24×24 CSS px. [1]
+0041 Material grammar:
+0042 phàm nhân: giấy xơ, vải gai, gỗ thô, đồng cũ;
+0043 chính quyền Ty Tuần Khê: giấy ngà, dấu son, dây đỏ xỉn;
+0044 Bách Tế Hội: giấy sạch hơn, đồng/brass, hộp lacquer tối;
+0045 Vân Trúc Môn: tre xanh xám, giấy dó, mực đen, ngọc rất tiết chế;
+0046 Tán Tu Minh Ước: da, dây gai, giấy vá, notation viết tay;
+0047 Nghịch Triều: đá xám đen, rãnh thủy, kim loại cũ, tinh thể trắng đục.
+0048 Icon grammar phải ưu tiên silhouette trước màu. Herb dùng stem/leaf geometry; vật chứng dùng góc gấp hoặc dấu tam giác nhỏ; quest objective dùng vòng tròn mở; item bị khóa dùng knot/seal chứ không padlock hiện đại; currency dùng coin-square/coin-round; faction relation dùng 4 trục riêng trust/fear/debt/notoriety, không gộp thành “karma”.
+0049 VFX grammar: linh khí không phải “laser”. Hạt chuyển động theo dòng, diffusion, eddy và inhalation. Thủy là ribbon mềm có gradient lạnh; Mộc là particulate nhỏ hướng lên; Thổ là grain nặng và displacement; Hỏa là plume ngắn, không màn cháy Hollywood; Lôi là nhánh gãy, ít frame nhưng brightness cao; vụ muối là specular trắng đục, hơi “sai” so với vật liệu tự nhiên. Spirit-root reveal nên bắt đầu bằng giảm saturation và âm thanh, đúng Narrative Bible, rồi chỉ cho elemental trace xuất hiện sau 300–500 ms — người chơi “nhận thấy” thay vì “nổ aura”. fileciteturn2file0
+0050 Pipeline 2.5D cho Phaser: world projection, map, animation và performance
+0051 Phaser hỗ trợ tilemap được tạo từ Tiled, custom tile properties, collision, camera culling và layer depth; layer có position, depth, scroll factor, lighting trong WebGL. Tài liệu Phaser cũng chỉ rõ tileset tilemap không lấy frame trực tiếp từ texture atlas, vì vậy terrain tilesheet và character/prop atlas nên là hai pipeline riêng. [2]
+0052 Bốn hướng hình ảnh có trade-off như sau:
+0053 Pipeline | Ưu | Nhược | Kết luận
+0054 Pixel art | nhẹ, animation rõ, atlas rất hiệu quả | khó đạt “grounded painted cultivation”; scale retina lộ pixel | Không chọn làm style chính
+0055 Painted 2D | đẹp, mềm, phù hợp sương/nước | animation body tốn; consistency khó | Dùng cho environment, portraits, props
+0056 Prerendered 3D | perspective/lighting nhất quán, dễ batch orientation | pipeline Blender nặng, asset “3D giả 2D” có thể lạnh | Dùng chọn lọc cho kiến trúc/complex props nếu cần
+0057 Modular skeletal 2D | tái sử dụng hair/clothes/body, animation ít tốn | có thể nhìn “paper doll” nếu quá cứng | Chọn cho player/generic NPC
+0058 Pipeline khuyến nghị là hybrid painted 2.5D: environment là tile + painted prop; nhân vật dùng modular 2D skeletal hoặc frame animation được render từ rig/reference sheet; unique NPC portrait là painted; creature dùng sprite atlas; VFX dùng spritesheet + shader/particle; UI dùng HTML/CSS/SVG.
+0059 Camera và tile metrics
+0060 Chọn camera projection cố định kiểu top-down oblique 3/4, không dùng full isometric diamond. Lý do: combat, touch targeting và map authoring đơn giản hơn, trong khi chiều sâu vẫn đạt bằng Y-sort, parallax, foreground occluder và asset có chân neo.
+0061 Baseline đề xuất để prototype:
+0062 World logical tile: 48 × 48 pxArt source scale: 2× = 96 × 96 source pixelsCharacter visual height:  mortal adult: ~88–104 px at 1× world render  large NPC/monster: up to ~128 pxCamera target:  desktop 16:9: ~26–32 logical tiles across  mobile landscape: ~18–24 logical tiles acrossCamera rotation: noneProjection: fixed oblique painted perspectiveWorld Y-axis: depth axis
+0063 Đây là giả định cần benchmark, không canon. Target device chưa được chốt trong tài liệu kỹ thuật, nên texture resolution và memory budget chưa thể coi là final. fileciteturn2file1
+0064 Depth key:
+0065 const DEPTH_BUCKET = 1000;function worldDepth(y: number, bias = 0): number {  return Math.floor(y * 10) + bias;}player.setDepth(worldDepth(player.y, 20));treeCanopy.setDepth(worldDepth(treeBaseY, 100));shadow.setDepth(worldDepth(entity.y, -10));
+0066 Không depth-sort theo center sprite. Mọi sprite world phải có foot anchor:
+0067 {  "id": "npc_liang_jian_world",  "anchor": { "x": 0.5, "y": 0.94 },  "collisionFootprint": { "w": 22, "h": 12, "offsetY": -4 },  "occlusionHeight": 64}
+0068 Tree, roof, awning, bridge rail phải tách thành base và occluder. Khi player đi sau foreground, occluder có thể fade 0.65–0.8 hoặc dùng mask. Không fade cả nhà.
+0069 Tiled hay LDtk
+0070 Tiled export JSON có tile layer, object layer, custom properties và infinite-map chunks; Phaser có đường tích hợp Tiled trực tiếp. [3] LDtk cũng lưu dữ liệu dưới JSON, có world/level/layer/entity definitions và JSON Schema chính thức để validate importer. [4]
+0071 Với stack hiện tại, Tiled nên là default V0.1 vì Phaser integration trực tiếp hơn. LDtk hợp nếu team muốn entity schema/editor mạnh hơn và chấp nhận viết importer riêng.
+0072 Chuẩn layer:
+0073 00_BackgroundParallax10_Ground20_GroundDetail30_WaterBelow40_Collision50_Interactables60_NpcSpawns70_EntityTriggers80_QuestZones90_ForegroundBase100_ForegroundOccluders110_FogVolumes120_LightVolumes130_AudioZones140_Debug
+0074 Tiled object properties:
+0075 {  "type": "HerbNode",  "properties": {    "assetId": "herb_qingye_world_a",    "nodeDefId": "gather_qingye_01",    "serverSpawnGroup": "origin_q0001",    "respawnPolicy": "personal_short",    "anchor": "bottom_center",    "questHint": "Q0001"  }}
+0076 Map procedural generation không được AI “vẽ tự do” trực tiếp vào production. Codex chỉ nên generate rule-based draft:
+0077 river must descend north-west → south-eastpaths prefer slope <= 1herbs within 2–6 tiles of watercontaminated herbs only downstream of contamination markerhouses >= 2 tiles from river flood maskmain route must pass all onboarding beats
+0078 Sau đó script validate connectivity, collisions, quest reachability và landmark sightlines.
+0079 Lighting, fog, parallax và day/night
+0080 Phaser tilemap layer có WebGL lighting support, nhưng game không nên phụ thuộc dynamic point lights cho toàn scene; fog và day/night nên ưu tiên color grade + overlay texture + sparse local lights để giảm fill-rate. [2]
+0081 World render stack:
+0082 sky / distant mountain parallax 0.1–0.2distant fog 0.25ground tilewater shaderpropsentities + Y-sortforeground canopy/rooflocal fog volumesglobal mist layerday/night gradeweather particlesUI canvas HUDDOM interface
+0083 Fog không chỉ cosmetic. Narrative cần world_mist_level; vì vậy visual renderer nên đọc state từ server/read model nhưng chỉ map nó sang presentation:
+0084 mist = clamp(worldState.mistLevel, 0, 1);fog.alpha = lerp(0.08, 0.55, mist);fog.scrollSpeed = lerp(4, 12, mist);
+0085 Animation directions và atlas
+0086 Player/generic NPC: 8 hướng nếu budget cho phép; slice có thể bắt đầu 4 hướng + mirrored E/W. Combat skill cần direction consistency.
+0087 Minimum state set:
+0088 idlewalkruninteractgatherlight_attack_01light_attack_02guarddodgehitdowncultivate_sitcarry
+0089 Unique story NPC không cần full combat set nếu họ không chiến đấu.
+0090 Atlas naming:
+0091 chr_m01_body_base_idle_s_0001chr_m01_body_base_walk_sw_0001chr_m01_hair_003_walk_sw_0001npc_liang_body_idle_s_0001enm_rockrat_attack_ne_0004vfx_qi_water_breathe_0006
+0092 Một “frame” của modular player phải có cùng canvas, pivot và body landmark để hair/clothes không drift.
+0093 Performance budget
+0094 Các con số dưới đây là production targets ban đầu cần profile trên thiết bị thật, vì tài liệu hiện chưa chốt Android RAM/GPU tối thiểu. fileciteturn2file1
+0095 Hạng mục | Slice target
+0096 Desktop render | 60 FPS median
+0097 Mid Android target | 45–60 FPS
+0098 Low Android fallback | 30 FPS locked
+0099 Main-thread frame at 60 FPS | <16.7 ms
+0100 Draw calls visible | cố giữ <150
+0101 Active animated entities AOI | ~40–70
+0102 Particle count normal | <300 visible
+0103 Particle burst max | <700 transient
+0104 One atlas | 2048² preferred; 4096² only after device test
+0105 Initial critical download | <20–30 MB compressed target
+0106 First world playable | <10 s on decent broadband target
+0107 Full slice asset download | <100–150 MB target
+0108 DOM active HUD nodes | <250
+0109 Fullscreen postprocess passes | ≤2 normal gameplay
+0110 Không coi các số này là capacity guarantee.
+0111 Core UI/UX từ phút đầu đến Trúc Cơ
+0112 UI phải là một knowledge system, không chỉ status display. Player biết nhiều hơn → interface mở nhiều hơn.
+0113 Progressive disclosure
+0114 Thời gian | UI xuất hiện | Không được xuất hiện
+0115 0–5 | interaction prompt, tiny inventory, small compass/minimap search zone | skill bar đầy đủ, cultivation, faction, market
+0116 5–15 | HP, basic attack/dodge/guard, contextual combat hint | mana, elemental panel
+0117 15–30 | minimap + 3 landmarks, journal nhẹ, herbal notebook | toàn bộ 8 landmark icon
+0118 30–60 | evidence indicator, sensing-paper item state | spirit root screen
+0119 60–120 | temporary party, Dry Ravine objective, evidence decision UI | mature cultivation dashboard nếu ADR-Timeline=T1
+0120 2–5 h | Qi meter, meridian pressure, breathing, manual screen | breakthrough
+0121 5–9 h | alchemy, recipe sources, evidence-as-reagent warning | market power charts
+0122 9–14 h | faction relationship, sect/rogue progression | Nghịch Triều world influence
+0123 14–19 h | world-state clues, market index, regional map layers | final season resolution
+0124 foundation | breakthrough planner, injury/scar, method comparison | higher-realm systems
+0125 HUD desktop
+0126 ┌────────────────────────────────────────────────────────────────────────┐│ [HP] [Qi when unlocked]                             [time] [weather]   ││                                                                        ││                         WORLD                                          ││                                                                        ││                                                ┌──── minimap ─────┐    ││                                                │ search area      │    ││                                                │ 3 known marks    │    ││                                                └──────────────────┘    ││                                                                        ││ [party if any]                                     Current intent      ││                                                     Gather Thanh Diệp  ││                                                                        ││                  [interact prompt]                                    ││                                                                        ││ [1 light] [2 skill] [dodge] [guard]             [bag] [journal]      │└────────────────────────────────────────────────────────────────────────┘
+0127 HUD mobile landscape
+0128 ┌───────────────────────────────────────────────────────────────┐│ HP/Qi                                       minimap           ││                                                               ││                                                               ││        WORLD                                                  ││                                                               ││                                                               ││  ○ virtual stick                      [atk]                    ││                                      [skill] [dodge]          ││                      [interact]       [guard]                  │└───────────────────────────────────────────────────────────────┘
+0129 Safe area dùng CSS env(safe-area-inset-*). Action cluster phải tránh mép gesture navigation. Không đặt confirm/destructive action sát cạnh màn hình.
+0130 Login → server → slots → creator
+0131 Visual login không nên có tiên nhân bay trên trời. Background: mái nhà ướt, máng nước, sông xa, Vụ Sơn trong sương.
+0132 Server row:
+0133 Thanh Khê I       42 ms     Đông      Season 01: ngày 12Bạn bè: 2 onlineTình trạng: Bình thường
+0134 Không ghi “server may mắn”, đúng canon. fileciteturn2file0
+0135 Character creator:
+0136 ┌───────────────────────────────────────────────┐│ NHẬP THẾ                                     ││                                               ││ [body preview]     Tên                       ││                    Xuất thân                  ││                    ○ Hái thuốc                ││                    ○ Đoàn xe                  ││                    ○ Gia tộc sa sút           ││                    ○ Dân săn rừng             ││                                               ││                    Linh căn: ADR-PENDING      ││                                               ││              [Trở lại]        [Nhập thế]      │└───────────────────────────────────────────────┘
+0137 Nếu ADR chưa duyệt, component SpiritRootCreationPanel phải được feature-flagged.
+0138 Dialogue
+0139 Desktop: portrait nhỏ + tên + text; player choices bên phải hoặc dưới. Mobile: portrait nhỏ hơn, text 2–4 dòng, choice full-width.
+0140 Conditional clue choice không dùng màu vàng “đáp án đúng”. Nó chỉ có một dấu nhỏ “quan sát” hoặc herbal notebook glyph.
+0141 Lương Tế An“Ngươi có ngửi thấy không?”[Mùi thuốc.][Mùi đất ẩm.][Có vị kim loại.]  ◌
+0142 Inventory và Herbal Notebook
+0143 Inventory phân nhóm theo chức năng, không rarity-first:
+0144 Dùng được | Nguyên liệu | Công cụ | Bằng chứng | Nhiệm vụ | Trang bị
+0145 Evidence item phải có provenance:
+0146 Vụ Muối — mẫu thôTìm thấy: Khe CạnNguồn: túi của tán tu mất tíchCó thể:• giữ làm bằng chứng• tinh luyện làm dược liệu• giao cho một tổ chức
+0147 Herbal Notebook có trạng thái tri thức:
+0148 Thanh Diệp[biết hình dạng][biết vùng mọc][chưa biết dược tính đầy đủ][phát hiện biến thể gân bạc]
+0149 Evidence UI
+0150 Không dùng “detective board” hiện đại quá bóng bẩy. Dùng giấy, pin/dây, dấu mực.
+0151 Nước giếng sau miếu   │   ├── cây Thanh Diệp gân bạc   │   ├── bụi trắng trên Nham Thử   │   └── vụ muối tại Khe CạnĐã xác minh / Chưa xác minh / Lời đồn / Niềm tin NPC
+0152 Phải tách PERSONAL FACT, WORLD FACT, HISTORICAL FACT, RUMOR, NPC BELIEF như Bible yêu cầu. fileciteturn2file0
+0153 Map/minimap
+0154 Vọng Khê Trấn có tám landmark canon của onboarding: Inn, Market, Apothecary, Blacksmith, River Dock, Notice Board, Shrine, North Gate. Nhưng UI chỉ reveal dần. fileciteturn2file0
+0155 Minimap không có quest-arrow GPS mặc định. Quest đầu chỉ cho search radius 35m như Bible. fileciteturn2file0
+0156 Combat
+0157 Phàm nhân:
+0158 HPlight attackdodgeguard/context skill
+0159 Sau Luyện Khí mới thêm:
+0160 Qielemental affinity indicatorskill slot 2–4status effects
+0161 Không có combat rating lớn.
+0162 Cultivation UI
+0163 Cultivation là màn hình có tính “physical simulation”:
+0164 ┌────────────────────────────────────────────────────────┐│ THANH TỨC QUYẾT                         Luyện Khí I    ││                                                        ││   Môi trường                                           ││   Qi density      █████░░░ 0.34                       ││   Thủy            ██████                               ││   Mộc             ████                                 ││                                                        ││   Hô hấp:  4 — 2 — 6                                   ││              inhale hold exhale                        ││                                                        ││   Kinh mạch                                            ││        ┌───●─────●─────●───┐                           ││ pressure       61 / 80                                   ││ fatigue        23%                                        ││                                                        ││      [Dừng chu kỳ]       [Tiếp tục]                     │└────────────────────────────────────────────────────────┘
+0165 Ba công pháp cùng tier nhưng khác utility:
+0166 Thanh Tức Quyết: visual đều, cân bằng, vòng thở mượt, line sạch.Dẫn Khí Tán Pháp: notation thủ công, feedback nhiều biến động, route linh hoạt.Ngũ Hành Thổ Nạp: vòng Ngũ Hành rõ, nhiều selector elemental, không mặc định “mạnh hơn”.
+0167 Linh căn
+0168 Linh căn không phải rarity card kiểu gacha. Không viền SSR. Thể hiện như một profile sinh lý-tu luyện:
+0169 THỦY–MỘC SONG LINH CĂNHấp thu:Thủy   +++Mộc    +++Hỏa    +Xu hướng:• hồi phục• độc / kiểm soát• hấp thu tốt ở môi trường ẩmGiới hạn:• burst trực tiếp thấpKhông đại diện cho “độ hiếm = sức mạnh”.
+0170 Alchemy / crafting
+0171 Alchemy:
+0172 recipeingredient provenancequality uncertaintyexpected effectsevidence warningserver-resolved result
+0173 Nếu player đem Vụ Muối evidence vào recipe, UI phải cảnh báo bằng câu narrative: “Mẫu này hiện được ghi là vật chứng.” Không popup đạo đức.
+0174 Faction relation
+0175 Bốn thanh riêng:
+0176 Trust       24Fear         3Debt        12Notoriety    0
+0177 Đây chính là schema Narrative Bible, không rút thành một reputation=36. fileciteturn2file0
+0178 Market
+0179 Market UI phải cho cảm giác scarcity kinh tế thực:
+0180 Hồng Sa CănGiá hôm nay: 31–38 đồng7 ngày: ↑ 18%Nguồn địa phương: thiếuTin đồn: đường Đông Khê khó đi
+0181 Không tiết lộ formula server.
+0182 Breakthrough
+0183 Ba phương pháp canon:
+0184 Đan Trúc Mạchổn định / đắtLinh Tuyền Trúc Cơnền tốt / tranh chấp địa điểmTự Tỏa Khí Hảiít vật liệu / injury risk cao
+0185 Không hiển thị một nút “88% success” nếu design chưa quyết định việc reveal probability. UI nên ưu tiên trạng thái chuẩn bị:
+0186 Cultivation       đủMeridian          tốtMaterial          đủInsight           1/1Injury            khôngEnvironment       thuận
+0187 Nghịch Triều và season
+0188 Personal choice:
+0189 Khóa MạchPhá TrậnPhân Lưu
+0190 Shared season:
+0191 Ảnh hưởng toàn serverKhóa Mạch   41%Phá Trận    37%Phân Lưu    22%
+0192 Nhưng personal ending và world resolve phải hiển thị riêng, đúng separation của Bible. fileciteturn2file0
+0193 Reconnect
+0194 Overlay:
+0195 MẤT KẾT NỐIĐang khôi phục trạng thái từ máy chủ…Lần xác nhận cuối: 12:41:08Không gửi lại hành động chiến đấu trong lúc mất kết nối.[Thử lại]
+0196 Khi reconnect, UI không tự suy đoán reward. Server trả snapshot authoritative; thiết kế kỹ thuật cũng yêu cầu quest/reward idempotent. fileciteturn2file1
+0197 Asset Bible: vertical slice và full V0.1
+0198 Narrative Bible đã định nghĩa slice asset tối thiểu gồm 4 origin map dùng chung khoảng 70% geometry, Vọng Khê Trấn, Riverbank, North Road, Dry Ravine exterior/interior; hai body rig modular; năm NPC silhouette lõi; Nham Thử, Vụ Nhiễm Lang, rogue mini-boss; VFX melee/Qi/water contamination/spirit-root/ba elemental starter; cùng login, server select, slots, creator, dialogue, inventory, quest, map, cultivation, gather/craft và death/reconnect. fileciteturn1file6
+0199 Catalog đề xuất phải được đưa vào assets.manifest.json, không quản lý bằng filename ngẫu nhiên.
+0200 Vertical slice asset catalog
+0201 ID prefix | Asset | World/UI | Ghi chú
+0202 map_origin_herbalist | origin hái thuốc | world | reuse base
+0203 map_origin_caravan | origin đoàn xe | world | reuse ≥70% terrain kit
+0204 map_origin_fallen_clan | origin gia tộc | world | reuse
+0205 map_origin_refugee | origin dân săn | world | reuse
+0206 map_watch_creek | Vọng Khê Trấn | world | hub
+0207 map_riverbank | bờ sông | world | corpse quest
+0208 map_north_road | Bắc Lộ | world | combat/gather
+0209 map_dry_ravine_ext | Khe Cạn exterior | world | slice
+0210 map_dry_ravine_int | Khe Cạn interior | world | slice climax
+0211 landmark_inn | quán trọ | world/UI icon | 
+0212 landmark_market | chợ | world/UI | 
+0213 landmark_apothecary | hiệu thuốc | world/UI | 
+0214 landmark_blacksmith | lò rèn | world/UI | 
+0215 landmark_dock | bến sông | world/UI | 
+0216 landmark_notice | bảng cáo thị | world/UI | 
+0217 landmark_shrine | miếu | world/UI | 
+0218 landmark_north_gate | cổng Bắc | world/UI | 
+0219 npc_liang_jian | Lương Tế An | sprite+portrait | unique
+0220 npc_ye_ning | Diệp Ninh | sprite+portrait | unique
+0221 npc_tong_wei | Tống Vi | sprite+portrait | unique
+0222 npc_gu_changfeng | Cố Trường Phong | sprite+portrait | unique
+0223 npc_qin_shuang | Tần Sương | sprite+portrait | unique
+0224 rig_player_m01 | body nam | world | modular
+0225 rig_player_f01 | body nữ | world | modular
+0226 npc_generic_villager_* | dân | world | 6–10 combinations
+0227 npc_generic_guard_* | guard | world | 
+0228 npc_generic_merchant_* | merchant | world | 
+0229 npc_generic_disciple_* | disciple | world | 
+0230 enm_rock_rat | Nham Thử | world | full basic anim
+0231 enm_mist_wolf | Vụ Nhiễm Lang | world | later slice/early V0.1
+0232 enm_rogue_cultivator_01 | mini boss | world | modular humanoid
+0233 herb_qingye | Thanh Diệp | both | normal
+0234 herb_qingye_silver | Thanh Diệp gân bạc | both | clue
+0235 herb_hongsha_root | Hồng Sa Căn | both | 
+0236 item_mist_salt_raw | Vụ Muối thô | both | evidence/reagent
+0237 item_bandage_plain | băng vải | UI/world | 
+0238 item_qi_sensing_talisman | phù cảm ứng | both | 
+0239 prop_sealed_chest_vanzhu | hòm có ấn | world | 
+0240 item_wedding_ring_plain | nhẫn vô chủ | both | 
+0241 vfx_melee_hit_01 | hit | world | 
+0242 vfx_qi_sense | cảm khí | world | 
+0243 vfx_water_contam | nhiễm nước | world | 
+0244 vfx_spirit_root_reveal | reveal | world/UI | 
+0245 vfx_element_water_01 | starter | world | 
+0246 vfx_element_wood_01 | starter | world | 
+0247 vfx_element_earth_or_fire_01 | starter | world | 
+0248 NPC đời thường props phải đủ để map có “người sống”: gánh nước, sọt herb, bàn thuốc, bao gạo, bàn chợ, thúng cá, dây phơi, chậu, nồi, bút/mực, bảng giá, đèn dầu, xe đẩy, thuyền nhỏ, mái che, chum nước, vải băng, thùng hàng.
+0249 Full V0.1 additions
+0250 Sau slice, thêm:
+0251 NPC:Bạch Hạc SinhTạ Vân KhaTrình ÔnA Liên + familyTy Tuần Khê investigatorVân Trúc elders/stewardsTán Tu Minh Ước brokersHắc Lô smith/alchemistauctioneersect disciplesvillage elderstransport crewsMaps:East VillageVân Trúc outer sectsect dormcontribution hallgathering hillsspirit roomrogue-cultivator campBách Tế warehouseplayer marketHắc Lô PhườngOld Water Stationunderground array chamberauction instancefoundation trialReverse Tide phased climaxthree breakthrough locationsSystems art:alchemy stovecraft benchauction signagesect tokensfaction sealsfoundation material familyinjury/scar UI glyphsworld influence marksReverse Tide array piecesTriều Tinh
+0252 Asset count không nên được hiểu là “generate toàn bộ trong một batch”. Chính technical bible xác định art/content pipeline là blocker lớn nhất và target device/art budget chưa khóa. fileciteturn1file7
+0253 Codex + GPT-6.3 Astra: production workflow, prompts và repo contract
+0254 Tên model mà bạn nêu đã có thể xác minh từ tài liệu chính thức OpenAI: gpt-6.3-astra hiện được mô tả là model flagship cho các dự án phức tạp; model page chính thức liệt kê coding, visual design/research use cases và hỗ trợ tools gồm web search, file search, image generation, code interpreter, hosted shell, apply patch, computer use và structured outputs. [5] OpenAI cũng hướng dẫn dùng gpt-6.3-astra cho code-generation phức tạp và Codex là coding agent có thể làm việc qua IDE/CLI/web/CI. [6]
+0255 Tuy vậy, không được suy diễn rằng mọi phiên Codex đều có image generation. Tool availability phụ thuộc môi trường/harness/configuration. Prompt phải yêu cầu agent kiểm tra tool hiện hữu; nếu không có image generation thì chỉ sinh prompt/spec/script/placeholder SVG, không giả vờ đã tạo PNG. OpenAI cũng xác nhận AGENTS.md là file tùy chọn nhưng Codex nhận biết và dùng làm repository-level instructions; guidance mới khuyên tránh nhồi quá nhiều context không cần thiết. [7]
+0256 Repo layout
+0257 cuu-khe-gioi/├─ AGENTS.md├─ docs/│  ├─ canon/│  │  ├─ narrative-bible.md│  │  ├─ technical-bible.md│  │  └─ pending-adrs.md│  ├─ art/│  │  ├─ ART_DIRECTION.md│  │  ├─ UI_BIBLE.md│  │  ├─ WORLD_ART_BIBLE.md│  │  ├─ VFX_BIBLE.md│  │  └─ reference-sheets/│  └─ production/│     ├─ ASSET_BACKLOG.md│     └─ HUMAN_APPROVAL_GATES.md├─ apps/│  └─ web-game/│     ├─ src/world/│     ├─ src/ui/│     ├─ src/assets/│     └─ src/dev/asset-gallery/├─ packages/│  ├─ asset-schema/│  ├─ ui-tokens/│  ├─ map-schema/│  └─ content-schema/├─ content/│  ├─ maps/│  ├─ npc/│  ├─ items/│  ├─ skills/│  ├─ manuals/│  └─ quests/├─ art/│  ├─ source/│  ├─ generated/│  ├─ approved/│  └─ rejected/├─ public/assets/│  ├─ atlases/│  ├─ maps/│  ├─ ui/│  └─ audio/├─ tools/│  ├─ build-atlas/│  ├─ validate-assets/│  ├─ generate-procedural-textures/│  ├─ map-validator/│  └─ provenance/└─ tests/   ├─ visual/   └─ assets/
+0258 Master AGENTS.md — copy-paste
+0259 # Cửu Khê Giới — Vụ Mạch Repository Instructions## ProductBuild an original grounded cultivation RPG/MMORPG.Do NOT copy characters, locations, UI, art, dialogue, code, or assets fromexisting cultivation IPs or fan repositories.Core fantasy:"The player is not a chosen one. Knowledge, survival, scarcity and consequencesmatter more than spectacle."## Canon priority1. docs/canon/narrative-bible.md2. docs/canon/technical-bible.md3. approved ADR files4. art/style bibles5. task promptIf sources conflict, DO NOT silently decide.Add or reference a blocker in docs/canon/pending-adrs.md.Known blockers:- ADR-SPIRIT-ROOT: roll/reveal timing A/B/C.- ADR-FIRST-CULTIVATION-TIMELINE: Q0010 inside or after the 120-minute slice.Do not resolve these without human approval.## Technical boundariesWeb client:- Phaser- TypeScript- Vite- HTML/CSS overlay for menus, text-heavy UI and responsive interfaceAndroid:- Same web client packaged through Capacitor.Server:- .NET authoritative.- Client never decides rewards, RNG, quest state, damage, crafting outcomes,  cultivation outcomes or breakthrough outcomes.## UI vs world artUI/interface assets and world assets are separate pipelines.Do not bake gameplay text into world PNG files.Do not put responsive menu UI inside the Phaser canvas unless explicitly required.## Art directionOriginal grounded xianxia.Water / wood / fog / wet stone / paper / bamboo / worn cloth / old copper.Low saturation during mortal phase.Supernatural visual language emerges gradually with cultivation.Avoid neon mobile-MMO aesthetics.Avoid excessive gold frames, giant rarity glows and power-number dashboards.No copyrighted franchise motifs.## Asset generation policyBefore generating an asset:1. Read the manifest entry.2. Check whether an approved reference sheet exists.3. Check tool availability.4. If image generation is unavailable, produce the prompt/spec or deterministic   procedural asset instead of claiming an image was generated.5. Never overwrite approved source art.6. Put generated candidates under art/generated/<batch-id>/.7. Record provenance.Generate small reviewable batches, not the entire game's production art.## DeterminismWhen a tool supports seeds, record the seed in asset metadata.When a tool does not support deterministic seeds, record:- model/tool- prompt hash- timestamp- reference asset IDs- generation settings## Human approval gatesHuman approval is required before:- establishing a character reference sheet,- approving a player body rig,- approving a faction visual language,- promoting generated art from generated/ to approved/,- changing the canonical palette,- changing silhouettes of named NPCs,- changing map geometry that affects quest flow.## Definition of done for UIA UI task is not done until:- desktop landscape works,- mobile landscape works,- keyboard and pointer states exist,- touch targets are safe,- loading / empty / error / disabled / reconnect states exist,- Vietnamese text wraps correctly,- Playwright visual regression passes,- no authoritative gameplay state is invented client-side.## Definition of done for world assetsA world asset is not done until:- stable asset ID exists,- source and runtime files are separated,- pivot/anchor is declared,- collision footprint is declared when relevant,- atlas/import test passes,- transparency edges are clean,- asset gallery renders correctly,- provenance is recorded,- human art approval exists.## Testing permissionYou may run local lint, unit tests, asset validation, Playwright screenshots anddevelopment builds. Fix failures caused by your change and rerun affected tests.Do not deploy production, upload store builds, purchase services, or modifyproduction data without explicit authorization.
+0260 Art Direction Lock prompt
+0261 ROLEYou are the art-direction implementation agent for Cửu Khê Giới — Vụ Mạch.GOALCreate or update production specifications and candidate assets for ONE requestedbatch while preserving the approved visual identity.STYLE LOCKOriginal grounded cultivation fantasy.Mortal-first, supernatural-later.Core motifs: water, wood, fog, wet stone, paper, bamboo, worn cloth, old copper.Muted natural palette.Qi appears as flow, diffusion, breath, particulate motion and subtle light.Do not use generic neon MMORPG effects.NEGATIVE CONSTRAINTSNo copyrighted characters, costumes, insignia, layouts or recognisable motifsfrom existing cultivation IPs.No anime gacha card framing.No golden legendary borders unless explicitly approved.No photoreal modern objects.No sci-fi holograms.No excessive bloom.No readable baked-in text inside generated raster assets.No random ornaments unsupported by the world bible.PROCESS1. Read relevant manifest entries.2. Reuse approved reference sheets.3. State tool capability actually available.4. Generate at most the requested batch.5. Preserve alpha where specified.6. Validate dimensions, pivot and naming.7. Update provenance.8. Render candidate assets in the in-game asset gallery.9. Run screenshot regression.10. Stop at human approval gate.OUTPUTReturn:- files changed- assets created- validation results- unresolved art decisions- provenance records- screenshots produced
+0262 UI component generation prompt
+0263 TASKImplement UI component: <COMPONENT_ID>.READ FIRST- docs/art/UI_BIBLE.md- packages/ui-tokens/- content relevant to this screen- approved screenshots if presentREQUIREMENTSUse HTML/CSS for this interface unless the component must track realtime worldcoordinates.Support desktop landscape and mobile landscape.Vietnamese text must remain live HTML text.Implement states:default, hover, focus-visible, pressed, disabled, loading, empty, error,server-rejected, reconnecting where relevant.Do not invent server-authoritative values.Represent unknown values as pending/unknown.STYLEGrounded paper / wet wood / muted water-green.Minimal ornament.Information hierarchy before decoration.ACCEPTANCE- no overflow at 1280×720- no overflow at 1920×1080- no overflow at representative mobile landscape viewport- keyboard navigation for DOM controls- touch-safe controls- visual regression screenshots- unit test for state mapping- no layout shift when values updateDELIVERcomponent codestories/dev fixturestestsscreenshotsmanifest references
+0264 Map batch prompt
+0265 TASKProduce a playable draft for map <MAP_ID>, not final production art.TECHTiled JSON compatible with current Phaser loader.48×48 logical tiles unless map config overrides it.Separate:grounddetailcollisioninteractableNPC spawnquest triggerforeground baseoccluderfoglightaudiodebugNARRATIVE CONSTRAINTS<INSERT QUEST BEATS>RULESAll required objectives must be reachable.No decoration may block the main route.Landmarks must be readable from intended approach vectors.Use search areas rather than exact waypoint arrows where canon requires it.For origin maps, preserve >=70% shared reusable environment kit.PROCEDURAL GENERATIONYou may generate deterministic placement drafts from a recorded seed if supported.Do not generate quest-critical geometry without validation.VALIDATIONRun:- connectivity test- collision test- trigger overlap test- quest reachability test- spawn-safe-area test- screenshot overview- player-scale screenshotOUTPUTmap JSON/TMXmap manifestseed/config if usedvalidation reportscreenshots
+0266 Prop/item prompt
+0267 TASKCreate candidate art for <ASSET_ID>.OUTPUTS1. world prop if required2. inventory icon if required3. evidence/codex detail image if requiredCONSISTENCYAll outputs must clearly depict the same object.Use the same structural silhouette and materials.Do not simply crop the world prop for the inventory icon if readability suffers.BACKGROUNDTransparent unless specified.LIGHTNeutral soft top-left studio light for inventory assets.World version follows game world lighting convention.ALPHANo white fringe.No baked shadow outside declared footprint unless required.PROVENANCERecord prompt, tool/model, references, dimensions and seed when available.APPROVALDo not promote to approved/.
+0268 NPC portrait + sprite prompt
+0269 TASKBuild candidate set for named NPC <NPC_ID>.FIRSTRead NPC canonical age, role, motivation, faction and economic status.REQUIRED- front portrait- 3/4 portrait- full-body reference- silhouette sheet- clothing/material sheet- world sprite test in required directionsCHARACTER RULEThe NPC must look like a person who performs their occupation every day.Do not make every cultivator beautiful, wealthy or heroic.Practical wear, repairs, stains and age are allowed.IDENTITY CONSISTENCYPreserve:face proportionshairlinehair silhouettebody proportionsclothing layersfaction identifiersNOfamous-IP resemblanceornamental redesign between viewsrandom hairstyle changesdifferent facial age across framesREVIEWRender the candidate next to existing named NPC silhouettes at gameplay scale.Stop for human approval before animation production.
+0270 Modular player rig prompt
+0271 TASKImplement modular player visual system.BASETwo approved body rigs only.Gameplay identical.LAYERSshadowbodyinner clothingouter clothingbelthair backheadhair frontweaponeffect attachmentAll modular layers must share:canvas sizepivotfoot anchorframe countdirection conventionanimation timingREQUIRED ANIMATIONSidlewalkruninteractgatherlight attackguarddodgehitdowncultivate sitVALIDATEAutomated overlay-drift check.Atlas packing test.Direction flip policy.Skin/clothing combination gallery.No clipping at approved extreme combinations.Do not add a third body rig without art-direction approval.
+0272 Enemy prompt
+0273 TASKProduce <ENEMY_ID> candidate set.DESIGN PRINCIPLECreature ecology must reflect Thanh Khê / Vụ Sơn.Enemy design begins with habitat and behavior, not with "cool monster" aesthetics.REQUIREDsilhouettesize comparison with playeridlelocomotionattack anticipationattackhitdeath/downcollision footprintcombat readability screenshotFOR MIST-CORRUPTED CREATURESShow subtle ecological abnormality first:fur residuebreathingeye moisturemovement instabilitysalt-like depositsDo not default to glowing demonic horns.
+0274 Skill/VFX prompt
+0275 TASKCreate <VFX_ID>.STYLE GRAMMARQi = flow + breath + particulate motion.No opaque screen-filling explosion unless narrative requires it.Preserve combat readability.DELIVERspritesheet or particle texture setframe timingblend modelifetimespawn ratescale curvealpha curveoptional shader parametersALPHATransparent background.No baked checkerboard.No matte fringe.TESTdark groundlight groundfogmobile reduced-effects modeACCESSIBILITYProvide reduced-flash variant.Do not encode gameplay state only by hue.
+0276 Cultivation/manual UI prompt
+0277 TASKImplement cultivation/manual UI for <MANUAL_ID>.CANONCultivation depends on:qi_densitybreathing cyclemeridian pressureelement choicefatiguemasteryDo not turn cultivation into a generic progress timer.VISUAL LANGUAGEManual pages use paper and ink.Live cultivation telemetry uses subtle moving flow.The manual and realtime HUD should feel related but not identical.REQUIREenvironment qi displaybreathing rhythmmeridian pressurefatigueelement selectionstop/continue actionserver pending stateserver rejection statedisconnect stateDo not invent success probabilities.
+0278 Integration prompt
+0279 TASKIntegrate approved assets from batch <BATCH_ID>.RULEOnly assets marked approved may enter production manifests.STEPSvalidate manifestcopy runtime derivativespack atlasesgenerate typed asset IDsrun Phaser preload smoke testrender asset galleryrun representative scene screenshotsrun visual regressionreport atlas size and download deltaFAIL if:missing assetduplicate stable IDunapproved sourcemissing provenanceinvalid alphabroken pivotunexpected download budget regression
+0280 QA prompt
+0281 AUDIT SCOPE<SCREEN / MAP / BATCH>CHECKcanonvisual identityresponsive layoutVietnamese texttouch targetskeyboard focuscontrastmissing statesplaceholder leaksbroken alphasprite driftdepth sortingocclusioncollisionatlas referencesasset provenanceserver-authority violationsreconnect behaviorvisual regressionDO NOT FIX unrelated areas.For each issue provide:severityfilereproductionexpectedactualrecommended fixThen fix issues inside the requested scope and rerun affected checks.
+0282 Production manifest, validation, CI và milestone backlog
+0283 OpenAI’s current Codex guidance favors repository instructions plus focused, task-specific context instead of repeatedly injecting huge context blocks into every prompt; AGENTS.md and skills/workflow files are appropriate for repeatable procedures. [8] For this project, the agent should work manifest-first, not “prompt an image then figure out where it goes”.
+0284 Asset manifest schema
+0285 {  "schemaVersion": 1,  "id": "item_mist_salt_raw",  "type": "item",  "scope": ["world", "ui"],  "status": "candidate",  "canon": {    "source": "narrative-bible",    "questRefs": ["Q0005_DRY_RAVINE", "Q0012_PRICE_OF_A_PILL"]  },  "visual": {    "styleProfile": "grounded_water_wood_v01",    "paletteTokens": ["salt-100", "water-700"],    "transparent": true  },  "runtime": {    "world": {      "path": "public/assets/world/items/mist_salt_raw.webp",      "width": 96,      "height": 96,      "anchor": [0.5, 0.85]    },    "icon": {      "path": "public/assets/ui/items/mist_salt_raw.webp",      "width": 128,      "height": 128    }  },  "generation": {    "origin": "generated",    "tool": null,    "model": null,    "seed": null,    "promptSha256": null,    "references": []  },  "license": {    "owner": "project",    "sourceLicense": "original",    "commercialUse": true  },  "approval": {    "art": false,    "design": false  }}
+0286 Stable ID rules
+0287 map_<zone>npc_<canonical_name>chr_<body_or_player_part>enm_<enemy>item_<item>prop_<prop>herb_<plant>eq_<equipment>skill_<skill>vfx_<effect>ui_<component_or_icon>manual_<cultivation_manual>sfx_<sound>bgm_<track>
+0288 Không đổi ID chỉ vì đổi tên file. ID là contract giữa content, client, server và analytics.
+0289 Source vs generated
+0290 art/source/  human PSD/Blender/SVG mastersart/generated/  machine candidates, never shipped directlyart/approved/  human-approved masterspublic/assets/  generated runtime derivatives only
+0291 Nếu dùng Blender scripted prerender:
+0292 .blend/source→ deterministic camera→ fixed orthographic/oblique projection→ scripted light rig→ render transparent PNG→ trim with preserved pivot metadata→ atlas pack
+0293 Nếu dùng image generation:
+0294 reference sheet→ generation batch→ identity review→ alpha cleanup→ frame registration→ animation consistency check→ approval→ runtime conversion
+0295 Nếu dùng SVG:
+0296 design tokens→ SVG source→ SVGO→ browser-render test→ optional raster fallback
+0297 So sánh công cụ:
+0298 Tool | Tốt nhất cho | Không nên dùng chính cho
+0299 Image generation | portrait concept, prop exploration, texture variation, background concept | frame-perfect animation không kiểm soát, deterministic map logic
+0300 Blender scripted prerender | building/prop perspective consistency, directional render, lighting consistency | hand-painted portrait
+0301 SVG | icons, UI frame, glyph, diagrams, map symbols | organic NPC sprites
+0302 Canvas procedural | fog, noise, gradients, simple VFX/textures | authored story art
+0303 Hand-authored painted | named NPC final, key landmarks, story moments | thousands of low-value variants
+0304 Dù GPT-6.3 Astra hiện được OpenAI liệt kê là có image-generation tool support trong Responses API, production agent phải kiểm tra tool thực tế của phiên làm việc trước khi gọi; nếu tool không có, fallback là sinh prompt/spec/script chứ không claim asset. [5]
+0305 Procedural texture example
+0306 // tools/generate-procedural-textures/mist-noise.tsimport { createCanvas } from "canvas";import fs from "node:fs";const size = 256;const canvas = createCanvas(size, size);const ctx = canvas.getContext("2d");const image = ctx.createImageData(size, size);let seed = 918273;function rand() {  seed = (seed * 1664525 + 1013904223) >>> 0;  return seed / 0xffffffff;}for (let y = 0; y < size; y++) {  for (let x = 0; x < size; x++) {    const i = (y * size + x) * 4;    const n = Math.floor(110 + rand() * 80);    image.data[i] = n;    image.data[i + 1] = n + 5;    image.data[i + 2] = n + 3;    image.data[i + 3] = Math.floor(rand() * 80);  }}ctx.putImageData(image, 0, 0);fs.writeFileSync("art/generated/procedural/mist_noise.png",  canvas.toBuffer("image/png"));
+0307 Đây là loại asset Codex có thể sinh deterministic bằng script; không cần image model.
+0308 Typed asset registry
+0309 export const Assets = {  MAP_WATCH_CREEK: "map_watch_creek",  NPC_LIANG_JIAN: "npc_liang_jian",  HERB_QINGYE: "herb_qingye",  HERB_QINGYE_SILVER: "herb_qingye_silver",  ITEM_MIST_SALT_RAW: "item_mist_salt_raw",  VFX_QI_SENSE: "vfx_qi_sense"} as const;
+0310 Validation:
+0311 for (const asset of manifest.assets) {  assertUnique(asset.id);  assertFileExists(asset.runtime);  assertApprovedForProduction(asset);  assertProvenance(asset);  assertDimensions(asset);  assertNoForbiddenSource(asset);}
+0312 In-game asset gallery
+0313 Dev route:
+0314 /dev/assets
+0315 Modes:
+0316 UI componentsiconsitemsNPC portraitsNPC spritesplayer modular combinationsenemiesVFXmapslightingfogmobile reduced-FX
+0317 Gallery view phải cho asset trên nền:
+0318 paper lightink darkgrasswet stonefogwater
+0319 để alpha fringe và contrast lỗi lộ ngay.
+0320 Missing asset fallback
+0321 Không crash game:
+0322 assetRegistry.resolve(id) ?? Assets.UI_MISSING_ASSET;
+0323 Missing asset dev mode hiển thị đỏ + asset ID; production hiển thị neutral placeholder và telemetry. Không để player nhìn thấy filename dev.
+0324 Playwright visual regression
+0325 Playwright hỗ trợ expect(page).toHaveScreenshot() để tạo và so sánh screenshot baseline; tài liệu cũng cảnh báo rendering khác môi trường có thể tạo diff, nên CI visual tests phải chạy trong image/container cố định. [9]
+0326 import { test, expect } from "@playwright/test";test("inventory desktop", async ({ page }) => {  await page.setViewportSize({ width: 1440, height: 810 });  await page.goto("/dev/ui/inventory?fixture=full");  await expect(page).toHaveScreenshot("inventory-desktop.png");});test("inventory mobile landscape", async ({ page }) => {  await page.setViewportSize({ width: 844, height: 390 });  await page.goto("/dev/ui/inventory?fixture=full");  await expect(page).toHaveScreenshot("inventory-mobile.png");});
+0327 CI asset lane
+0328 PR↓schema validation↓stable-ID validation↓license/provenance validation↓map connectivity tests↓atlas build↓Phaser preload smoke↓UI unit tests↓Playwright screenshot regression↓bundle/download-budget report↓human approval required if new art
+0329 Human approval loop
+0330 SPEC↓AI / script candidate batch↓automatic validation↓asset gallery↓human art review├─ reject → reason + regenerate limited batch├─ revise → targeted change└─ approve     ↓approved master     ↓runtime derivative     ↓integration QA
+0331 Không generate “toàn bộ production art V0.1” một lần. Điều đó làm mất consistency, provenance, khả năng review và gây rework lớn.
+0332 Batch orchestration
+0333 Batch nên nhỏ:
+0334 BATCH-A01UI tokens + Button + Panel + TooltipBATCH-A02Login + Server Select + SlotsBATCH-A03Player body reference sheetsBATCH-A04Lương + Diệp named NPC referenceBATCH-A05Thanh Diệp + silver-vein variant + herb nodesBATCH-A06Origin shared terrain kitBATCH-A07Q0001 complete playable presentationBATCH-A08Nham Thử + combat VFXBATCH-A09Vọng Khê landmark kitBATCH-A10Dialogue + evidence UIBATCH-A11Khe Cạn environment kitBATCH-A12Spirit-root reveal candidate
+0335 Sau BATCH-A12 mới nên review art direction toàn slice.
+0336 Milestone backlog
+0337 Art FoundationPalette, typography, design tokens, base UI primitives, world tile metrics, camera projection, asset manifest, atlas builder, asset gallery, provenance checker.
+0338 Origin Slice4 origins dùng chung ≥70% kit; Q0001 playable; Thanh Diệp/silver vein; Lương; gathering feedback.
+0339 First BloodNham Thử, combat HUD, melee VFX, dodge/guard, death UI.
+0340 Watch Creek8 landmark assets, progressive minimap, Diệp Ninh, market/apothecary/guards, civilian prop library.
+0341 EvidenceRiverbank, Tống Vi, sensing talisman, corpse/evidence UI, water contamination.
+0342 Dry RavineCố Trường Phong, Tần Sương, rogue cultivator, sealed chest, ring, mist salt, dungeon UI.
+0343 First QiBlocked partly by ADR-FIRST-CULTIVATION-TIMELINE and ADR-SPIRIT-ROOT. Manual style, cultivation HUD, Qi VFX, elemental language.
+0344 Full V0.1Alchemy, market, faction relationship, sect/rogue UI, Old Water Station, Tạ Vân Kha, Reverse Tide, breakthrough, personal/shared season presentation.
+0345 Definition of Done
+0346 Một batch được coi là hoàn thành khi:
+0347 CANON✓ no unresolved canon decision silently assumed✓ quest/narrative refs recordedART✓ matches approved reference✓ stable silhouette✓ alpha clean✓ source master retained✓ provenance recorded✓ commercial-use status knownTECH✓ stable asset ID✓ manifest valid✓ runtime import passes✓ anchor/collision declared✓ atlas build passes✓ no missing referencesUI✓ desktop landscape✓ mobile landscape✓ safe area✓ Vietnamese wrapping✓ loading/error/empty/disabled/reconnect✓ keyboard/focus where applicable✓ touch target reviewPERFORMANCE✓ bundle delta reported✓ atlas memory reported✓ representative scene profiled✓ reduced-effects mode checkedQA✓ asset gallery✓ Playwright regression✓ relevant unit/integration tests✓ human art approval
+0348 Phaser/Tiled có native concepts phù hợp cho tile layers, collision, depth, scroll factor và lighting, nên pipeline trên có thể tạo asset thực sự chạy trong game chứ không dừng ở mockup screenshot. [2] Tiled JSON và LDtk JSON đều có cấu trúc đủ rõ để validation/tooling tự động; với Phaser hiện tại, Tiled là lựa chọn ít integration work hơn. [10]
+0349 Kết luận production là: đừng yêu cầu Codex “làm UI game tu tiên đẹp”. Hãy biến art/UI thành một hệ thống dữ liệu có canon, tokens, stable IDs, reference sheets, asset manifests, provenance, batch gates, visual regression và acceptance tests. GPT-6.3 Astra có năng lực coding/visual workflow đã được OpenAI công bố, nhưng giá trị thực tế của nó ở dự án này nằm ở việc điều phối pipeline, viết code/validator/tooling, sinh candidate có kiểm soát và tự kiểm tra — không phải thay art director bằng một prompt duy nhất. [11]
+0350 [1] Web Content Accessibility Guidelines (WCAG) 2.2
+0351 https://www.w3.org/TR/wcag/?utm_source=chatgpt.com
+0352 [2] Tilemaps - Phaser Guide | Phaser
+0353 https://phaser.io/oss/docs/phaser/concepts/tilemaps?utm_source=chatgpt.com
+0354 [3] [10] JSON Map Format — Tiled 1.12.2 documentation
+0355 https://doc.mapeditor.org/en/latest/reference/json-map-format/?utm_source=chatgpt.com
+0356 [4] JSON documentation – LDtk
+0357 https://ldtk.io/json/?utm_source=chatgpt.com
+0358 [5] GPT-6.3 Astra Model | OpenAI API
+0359 https://developers.openai.com/api/docs/models/gpt-6.3-astra?utm_source=chatgpt.com
+0360 [6] [11] Code generation | OpenAI API
+0361 https://developers.openai.com/api/docs/guides/code-generation?utm_source=chatgpt.com
+0362 [7] Iterating Development Workflows with Codex
+0363 https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex?utm_source=chatgpt.com
+0364 [8] Rethinking skills and prompts for GPT-6 Astra | OpenAI Developers
+0365 https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra?utm_source=chatgpt.com
+0366 [9] Visual comparisons | Playwright
+0367 https://playwright.dev/docs/test-snapshots?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com
+0368 
+0369 

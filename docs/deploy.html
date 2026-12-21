@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đưa Cửu Khê Giới lên ans-game.fun</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#26352e;background:#f7f1e2}h1,h2,h3,b.brand{font-family:Georgia,serif;line-height:1.23}
+header{background:#112c27;color:#f9edd0;border-bottom:5px double #ad8650}header>div,main,footer{width:min(1040px,90%);margin:auto}
+header>div{padding:44px 0}header span,small{font-size:.78rem;font-weight:700;letter-spacing:.12em;color:#a34624}
+header span{color:#e4be77}h1{font-size:clamp(31px,5vw,56px);margin:12px 0}header p{max-width:740px}
+main{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(20px,5vw,68px);padding:25px 0}
+nav{align-self:start;position:sticky;top:24px;padding:13px 0}nav a{display:block;border-bottom:1px solid #a27b4c70;padding:8px 0;text-decoration:none;font-size:14px}a{color:#175c51;text-underline-offset:4px}
+section{border-bottom:3px double #ad86507a;padding:20px 0 26px}h2{font-size:28px;margin:2px 0 12px;color:#123d32}h3{font-size:21px;color:#74311e;margin:24px 0 5px}
+code,pre{font:14px/1.65 ui-monospace,Consolas,monospace}code{overflow-wrap:anywhere;background:#e6dac0;padding:2px 4px}
+pre{white-space:pre;overflow:auto;background:#132e29;color:#ffedc9;border-left:4px solid #b78847;margin:8px 0 15px;padding:14px}
+aside{padding:12px 16px;background:#f2e2c7;color:#77341b;border-left:3px solid #9b4626}li{margin-bottom:.5em}footer{padding-bottom:44px;font-size:14px}
+@media(max-width:740px){main{display:block}nav{position:static;display:flex;flex-wrap:wrap;gap:0 16px}header>div{padding:26px 0}body{font-size:15px}}
+@media print{nav{display:none}main{display:block}header,pre{background:white;color:black}pre{white-space:pre-wrap;overflow-wrap:anywhere}section{break-inside:avoid}}
+</style></head>
+<body><header><div><span>CỬU KHÊ GIỚI　·　VỤ MẠCH　/　VẬN HÀNH</span><h1>Đưa game lên ans-game.fun</h1>
+<p>Hướng dẫn thay Duckpilot trên VPS Linux đang dùng Nginx và Docker Compose. Sau khi chép mã nguồn, chạy <strong>sudo bash deploy.sh</strong> để build, kiểm tra và chuyển dịch vụ.</p></div></header>
+<main><nav aria-label="Nội dung"><a href="#check">01　Kiểm tra VPS</a><a href="#copy">02　Chép game</a><a href="#nginx">03　Nginx và TLS</a><a href="#run">04　Chạy một lần</a><a href="#admin">05　Mở CMS</a><a href="#data">06　Cập nhật và lưu</a><a href="#rollback">07　Quay lại</a><a href="#errors">08　Xử lý lỗi</a></nav><article>
+<section id="check"><small>01　TRÊN VPS</small><h2>Kiểm tra dịch vụ hiện tại</h2>
+<p>Đã đối chiếu <code>make-money/duckpilot/compose.yaml</code>, <code>deploy.sh</code> và README của Duckpilot. Repo cũ dùng <strong>https://ans-game.fun → Nginx → 127.0.0.1:5454</strong>. Cần kiểm tra máy thật trước khi chuyển. Script giữ nguyên DNS, chứng chỉ và cấu hình Nginx.</p>
+<pre>sudo docker version
+sudo docker compose version
+sudo docker ps --format 'table {{.Names}}\t{{.Ports}}'
+sudo nginx -t
+sudo ss -ltnp | grep -E ':5454|:5089|:443'
+df -h / /var/lib/docker
+curl -fsS https://ans-game.fun/api/health</pre>
+<p>Lần đầu, tìm dịch vụ <code>duckpilot</code> trên 127.0.0.1:5454. Cổng 5089 cần trống. Khi cập nhật game, hai cổng sẽ do dịch vụ <code>cuukhe-game</code> giữ và địa chỉ kiểm tra đổi thành <code>/health</code>. Cần Docker Engine, Compose v2, Bash, tar, curl và flock. Máy cần truy cập npm, NuGet và kho image Docker, Microsoft.</p>
+<aside>Chụp snapshot VPS hoặc sao lưu volume Duckpilot trước khi chuyển. Giữ chung SQLite và master.key. Giữ thư mục Duckpilot để có thể khởi động lại. Game có tài khoản, mật khẩu CMS và bản lưu riêng.</aside>
+<p>Nếu VPS mới hoàn toàn, trỏ DNS về VPS, cài Docker theo <a href="https://docs.docker.com/engine/install/ubuntu/">hướng dẫn Docker cho Ubuntu</a> rồi cấu hình HTTPS cho Nginx trước bước 04. Chỉ mở HTTP, HTTPS và SSH theo chính sách máy. Dùng Docker Engine từ 28 trở lên để tránh giới hạn của các bản cũ khi <a href="https://docs.docker.com/engine/network/port-publishing/">bind cổng localhost</a>.</p>
+</section>
+<section id="copy"><small>02　TỪ THƯ MỤC TUTIEN TRÊN MÁY CÁ NHÂN</small><h2>Chép vào thư mục riêng</h2>
+<p>Thay <code>user@VPS_IP</code> bằng tài khoản SSH. Lệnh chỉ gửi mã nguồn và tài nguyên cần thiết. Không gửi bản lưu thử hoặc mật khẩu trên máy phát triển.</p>
+<pre>ssh user@VPS_IP 'mkdir -p ~/tutien'
+tar --exclude=node_modules --exclude=bin --exclude=obj \
+  --exclude=.local --exclude='.env*' --exclude=.git \
+  -czf - deploy.sh package.json package-lock.json tsconfig.json \
+  playwright.config.ts apps/game-server apps/web-game content packages \
+  art/manifest.json art/generated scripts/validate-content.mjs \
+  tests/browser docs/deploy.html | ssh user@VPS_IP 'tar -xzf - -C ~/tutien'</pre>
+<p>Với bản cập nhật có đổi tên hoặc bỏ tệp, chép vào thư mục nguồn mới, ví dụ <code>~/tutien-next</code>. Dữ liệu chạy được giữ riêng trong Docker.</p>
+</section>
+<section id="nginx"><small>03　CHỈ SỬA NẾU THIẾU</small><h2>Đối chiếu Nginx</h2>
+<p>Kiểm tra khối HTTPS có <code>server_name ans-game.fun</code> bằng <code>sudo nginx -T</code> trên VPS. Giữ nguyên chứng chỉ. Game cần Host, IP nguồn và <a href="https://nginx.org/en/docs/http/websocket.html">chuyển tiếp WebSocket</a>. Nếu cấu hình đã đủ, bỏ qua bước sửa. Nếu thiếu, sao lưu file cấu hình và cập nhật bên trong khối HTTPS hiện tại. Tránh khai báo hai lần cùng một location.</p>
+<pre>location / {
+    proxy_pass http://127.0.0.1:5454;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+
+location /world/ {
+    proxy_pass http://127.0.0.1:5454;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 90s;
+}</pre>
+<p>Kiểm tra các quy tắc cũ có bắt riêng <code>/v1/</code>, <code>/assets/</code> hay <code>/health</code> hay không. Các đường dẫn này cũng phải đến game. Tắt cache với HTML, API và WebSocket. Giữ CMS ở localhost. Sau khi sửa, chạy</p>
+<pre>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</pre>
+</section>
+<section id="run"><small>04　TRÊN VPS</small><h2>Chuyển dịch vụ</h2>
+<pre>cd ~/tutien
+bash deploy.sh --check
+sudo bash deploy.sh</pre>
+<p><code>--check</code> xác nhận tệp và cấu hình Compose. Lệnh tiếp theo build web và .NET 10 trong Docker, chạy thử trên cổng tạm với dữ liệu riêng, xác định chủ cổng 5454, rồi mới dừng container cũ. Game dùng dự án Compose <code>cuukhe</code>. Khi chuyển sẽ có một khoảng gián đoạn ngắn. Người chơi cần đăng nhập lại sau lần khởi động mới.</p>
+<p>Script kiểm tra game nội bộ, HTTPS và phản hồi khi mở WebSocket thiếu vé. Nếu lỗi sau lúc chuyển, script thử mở lại Duckpilot hoặc image game trước. Giữ bản ghi lỗi để kiểm tra. Khi thành công, mở <a href="https://ans-game.fun/">ans-game.fun</a> trong cửa sổ riêng, tạo nhân vật, chờ “Đã kết nối”, đi vài bước rồi tải lại để kiểm tra bản lưu.</p>
+<pre>curl -fsS https://ans-game.fun/health
+sudo docker compose -f /opt/cuukhe-runtime/compose.yaml ps
+sudo docker compose -f /opt/cuukhe-runtime/compose.yaml logs --tail=40 game</pre>
+</section>
+<section id="admin"><small>05　SỔ QUẢN THÀNH</small><h2>Quản trị qua đường hầm SSH</h2>
+<p>Trên máy cá nhân, giữ cửa sổ này mở trong lúc quản trị.</p>
+<pre>ssh -N -L 127.0.0.1:5089:127.0.0.1:5089 user@VPS_IP</pre>
+<p>Trong một phiên SSH khác trên VPS, đọc mật khẩu tự sinh. Tránh ghi mật khẩu vào tin nhắn hoặc ảnh chụp.</p>
+<pre>sudo docker compose -f /opt/cuukhe-runtime/compose.yaml exec -T game cat /app/state/admin-password.txt</pre>
+<p>Truy cập <a href="http://127.0.0.1:5089/admin/">http://127.0.0.1:5089/admin/</a> với tên <code>admin</code>. Dùng đúng địa chỉ này để khớp Host và Origin. Đường dẫn quản trị trên tên miền game trả về 404.</p>
+<ul><li><strong>Cáo thị</strong> cho phép đăng, thay và gỡ một dòng tin hệ thống.</li><li><strong>Sự kiện</strong> cho phép chọn quà, số lượng 1–99 và thời hạn 1–720 giờ. Xác nhận để mở ngay, tối đa sáu hội cùng lúc. Người chơi bấm dòng chạy hoặc phím L và chọn tham gia. Mỗi nhân vật, kể cả khách, nhận một lần. Theo dõi số lượt nhận hoặc kết thúc sớm tại Sổ phát thưởng.</li><li><strong>Nhật ký</strong> lưu hoạt động quản trị gần đây. Đăng xuất và đóng phiên SSH sau khi dùng.</li></ul>
+</section>
+<section id="data"><small>06　DỮ LIỆU</small><h2>Cập nhật và sao lưu</h2>
+<p>Chép bản mới và chạy lại bước 04. Bản lưu nằm ở <code>/app/state/game-state.json</code> trên <a href="https://docs.docker.com/engine/storage/volumes/">volume Docker</a> <code>cuukhe_world</code>. Mỗi lần cập nhật có cấu hình cũ, script sao chép file JSON nếu đã có và cấu hình vào <code>/opt/cuukhe-runtime/backups/&lt;giờ UTC&gt;/</code>. Hãy lưu bản sao được bảo vệ ở máy khác và kiểm tra dung lượng định kỳ.</p>
+<aside>Bản thử dùng một tiến trình ghi JSON. Chỉ chạy một bản game trên volume. Tránh dùng <code>down -v</code>, xóa volume hay dọn các container đã dừng khi còn cần quay lại Duckpilot. Mật khẩu CMS nằm trong cùng volume và cần sao lưu riêng với quyền truy cập hạn chế.</aside>
+<h3>Khôi phục bản lưu khi cần</h3>
+<p>Khôi phục sẽ thay thế dữ liệu hiện tại. Kiểm tra bản sao, dừng game và lưu dữ liệu hiện tại trước. Thay <code>THOI_DIEM</code> bằng thư mục sao lưu đã chọn.</p>
+<pre>sudo -i
+cd /opt/cuukhe-runtime
+umask 077
+save=backups/THOI_DIEM/game-state.json
+test -s "$save" &amp;&amp; python3 -m json.tool "$save" &gt;/dev/null</pre>
+<p>Chỉ tiếp tục nếu bước kiểm tra trên thành công và bản lưu đúng phiên bản.</p>
+<pre>docker compose stop game
+docker compose cp game:/app/state/game-state.json "./before-restore-$(date +%s).json"
+docker compose run --rm -T --no-deps --entrypoint sh game \
+  -ec 'cat &gt; state/recovery.tmp; test -s state/recovery.tmp; mv state/recovery.tmp state/game-state.json' &lt;"$save"
+docker compose up -d game
+exit</pre>
+</section>
+<section id="rollback"><small>07　DỰ PHÒNG</small><h2>Quay lại Duckpilot</h2>
+<p>Nếu trước đó script đã chuyển từ Duckpilot và container cũ vẫn còn, chạy lệnh sau ở thư mục mã nguồn. Lệnh dừng game, mở lại đúng container đã ghi nhận và kiểm tra <code>/api/health</code>. Dữ liệu hai ứng dụng vẫn tách riêng.</p>
+<pre>cd ~/tutien
+sudo bash deploy.sh --duckpilot</pre>
+<p>Nếu container cũ đã bị xóa, cần dùng bản sao và quy trình phục hồi riêng của Duckpilot. Tránh chạy đồng thời hai dịch vụ cùng giữ cổng 5454.</p></section>
+<section id="errors"><small>08　KHI CÓ LỖI</small><h2>Kiểm tra theo triệu chứng</h2>
+<ul><li><strong>502 hoặc sai trang</strong> — Kiểm tra container nào đang dùng cổng 5454 và khối HTTPS đã chọn. Xóa cache HTML cũ nếu dùng CDN.</li>
+<li><strong>403 khi đăng nhập</strong> — Kiểm tra Host, X-Real-IP và tên miền chính xác. Chuyển www về tên miền gốc nếu có.</li>
+<li><strong>Màn hình kết nối lại</strong> — Xem kết nối <code>/world/connect</code> trong công cụ trình duyệt. Sau khi có vé hợp lệ, phản hồi cần là 101. Kiểm tra Upgrade và Connection tại mọi proxy.</li>
+<li><strong>CMS không mở</strong> — Kiểm tra đường hầm SSH, cổng 5089 và đường dẫn /admin/ trên địa chỉ 127.0.0.1.</li>
+<li><strong>Lỗi build</strong> — Kiểm tra dung lượng đĩa, kết nối tới kho gói, phiên bản Compose và thư mục art/generated. Lỗi trước bước chuyển cổng giữ dịch vụ cũ đang chạy.</li></ul></section>
+</article></main><footer>Cửu Khê Giới · Vụ Mạch　/　Bản thử có lưu hành trình</footer></body></html>

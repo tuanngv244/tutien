@@ -1,0 +1,578 @@
+/* The gate shares its carved controls and ink landscape with the character book. */
+#app[data-entry="welcome"] .chapter-marker {
+  visibility: hidden;
+}
+#app #welcome {
+  --brush: Georgia, "Times New Roman", serif;
+  padding: 36px 6vw;
+}
+#welcome .game-title {
+  width: min(38vw, 540px);
+  align-self: safe center;
+  margin: 0;
+}
+#welcome h1 {
+  font: bold clamp(36px, 5.5vw, 80px)/1.12 var(--brush);
+  letter-spacing: -0.045em;
+  color: #ffe6ae;
+  text-shadow:
+    0 2px #916133,
+    0 3px #281406,
+    0 6px 14px #07100e;
+}
+#welcome .game-title p {
+  margin: 9px auto 0;
+  font-weight: 600;
+}
+.gate-box {
+  width: min(100%, 356px);
+  margin: clamp(20px, 4.5vh, 54px) auto 0;
+  padding: 16px 24px 9px;
+  background:
+    linear-gradient(105deg, #1b322cf7, #091d1af7),
+    var(--valley) center/cover;
+  border: 3px double #c19b61;
+  outline: 1px solid #291907;
+  box-shadow:
+    0 0 0 4px #171813,
+    0 0 0 5px #a1804c,
+    0 10px 35px #030703aa,
+    inset 0 0 21px #030e0d;
+  position: relative;
+}
+.gate-box::before,
+.gate-box::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  background: #762510;
+  border: 3px double #efc580;
+}
+.gate-box::before {
+  left: -8px;
+}
+.gate-box::after {
+  right: -8px;
+}
+#welcome .gate-modes,
+.ranks,
+.gaits {
+  display: flex;
+  gap: 3px;
+}
+.gate-modes {
+  margin-bottom: 13px;
+}
+.gate-modes button,
+#stable .ranks button,
+#stable .gaits button {
+  font: 600 16px/1.2 var(--brush);
+  flex: 1;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  border-bottom: 1px solid #a588535e;
+  padding: 7px 1px;
+  color: #dbc79f;
+}
+.gate-modes button[aria-pressed="true"],
+#stable .ranks button[aria-pressed="true"],
+#stable .gaits button[aria-pressed="true"] {
+  background: linear-gradient(transparent, #8950287a);
+  border-color: #ffd887;
+  color: #ffe1a0;
+  box-shadow: 0 1px #b9894e;
+}
+#account-form input {
+  display: block;
+  margin: 0 0 9px;
+  width: 100%;
+  height: 43px;
+  padding: 0 14px;
+  border: 1px solid #b58c50;
+  box-shadow: inset 0 1px 6px #45210842;
+  border-radius: 0;
+  color: #281c0f;
+  background: #f5e4c1;
+  font:
+    500 15px "Be Vietnam Pro",
+    sans-serif;
+}
+#account-form input::placeholder {
+  color: #74593f;
+}
+#welcome .lacquer,
+#welcome #signed-in:not([hidden]) ~ #open-game {
+  background: var(--plates) var(--red-plate) / 208% 752% no-repeat;
+  width: 100%;
+  min-height: 49px;
+  font: 600 19px var(--brush);
+  color: #ffecb6;
+  text-shadow: 0 1px 2px #210e00;
+  border: 0;
+  margin-top: 3px;
+}
+#auth-error:not(:empty) {
+  color: #ffc09e;
+  font-size: 13px;
+  margin: 6px 0;
+}
+#welcome #open-game,
+#logout {
+  margin: 2px 0 0;
+  letter-spacing: 0;
+  color: #ead4a4;
+  font:
+    500 14px "Be Vietnam Pro",
+    sans-serif;
+  min-height: 35px;
+  background: none;
+  border: 0;
+}
+#welcome button:enabled:hover {
+  color: white;
+  filter: brightness(1.13);
+}
+#signed-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+#signed-in strong {
+  overflow-wrap: anywhere;
+}
+#app #drawer .dossier {
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: clamp(10px, 2vw, 32px);
+  padding-top: 15px;
+  min-height: 0;
+}
+#drawer .dossier .identity {
+  background:
+    linear-gradient(transparent 38%, #0a201c 77%),
+    url("../../../art/generated/gallery/landing.png") 68% center/cover;
+  width: 100%;
+  padding: 10px 10px 15px;
+  margin: 0;
+  align-self: start;
+}
+#drawer .identity #portrait {
+  width: 100%;
+  height: clamp(185px, 34dvh, 350px);
+  object-fit: contain;
+  box-shadow: none;
+  background: none;
+  border: none;
+  outline: none;
+  border-radius: 0;
+  filter: drop-shadow(0 4px 4px #0d140c88);
+  margin: 0 auto 6px;
+}
+#drawer .dossier section {
+  padding: 0;
+  min-width: 0;
+}
+.bio-heading,
+.mount-info,
+.stable-balance,
+.merits div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#drawer .bio-heading h3,
+#drawer .mount-info h3 {
+  font: 600 clamp(20px, 2vw, 28px) var(--brush);
+  color: #263e31;
+  margin: 0;
+}
+.bio-heading span,
+.mount-info span {
+  font-size: 14px;
+  color: #75401f;
+}
+.life-lines {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0;
+}
+.life-lines div {
+  position: relative;
+  isolation: isolate;
+  background: #211e18;
+  border: 3px double #d7b168;
+  outline: 1px solid #694726;
+  text-align: center;
+  color: #fff1c8;
+  line-height: 24px;
+  font-size: 13px;
+  text-shadow: 0 1px 2px #140804;
+}
+.life-lines span {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#bc5a37, #742218 68%, #99371b);
+}
+.life-lines div + div span {
+  background: linear-gradient(#508a9a, #224864 68%, #2c5674);
+}
+.merits {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 6%;
+  margin: 13px 0 22px;
+}
+.merits div {
+  border-bottom: 1px solid #ae874e80;
+  padding: 10px 4px;
+  color: #44321c;
+  font-size: 14px;
+}
+.merits dd {
+  font: bold 19px var(--brush);
+  margin: 0;
+  color: #7e3019;
+}
+#drawer #inscribe {
+  border: none;
+  padding: 0;
+}
+#drawer #inscribe input {
+  min-width: 0;
+}
+#drawer .dossier .outfit {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+#drawer .outfit button,
+#stable .stalls button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 6px 2px;
+  gap: 4px;
+  background: linear-gradient(145deg, #243f35, #0c1d19);
+  border: 1px solid #b29057;
+  box-shadow:
+    inset 0 0 0 2px #14251e,
+    inset 0 0 0 3px #a9874966;
+  color: #fff1c8;
+  text-shadow: 0 1px #100;
+}
+#drawer .outfit button {
+  min-height: clamp(95px, 15vh, 140px);
+}
+#drawer .outfit button small {
+  order: -1;
+  color: #efcd8e;
+}
+#drawer .outfit button b {
+  font: 600 14px/1.18 var(--brush);
+  overflow-wrap: anywhere;
+}
+#drawer .outfit button span,
+#drawer .outfit .specimen {
+  height: clamp(30px, 6.7vh, 60px);
+  width: auto;
+  aspect-ratio: 1;
+}
+#stable {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 15px;
+  margin: 15px 0 0;
+}
+.herd,
+.paddock {
+  background: #122b23;
+  border: 3px double #cdab6c;
+  outline: 1px solid #502e13;
+  box-shadow: inset 0 0 25px #07151299;
+}
+.herd {
+  padding: 10px;
+  color: #efcf92;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.stalls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  flex: 1;
+}
+#stable .stalls canvas {
+  width: 100%;
+  height: clamp(46px, 10vh, 104px);
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px #060e09);
+}
+#stable .stalls span {
+  font: 600 14px/1.2 var(--brush);
+  text-wrap: balance;
+}
+#stable .stalls small,
+.stable-balance {
+  font:
+    500 12px "Be Vietnam Pro",
+    sans-serif;
+  color: #dab77e;
+}
+#stable .stalls button[aria-pressed="true"] {
+  background: linear-gradient(#84361e, #442319);
+  outline: 1px solid #ffde92;
+}
+#drawer .outfit button:hover,
+#stable .stalls button:hover {
+  filter: brightness(1.18);
+}
+.mount-focus {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.paddock {
+  position: relative;
+  flex: 1;
+  min-height: clamp(218px, 39vh, 450px);
+  background:
+    linear-gradient(transparent 60%, #10201977 80%, #081511 100%),
+    url("../../../art/generated/gallery/landing.png") 72% center/cover;
+}
+#ridden {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px #18140977);
+}
+.gaits {
+  position: absolute;
+  inset: auto 0 0;
+  background: #102620e8;
+}
+#stable .gaits button {
+  font-size: 14px;
+  min-height: 35px;
+}
+.mount-info {
+  padding: 14px 0 5px;
+}
+#app #drawer #saddle {
+  --plate: var(--red-plate);
+  white-space: nowrap;
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #app #welcome {
+    padding: 10px 5vw;
+  }
+  #app #welcome .game-title {
+    width: min(44vw, 355px);
+  }
+  #app #welcome h1 {
+    font-size: clamp(29px, 10vh, 46px);
+  }
+  #welcome .game-title p {
+    font-size: 12px;
+    margin: 2px auto;
+  }
+  .gate-box {
+    margin: 13px auto 0;
+    padding: 5px 14px 3px;
+  }
+  .gate-modes {
+    margin: 0 0 7px;
+  }
+  #account-form input {
+    height: 33px;
+    margin: 0 0 5px;
+    font-size: 14px;
+  }
+  #welcome .lacquer,
+  #welcome #signed-in:not([hidden]) ~ #open-game {
+    min-height: 36px;
+    font-size: 16px;
+    margin: 0;
+  }
+  #welcome #open-game {
+    margin: 0;
+    min-height: 29px;
+    font-size: 12px;
+  }
+  #app #drawer.gallery:has(:is(.dossier, #stable)) {
+    padding: 10px 22px 14px;
+  }
+  #app #drawer.gallery:has(:is(.dossier, #stable)) header {
+    padding: 0 45px 4px 0;
+    margin-bottom: 3px;
+  }
+  #app #drawer.gallery:has(:is(.dossier, #stable)) #drawer-title {
+    font-size: 21px;
+  }
+  #app #drawer.gallery:has(:is(.dossier, #stable)) .folio-tabs button {
+    padding: 6px 2px;
+    min-height: 32px;
+    font-size: 13px;
+  }
+  #app #drawer .dossier {
+    padding-top: 7px;
+    grid-template-columns: 26% 1fr;
+  }
+  #drawer .dossier .identity {
+    padding: 4px;
+    font-size: 11px;
+  }
+  #drawer .identity #portrait {
+    height: clamp(100px, 41vh, 196px);
+    margin: 0 auto 3px;
+  }
+  #app #drawer .identity h3 {
+    font-size: 16px;
+  }
+  .identity strong {
+    margin-top: 3px;
+    padding-top: 3px;
+    font-size: 14px;
+  }
+  .life-lines {
+    margin: 6px 0;
+    gap: 4px;
+  }
+  .life-lines div {
+    line-height: 15px;
+    font-size: 11px;
+  }
+  .merits {
+    margin: 6px 0;
+  }
+  .merits div {
+    padding: 3px;
+    font-size: 12px;
+  }
+  .merits dd {
+    font-size: 15px;
+  }
+  #drawer .dossier .outfit {
+    gap: 3px;
+  }
+  #drawer .outfit button {
+    min-height: 0;
+    gap: 1px;
+    padding: 3px;
+  }
+  #drawer .outfit button b,
+  #app #drawer .outfit small {
+    font-size: 11px;
+  }
+  #drawer .outfit .specimen,
+  #drawer .outfit button span {
+    height: 9vh;
+  }
+  #stable {
+    margin-top: 6px;
+    gap: 9px;
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .herd {
+    padding: 4px;
+    gap: 5px;
+  }
+  .stalls {
+    gap: 3px;
+  }
+  #stable .stalls button {
+    padding: 2px;
+    gap: 2px;
+  }
+  #stable .stalls canvas {
+    height: 13.5vh;
+  }
+  #stable .stalls span,
+  #stable .stalls small,
+  .stable-balance {
+    font-size: 11px;
+  }
+  #stable :is(.ranks, .gaits) button {
+    font-size: 12px;
+    padding: 4px 0;
+    min-height: 26px;
+  }
+  .paddock {
+    min-height: 40vh;
+  }
+  .mount-info {
+    padding: 5px 0 1px;
+  }
+  #drawer .mount-info h3 {
+    font-size: 16px;
+  }
+  .mount-info span {
+    font-size: 11px;
+  }
+  #app #drawer #saddle {
+    min-height: 32px;
+    font-size: 13px;
+    padding: 5px 11px;
+  }
+}
+@media (max-width: 660px) and (orientation: portrait) {
+  #app #welcome .game-title {
+    width: 100%;
+  }
+  #app #drawer .dossier,
+  #stable {
+    grid-template-columns: 1fr;
+  }
+  #app #drawer .folio-tabs:has([data-tab="9"]) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #stable .mount-focus {
+    grid-row: 1;
+  }
+  #drawer .identity #portrait {
+    height: 150px;
+  }
+  #drawer .dossier .outfit {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+#drawer .outfit .vacant {
+  position: relative;
+  margin-block: 5px;
+}
+#drawer .outfit .vacant i {
+  opacity: 0.36;
+  filter: sepia(0.75) saturate(0.5);
+  max-width: 100%;
+  outline: 0;
+  background: transparent;
+}
+#drawer .outfit .vacant:after {
+  content: "+";
+  position: absolute;
+  bottom: 0;
+  right: -6px;
+  font: bold 19px/1 Georgia;
+  color: #ecd296;
+  text-shadow: 0 2px 3px black;
+}
+#drawer .outfit button:hover .vacant i {
+  opacity: 0.7;
+}
+@media (max-height: 550px) {
+  #drawer .outfit .vacant {
+    margin-block: 3px;
+  }
+}

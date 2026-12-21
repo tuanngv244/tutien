@@ -1,0 +1,222 @@
+.playing .drawer.gallery .rehearsal {
+  background: #0c1c19;
+  color: #fbe2ad;
+  border: 4px double #bb945a;
+  box-shadow: 0 3px 8px #33180440;
+  min-width: 0;
+  isolation: isolate;
+  margin-bottom: 8px;
+}
+.practice-view {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: linear-gradient(#405848, #1b2e26);
+}
+#demonstrate {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.practice-view .practice-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  font: 600 clamp(12px, 1vw, 15px) var(--brush);
+  color: #ffecbb;
+  text-shadow: 0 1px 3px #000;
+  background: linear-gradient(#081712d9, transparent);
+  padding: 8px 40px 22px 10px;
+}
+.practice-status {
+  position: absolute;
+  inset: 48% 0 auto;
+  text-align: center;
+}
+.gallery .rehearsal button {
+  min-height: 32px;
+  min-width: 31px;
+  padding: 3px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: #ffe5b0;
+}
+.gallery .rehearsal button:hover,
+.gallery .rehearsal button[aria-pressed="true"] {
+  background: #654325;
+  color: #fff0c7;
+}
+.gallery .rehearsal button:focus-visible {
+  outline: 2px solid #f9dc8c;
+  outline-offset: -3px;
+}
+.gallery .rehearsal .enlarge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: #0d1c18b3;
+  border-left: 1px solid #c3a26f;
+  border-bottom: 1px solid #c3a26f;
+}
+.practice-controls {
+  display: grid;
+  grid-template-columns: auto auto minmax(30px, 1fr) auto auto;
+  align-items: center;
+  background: linear-gradient(#263e33, #13251f);
+  border-top: 1px solid #b9934b;
+  padding: 0 3px;
+}
+#app .rehearsal input[type="range"] {
+  min-width: 0;
+  margin: 0 3px;
+  padding: 0;
+  accent-color: #ebbd73;
+  cursor: pointer;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  width: calc(100% - 6px);
+  height: 28px;
+  touch-action: pan-y;
+}
+.practice-controls output {
+  font: 600 12px var(--brush);
+  text-align: center;
+  min-width: 70px;
+  color: #edcc91;
+}
+.gallery .practice-controls .replay {
+  font: 21px Georgia;
+}
+.gallery .practice-controls .pace {
+  font: 600 15px Georgia;
+  border-left: 1px solid #d0b17461;
+}
+.gallery .practice-wide[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: 96vw;
+  max-height: 98dvh;
+  width: min(94vw, calc((100dvh - 62px) * 16 / 9), 1120px);
+  border: none;
+  padding: 0;
+  background: #10201c;
+  overflow: visible;
+  color: #ffeab6;
+  animation: none;
+}
+.practice-wide::backdrop {
+  background: #071612e8;
+}
+.practice-wide .practice-label {
+  font-size: clamp(14px, 1.6vw, 21px);
+  padding-left: 15px;
+}
+.practice-wide .practice-controls output {
+  font-size: 15px;
+  min-width: 94px;
+}
+.gallery .practice-wide button {
+  min-width: 42px;
+  min-height: 40px;
+}
+@media (min-width: 781px) and (min-height: 551px) {
+  .playing .drawer.gallery #inspect-item:has(.rehearsal) {
+    max-height: calc(clamp(220px, 50dvh, 550px) + 32px);
+    overflow-y: auto;
+    scrollbar-color: #8b6233 transparent;
+    scrollbar-width: thin;
+  }
+}
+@media (max-height: 550px) {
+  #app .gallery .rehearsal .practice-label {
+    font-size: 13px;
+  }
+  #app .gallery .rehearsal .practice-controls button {
+    min-width: 33px;
+  }
+  #app .gallery .practice-view .enlarge {
+    min-width: 37px;
+  }
+  #app .practice-controls output {
+    min-width: 60px;
+    font-size: 11px;
+  }
+}
+.practice-view .practice-label {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 9px;
+  flex-wrap: wrap;
+  line-height: 1.3;
+}
+.practice-label strong {
+  font-size: 1.08em;
+}
+.practice-label span {
+  color: #f3d498;
+  font: 500 0.88em var(--body, sans-serif);
+}
+.gallery .practice-wide .rehearsal {
+  margin-bottom: 0;
+}
+.practice-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.practice-actions .equip {
+  margin: 0;
+}
+.practice-actions .equip:empty {
+  display: none;
+}
+.playing .gallery #inspect-item:has(.rehearsal) .move-desc {
+  line-height: 1.45;
+}
+.playing .gallery #inspect-item .practice-lore {
+  border-top: 1px solid #95693566;
+  padding-top: 8px;
+  margin: 12px 0 4px;
+}
+@media (max-width: 700px) {
+  .touch-game #app .gallery .find-items {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr)
+      auto auto;
+    gap: 5px;
+  }
+  .touch-game #app .gallery .find-items :is(#lookup, select) {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 5px;
+    font-size: 12px;
+  }
+  .touch-game #app .gallery .find-items :is(label, #total) {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .gallery #inspect-item .practice-label span {
+    display: none;
+  }
+  #app .gallery #inspect-item .practice-controls output {
+    display: none;
+  }
+  #app .gallery #inspect-item .practice-controls {
+    grid-template-columns: auto auto minmax(30px, 1fr) auto;
+  }
+}
+.gallery .practice-wide .enlarge svg {
+  display: none;
+}
+.gallery .practice-wide .enlarge::after {
+  content: "×";
+  font: 24px/1 Georgia;
+}

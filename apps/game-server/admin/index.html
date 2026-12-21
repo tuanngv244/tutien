@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sổ quản thành · Cửu Khê Giới</title>
+    <link rel="stylesheet" href="/admin/console.css" />
+    <script src="/admin/console.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <form id="login" class="paper" hidden>
+        <small>CỬU KHÊ GIỚI　·　VỤ MẠCH</small>
+        <h1>Sổ quản thành</h1>
+        <label
+          >Tài khoản<input required name="username" autocomplete="username"
+        /></label>
+        <label
+          >Mật khẩu<input
+            required
+            name="password"
+            type="password"
+            autocomplete="current-password"
+        /></label>
+        <button>Đăng nhập</button>
+      </form>
+      <section id="desk" class="paper" hidden>
+        <header>
+          <div>
+            <small>CỬU KHÊ GIỚI　·　VỤ MẠCH</small>
+            <h1>Sổ quản thành</h1>
+          </div>
+          <button id="logout">Đăng xuất</button>
+        </header>
+        <div class="strip">
+          <b id="online"></b><span id="counts"></span><span id="build"></span>
+        </div>
+        <nav aria-label="Sổ quản lý">
+          <button data-tab="people" aria-pressed="true">Nhân vật</button
+          ><button data-tab="notices" aria-pressed="false">Cáo thị</button
+          ><button data-tab="fest" aria-pressed="false">Sự kiện</button
+          ><button data-tab="chat" aria-pressed="false">Truyền âm</button
+          ><button data-tab="events" aria-pressed="false">Nhật ký</button>
+        </nav>
+        <section id="people">
+          <div class="tools">
+            <input
+              type="search"
+              id="query"
+              aria-label="Tìm nhân vật"
+              placeholder="Tên, khu vực, tông môn hoặc mã nhân vật"
+            /><select id="filter" aria-label="Trạng thái">
+              <option value="">Tất cả</option>
+              <option value="online">Đang chơi</option>
+              <option value="muted">Bị khóa truyền âm</option></select
+            ><span id="total"></span>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nhân vật</th>
+                  <th>Cảnh giới</th>
+                  <th>Vị trí</th>
+                  <th>Sinh lực · Nội năng</th>
+                  <th>Truyền âm</th>
+                </tr>
+              </thead>
+              <tbody id="roster"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="notices" hidden>
+          <h2>Cáo thị đang treo</h2>
+          <p id="current"></p>
+          <form id="publish">
+            <label
+              >Nội dung mới<input
+                name="text"
+                maxlength="160"
+                required
+                placeholder="Viết một dòng, tối đa 160 ký tự"
+            /></label>
+            <p>
+              Người đang chơi nhận thông báo ngay. Người vào sau có thể xem lại
+              trên dòng chạy đầu màn hình và bảng tin (L).
+            </p>
+            <button>Đăng cáo thị</button>
+            <button type="button" id="clear" class="red">Gỡ cáo thị</button>
+          </form>
+        </section>
+        <section id="fest" hidden>
+          <h2>Mở hội phát quà</h2>
+          <p>
+            Sự kiện bắt đầu ngay khi xác nhận. Mỗi nhân vật tham gia nhận quà
+            một lần. Gỡ sự kiện sẽ dừng phát quà.
+          </p>
+          <form id="launch">
+            <label
+              >Tên sự kiện<input
+                name="title"
+                maxlength="48"
+                placeholder="Hội đèn Bến Lê"
+                required
+            /></label>
+            <label
+              >Lời mời<input
+                name="text"
+                maxlength="160"
+                required
+                placeholder="Viết lời mời gửi tới các lữ khách"
+            /></label>
+            <div class="prizes">
+              <label
+                >Phần thưởng<select name="target" id="gift"></select
+              ></label>
+              <label
+                >Số lượng<input
+                  type="number"
+                  name="quantity"
+                  min="1"
+                  max="99"
+                  value="1"
+                  required
+              /></label>
+              <label
+                >Thời hạn (giờ)<input
+                  type="number"
+                  name="hours"
+                  min="1"
+                  max="720"
+                  value="24"
+                  required
+              /></label>
+              <button>Phát hành</button>
+            </div>
+          </form>
+          <h2>Sổ phát thưởng</h2>
+          <div id="festivals"></div>
+        </section>
+        <section id="chat" hidden>
+          <h2>Kênh thế giới</h2>
+          <p>Hiển thị tối đa 80 tin công khai gần nhất.</p>
+          <div id="letters" class="scroll"></div>
+        </section>
+        <section id="events" hidden>
+          <h2>Nhật ký quản trị</h2>
+          <div id="history" class="scroll"></div>
+        </section>
+        <footer>
+          <span id="sync"></span><button id="reload">Cập nhật</button>
+        </footer>
+      </section>
+      <p id="status" role="status"></p>
+    </main>
+    <dialog id="confirm" class="paper">
+      <form method="dialog">
+        <h2 id="prompt"></h2>
+        <p id="detail"></p>
+        <button value="cancel">Hủy</button>
+        <button class="red" value="yes">Xác nhận</button>
+      </form>
+    </dialog>
+  </body>
+</html>

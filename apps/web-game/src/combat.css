@@ -1,0 +1,90 @@
+.painted,.hud .coin,.drawer .coin {
+  display:inline-block; width:46px; height:46px;
+  background: url("../../../art/generated/creek/icons.png") no-repeat 0 0/300% 300%;
+  vertical-align:middle;
+}
+.painted.icon1{background-position:50% 0}
+.painted.icon2{background-position:100% 0}
+.hud .coin,.drawer .coin{background-position:0 50%;width:29px;height:29px;border:none;box-shadow:none;border-radius:0}
+.coin:after,.coin:before{display:none}
+.painted.icon4{background-position:50% 50%}
+.painted.icon5{background-position:100% 50%}
+.painted.icon6{background-position:0 100%}
+.painted.icon7{background-position:50% 100%}
+.painted.icon8{background-position:100% 100%}
+.painted.talent-art{background-image:url("../../../art/generated/creek/talents.png");background-size:200% 200%}
+.talent1{background-position:100% 0}
+.talent2{background-position:0 100%}
+.talent3{background-position:100% 100%}
+.notebook-art{float:right;margin:0 0 10px 14px}
+.inventory-item .painted{width:58px;height:58px}
+.origin-skill{display:flex;align-items:center;gap:10px;margin-top:9px;color:#e9dfbe;font-size:13px}
+.origin-skill .painted{width:34px;height:34px;flex:none}
+.character-panel .character-glyph{border-radius:50%;background:#c4c6a5;border:2px solid #d6c095;outline:1px solid #ac9468;outline-offset:2px}
+.health-track{height:13px;position:relative;width:148px;background:#341e1a;box-shadow:0 0 0 1px #ddcea0a3;margin-top:8px}
+.health-track i{display:block;height:100%;background:linear-gradient(#d5734a,#a33828);transition:width .2s ease}
+.health-track small{position:absolute;inset:0;font-size:10px;text-align:center;line-height:13px;font-weight:600;color:#fff}
+.cart-task{width:100%;display:grid;gap:5px;text-align:left;border-top:1px solid #99895e70;margin-top:12px;padding-top:10px;color:#2e4136;background:none}
+.cart-task span{font:600 18px Georgia,serif}
+.cart-task b{font-size:13px;color:#86532d}
+.cart-task:hover b{text-decoration:underline}
+.in-duel :is(.utility-bar,.touch-stick,.right-rail,.location-title,.interaction-wrap,.ambient-note,.masthead){display:none}
+.enemy-status,.skills{
+ position:absolute;left:50%;transform:translateX(-50%);text-align:center;color:#fff2cd;
+ background:linear-gradient(90deg,transparent,#122822eb 13%,#172720f5 85%,transparent);
+ padding:13px 48px;
+}
+.enemy-status{top:20px;min-width:320px}
+.enemy-status strong{font:600 22px Georgia,serif;letter-spacing:.035em}
+.enemy-status .health-track{width:220px;margin:8px auto;height:7px}
+#rat-cue{display:block;font-size:14px;min-height:21px}
+#rat-cue.danger{color:#ffb88a;font-weight:600;animation:warning .45s ease-in-out infinite alternate}
+.skills{bottom:30px;display:flex;align-items:center;gap:10px;padding:12px 60px 36px}
+.skills .loan{display:grid;justify-items:center;width:85px;margin-right:4px;color:#f2d7ab;font-size:12px}
+#duel{position:absolute;inset:0}
+.skills button{display:grid;justify-items:center;gap:7px;min-width:78px;color:#fff2cd;white-space:nowrap;font:500 14px "Be Vietnam Pro",sans-serif;background:transparent;border:0;padding:0;cursor:pointer}
+.skills button:disabled{cursor:default;opacity:1}
+.skills button:focus-visible{outline:1px solid #ead49a;outline-offset:4px}
+.skills em{font-style:normal}
+.skills kbd{font:12px Georgia,serif;color:#e3ce99;border:1px solid #ccbd86a8;padding:2px 4px}
+.skill-art{display:grid;place-items:center;position:relative;width:62px;height:62px;background:radial-gradient(circle,#52634d,#17291d);border-radius:50%;border:1px solid #f7d599;box-shadow:0 0 0 3px #a99b6755;overflow:hidden}
+.skill-art b{position:absolute;inset:0;display:grid;place-items:center;font:600 17px Georgia,serif}
+.skill-art b:not(:empty){background:#0c1d1ba6}
+.skills button:disabled i{filter:saturate(.3);opacity:.6}
+.skills button:enabled:hover .skill-art,.skills button:focus-visible .skill-art{box-shadow:0 0 12px #fbd074}
+.skills button.used .skill-art{animation:trigger .5s ease-out}
+#skill-tip{position:absolute;bottom:7px;left:10%;right:10%;font-size:13px;color:#dfd5b8}
+@keyframes trigger{0%{transform:scale(.9)}35%{box-shadow:0 0 0 6px #f2da9d;transform:scale(1.08)}100%{box-shadow:0 0 0 13px transparent}}
+@keyframes warning{to{color:#fff5b7}}
+@media(max-width:950px),(max-height:575px){
+ .skills{bottom:5px;gap:5px;padding:8px 30px 28px}
+ .skill-art{width:49px;height:49px}
+ .skill-art i{width:39px;height:39px}
+ .skills button{font-size:13px;gap:2px;min-width:60px}
+ .skills .loan,.skills kbd{display:none}
+ #skill-tip{font-size:11px}
+ .enemy-status{top:6px;min-width:0;padding:6px 30px}
+ .enemy-status strong{font-size:17px}
+ .enemy-status .health-track{width:160px;margin:4px auto}
+ #rat-cue{font-size:12px;min-height:16px}
+ .health-track{width:98px}
+ .origin-skill{margin-top:3px;font-size:12px}
+ .origin-skill .painted{width:24px;height:24px}
+ .hud .cart-task{margin-top:5px;padding:5px 0;gap:3px}
+ .hud .cart-task small{display:none}
+ .hud .cart-task span{font-size:15px}
+}
+@media(max-width:600px){
+ .in-duel .character-glyph,.in-duel .character-panel strong,.in-duel .character-panel>div>span{display:none}
+ .in-duel .character-panel{top:72px;left:50%;transform:translateX(-50%)}
+ .skills{gap:1px;padding-inline:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ .skills button.used .skill-art,#rat-cue.danger{animation:none}
+ .health-track i{transition:none}
+}
+.origin-forms{display:flex;gap:16px;margin:7px 0 0;color:#ffe2a6;font:600 14px var(--brush)}
+.origin-forms span{display:flex;align-items:center;gap:5px}
+.origin-forms .specimen{display:block;width:30px;height:30px;border-radius:50%;border:1px solid #c9a761;background-color:#10251e}
+.origin-forms b{color:#ebbc6f;font-size:11px}
+@media(max-height:660px),(max-width:840px){.origin-forms{font-size:12px;gap:10px;margin-top:3px}.origin-forms .specimen{width:22px;height:22px}}

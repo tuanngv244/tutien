@@ -1,0 +1,725 @@
+/* Each plaque has transparent margins in the source atlas. Keep the brass
+   ends outside the text and use the same wood grain throughout the game. */
+#app {
+  --plates: url("../../../art/generated/atlas14/lacquer.png");
+  --folio: url("../../../art/generated/atlas14/folio.png");
+  --jade-plate: 2.4% 18%;
+  --red-plate: 97.6% 18%;
+  --ink-plate: 2.4% 40%;
+  --wood-plate: 97.6% 61.6%;
+}
+.playing #drawer.drawer,
+.playing #dialogue.dialogue-panel {
+  background: #f8ebcf var(--folio) center/100% 100% no-repeat;
+  border: 1px solid #362312;
+  border-radius: 0;
+  box-shadow:
+    0 0 0 1px #b49761,
+    0 10px 35px #070f10b0;
+  color: #382815;
+}
+.playing #drawer::backdrop {
+  background: #09161487;
+}
+#app #drawer header {
+  background: none;
+  border: 0;
+  padding: 0 48px 9px 0;
+  margin: 0 0 8px;
+  position: relative;
+}
+#drawer header:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(
+      90deg,
+      transparent,
+      #996634 16%,
+      #98683680 71%,
+      transparent
+    )
+    center/100% 1px no-repeat;
+}
+#drawer header > div {
+  padding-left: clamp(16px, 8%, 76px);
+}
+#drawer #drawer-kicker {
+  color: #8a341e;
+  letter-spacing: 0.16em;
+}
+#app #drawer-title {
+  margin: 2px 0 0;
+  color: #223c31;
+  line-height: 1.2;
+  text-shadow: 0 1px #fff9d6;
+}
+#app #drawer .dialog-close,
+#app #dialogue .dialog-close {
+  inset: 2px 10px auto auto;
+  width: 40px;
+  height: 40px;
+  border: 3px double #e0bd78;
+  outline: 1px solid #55311d;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 2px #461d12,
+    inset 0 0 9px #350e09,
+    0 2px 4px #33150988;
+  background: radial-gradient(ellipse at 39% 10%, #b14e31, #742013 68%);
+}
+#app #dialogue .dialog-close {
+  top: 17px;
+  right: 20px;
+}
+#app #drawer .dialog-close:hover,
+#app #dialogue .dialog-close:hover {
+  filter: brightness(1.25);
+}
+#app #drawer :is(.folio-tabs, .trade-tabs, .map-tabs, #town > .ledger > nav) {
+  background: none;
+  border: none;
+  box-shadow: none;
+  gap: 3px;
+}
+#app
+  #drawer
+  :is(.folio-tabs, .trade-tabs, .map-tabs, #town > .ledger > nav)
+  button,
+#app
+  #drawer
+  :is(
+    .equip,
+    .deal,
+    .route-actions,
+    #inscribe,
+    #town article,
+    #town form,
+    #town .line
+  )
+  button,
+#app #drawer button.primary-button,
+#app #dialogue-actions button,
+#app #hud .letters-hud button {
+  background: var(--plates) var(--plate, var(--jade-plate)) / 208% 752%
+    no-repeat;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 9px 18px;
+  min-height: 38px;
+  color: #fff0bf;
+  text-shadow:
+    0 1px 3px #160e03,
+    0 0 4px #231508;
+  font: 600 15px/1.25 var(--brush);
+  filter: drop-shadow(0 2px 1px #45250c55);
+}
+#app
+  #drawer
+  :is(.folio-tabs, .trade-tabs, .map-tabs, #town > .ledger > nav)
+  button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 9px;
+  font-size: 16px;
+}
+#app
+  #drawer
+  :is(.folio-tabs, .trade-tabs, .map-tabs, #town > .ledger > nav)
+  button[aria-pressed="true"],
+#app #town form button,
+#app #hud #hall-door,
+#app #hud #trial-alert,
+#drawer [data-pick="learn"] {
+  --plate: var(--red-plate);
+}
+#app #drawer :is(.equip, .deal, #town article) button:disabled,
+#app #drawer button.primary-button:disabled {
+  --plate: var(--wood-plate);
+  opacity: 0.76;
+  filter: grayscale(0.52);
+  cursor: not-allowed;
+}
+#app
+  #drawer
+  :is(nav, .equip, #town article, .line, .deal, .route-actions)
+  button:enabled:hover,
+#app #drawer button.primary-button:enabled:hover,
+#app #hud .letters-hud button:hover {
+  filter: brightness(1.22) drop-shadow(0 2px 2px #58241066);
+}
+#app #drawer button:focus-visible,
+#app .dialog-close:focus-visible {
+  outline: 2px solid #d49339;
+  outline-offset: 1px;
+}
+#app
+  #drawer
+  :is(input:not([type="checkbox"], [type="range"]), select, textarea) {
+  border: 1px solid #966935aa;
+  border-bottom-color: #794722;
+  border-radius: 0;
+  background-color: #f0dfb991;
+  box-shadow:
+    inset 0 2px 5px #63350d21,
+    0 1px #fff6d6;
+  color: #3c2d18;
+}
+#drawer :is(input, textarea)::placeholder {
+  color: #796047;
+}
+#app #drawer :is(input, select, textarea):focus-visible {
+  outline: 2px solid #985029;
+  outline-offset: 1px;
+}
+#drawer .find-items {
+  margin: 12px 0;
+  gap: 10px;
+}
+#drawer .find-items #lookup {
+  flex: 1 1 150px;
+  max-width: 280px;
+}
+@media (min-width: 701px) {
+  #drawer .find-items select {
+    max-width: 29%;
+  }
+}
+#drawer #owned {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  margin: 0 4px;
+  background: #f5e0b6;
+  border: 1px solid #704425;
+  box-shadow:
+    inset 0 0 0 2px #f5e0b6,
+    inset 0 0 0 3px #ab845a;
+  transform: rotate(45deg);
+}
+#drawer #owned:checked {
+  background: #922f1c;
+}
+#drawer,
+#drawer
+  :is(.ledger, .letters, #tiles, #inspect-item, .stock, .stops, .formulas) {
+  scrollbar-width: thin;
+  scrollbar-color: #ae8344 #48301529;
+  overscroll-behavior: contain;
+}
+#drawer .exhibit {
+  gap: 15px;
+}
+#drawer .exhibit > div:first-child,
+#drawer .identity,
+#drawer #town .letters {
+  background:
+    linear-gradient(115deg, #0f2522f7, #172e29e8),
+    var(--valley) center bottom/cover;
+  border: 3px double #c29b5b;
+  outline: 1px solid #463111;
+  box-shadow:
+    inset 0 1px 17px #050f0caa,
+    0 3px 6px #51270440;
+}
+#drawer #tiles,
+#drawer #town .letters {
+  scrollbar-color: #bd955c #081812;
+}
+#drawer #tiles .specimen {
+  outline: 1px solid var(--edge);
+  outline-offset: 2px;
+  background-color: #101c1a;
+  box-shadow:
+    inset 0 0 14px #0206039c,
+    0 0 0 1px #99734388;
+}
+#drawer #tiles button {
+  padding-top: 5px;
+  font-size: 14px;
+}
+#drawer #tiles button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #50211485, #89351e);
+  border-color: #e7c27b;
+  box-shadow: inset 0 0 0 2px #472111;
+  color: #ffdf91;
+}
+#drawer #tiles button[aria-pressed="true"] .specimen {
+  outline-color: #ffe191;
+}
+#drawer #inspect-item {
+  background: linear-gradient(180deg, #f8ecce40, #f8ecceb0);
+  border: none;
+  border-left: 3px double #895d2b70;
+  padding: 0 3px 4px 14px;
+}
+#drawer #inspect-item .stage {
+  border: 3px double #cea76a;
+  box-shadow: 0 0 0 1px #321f11;
+}
+#drawer #inspect-item h3 {
+  color: #76301b;
+}
+#drawer #inspect-item .equip {
+  margin: 5px 0;
+  gap: 4px;
+}
+#drawer #inspect-item .equip button {
+  min-width: 106px;
+}
+#drawer #inspect-item .bonus-line {
+  border-block: 1px solid #ab804a66;
+  padding: 5px 0;
+}
+#drawer #town .correspondence nav button {
+  background: none;
+  border-bottom: 1px solid #94663570;
+  color: #634323;
+}
+#drawer #town .correspondence nav button[aria-pressed="true"] {
+  color: #912914;
+  background: linear-gradient(0deg, #ac452019, transparent);
+  border-bottom: 2px solid #9e3d20;
+}
+#drawer #town .correspondence nav button[aria-pressed="true"]:before {
+  content: "◆";
+  font-size: 10px;
+  vertical-align: 2px;
+  margin-right: 6px;
+}
+#drawer #town .letters {
+  background:
+    linear-gradient(#0a2422f5, #0c2926c9),
+    var(--valley) center 65% / cover;
+}
+#drawer #town .letters .silent {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  color: #e1cb9d;
+  border: 0;
+  font: italic 18px var(--brush);
+}
+#drawer #town .letters time {
+  float: right;
+  margin: 0 0 0 12px;
+}
+#drawer #town article:nth-of-type(even),
+#drawer .deal:nth-child(even) {
+  background: linear-gradient(90deg, transparent, #a1763420, transparent);
+}
+#drawer #town .stops button {
+  background-image:
+    linear-gradient(100deg, #071c1afd, #0c241bc4 53%, #0e251951),
+    var(--district);
+  background-position: center, var(--site);
+  background-size:
+    cover,
+    190% auto;
+}
+#app #hud .letters-hud button {
+  padding: 5px 14px;
+  min-height: 35px;
+}
+#app #hud .letters-hud button[hidden] {
+  display: none;
+}
+#hud .character-panel:before {
+  inset: -6px -17px -5px 0;
+  background: var(--plates) var(--jade-plate) / 208% 752% no-repeat;
+  box-shadow: none;
+  clip-path: none;
+  border: 0;
+}
+#hud .character-panel:after {
+  display: none;
+}
+#hud .character-panel .character-glyph {
+  border: 4px double #ebc17d;
+  outline: 2px solid #483520;
+  box-shadow:
+    0 0 0 5px #b69354,
+    0 3px 8px 4px #121506aa;
+}
+#hud .skills:before {
+  background:
+    linear-gradient(0deg, #100f0bea, #18312bea 60%, #2c2b19cf),
+    var(--valley) center/cover;
+  border-block: 3px double #c7a565;
+}
+#hud .skills .skill-art {
+  box-shadow:
+    0 0 0 1px #312517,
+    0 0 0 2px #ac874e,
+    inset 0 0 7px #0009,
+    0 3px 5px #090803;
+}
+#hud .skills button kbd {
+  background: #251f14;
+  color: #ffe4a4;
+  border-color: #b98d4e;
+}
+@media (max-height: 550px), (max-width: 750px) {
+  #drawer header > div {
+    padding-left: clamp(20px, 6vw, 62px);
+  }
+  #app #drawer header {
+    padding-bottom: 4px;
+    margin: 0 0 4px;
+  }
+  #app #drawer-title {
+    font-size: 20px;
+  }
+  #app #drawer .dialog-close {
+    height: 34px;
+    width: 34px;
+    min-height: 34px;
+    top: -3px;
+    right: 8px;
+  }
+  #app
+    #drawer
+    :is(.folio-tabs, .trade-tabs, .map-tabs, #town > .ledger > nav)
+    button {
+    padding: 7px 4px;
+    min-height: 32px;
+    font-size: 14px;
+  }
+  #drawer .find-items {
+    gap: 6px;
+    margin: 6px 0;
+  }
+  #drawer .exhibit {
+    gap: 8px;
+  }
+  #drawer #inspect-item {
+    padding-left: 7px;
+  }
+  #app #drawer #town form button,
+  #app #drawer .equip button {
+    padding: 6px 13px;
+    min-height: 32px;
+    font-size: 14px;
+  }
+  #app #hud .letters-hud button {
+    font-size: 13px;
+    padding: 3px 12px;
+    min-height: 30px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #drawer :is(.equip, nav, .line) button:enabled:active {
+    translate: 0 1px;
+  }
+  #drawer #inspect-item .stage {
+    animation: unfold-ink 0.18s ease-out;
+  }
+  @keyframes unfold-ink {
+    from {
+      opacity: 0.6;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+#app #drawer.routes .road-caption,
+#drawer #town article,
+#drawer .practice-lore {
+  text-shadow:
+    0 1px 2px #fff2d6,
+    0 0 4px #fff2d6;
+}
+#app #drawer.routes {
+  padding-bottom: clamp(22px, 4vh, 36px);
+}
+#drawer .stage.fitting #compare-robe {
+  background: var(--plates) var(--ink-plate) / 208% 752% no-repeat;
+  border: none;
+  padding: 9px 19px;
+}
+#drawer #town .ledger {
+  background: linear-gradient(transparent 62%, #f9ecd17a);
+}
+#hud .interaction-wrap #interact {
+  background: var(--plates) var(--jade-plate) / 208% 752% no-repeat;
+  border: none;
+  box-shadow: none;
+  padding-inline: 25px;
+}
+.touch-game #hud .minimap {
+  padding: 3px 3px 16px;
+}
+.touch-game #hud .minimap svg {
+  position: absolute;
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 19px);
+}
+.touch-game #hud .minimap #minimap-label {
+  bottom: 2px;
+}
+.touch-game #hud .letters-hud {
+  gap: 2px;
+}
+@media (min-width: 1051px) and (min-height: 551px) {
+  .playing:not(.touch-game) #hud .skills button em {
+    font-size: 11px;
+    line-height: 1.1;
+    max-width: 100%;
+    white-space: normal;
+    text-wrap: balance;
+    min-height: 25px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .playing:not(.touch-game) #hud .skills {
+    padding-bottom: 2px;
+  }
+  .playing:not(.touch-game) #hud .skills button {
+    gap: 6px;
+    align-self: start;
+  }
+  #hud .skills:before {
+    inset: 16px -9px 0;
+  }
+}
+@media (min-width: 950px) and (min-height: 630px) {
+  #drawer.gallery:has(.exhibit) #tiles {
+    height: clamp(300px, calc(92dvh - 255px), 560px);
+  }
+  #drawer.gallery #inspect-item {
+    max-height: clamp(330px, calc(92dvh - 225px), 590px);
+    overflow: auto;
+  }
+  #drawer.gallery .stage.fitting {
+    height: clamp(190px, calc(92dvh - 455px), 358px);
+  }
+}
+#app #drawer .laboratory [data-district],
+#app #drawer :is(.visit, #consign) button,
+#app #drawer #reload-market {
+  border: 0;
+  background: var(--plates) var(--jade-plate) / 208% 752% no-repeat;
+  box-shadow: none;
+  padding: 10px 18px;
+  color: #ffeec3;
+  text-shadow: 0 1px 3px #1e1208;
+  font: 600 15px/1.2 var(--brush);
+}
+#app #drawer .laboratory [data-district]:disabled {
+  background-position: var(--red-plate);
+  opacity: 1;
+}
+#app #drawer .laboratory [data-district]:hover {
+  outline: none;
+  filter: brightness(1.2);
+}
+#drawer .stock li:nth-child(even),
+#drawer .inventory-item:nth-child(even) {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ae864b1c 20%,
+    #ae864b1c 80%,
+    transparent
+  );
+}
+@media (max-height: 500px) {
+  #app #drawer .laboratory [data-district] {
+    padding: 7px 13px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .touch-game #app #drawer.gallery .find-items :is(select, #lookup) {
+    width: 100%;
+    max-width: none;
+  }
+  .touch-game #app #drawer .find-items label {
+    gap: 3px;
+  }
+  .touch-game #app #drawer .find-items #owned {
+    width: 14px;
+    height: 14px;
+  }
+  .touch-game #app #drawer.gallery .exhibit > div:first-child {
+    padding: 6px;
+  }
+  .touch-game #app #drawer.gallery #tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .touch-game #app #drawer.gallery .exhibit #tiles,
+  .touch-game #app #drawer.gallery .exhibit #inspect-item {
+    height: calc(100dvh - 175px);
+    min-height: 132px;
+  }
+}
+/* Truyền âm */
+#drawer #town .composer {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+  margin-top: 8px;
+}
+#drawer #town .composer form {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+#town .chat-stamp,
+#drawer #town .correspondence nav button:before {
+  display: inline-block;
+  width: 38px;
+  aspect-ratio: 1;
+  vertical-align: middle;
+  overflow: hidden;
+  font-size: 0;
+  background: url("../../../art/generated/realm17/reactions.webp") no-repeat;
+  background-size: 400% 400%;
+}
+#drawer #town .correspondence nav button:before {
+  content: "";
+  width: 24px;
+  vertical-align: middle;
+  margin-right: 7px;
+  background-position: 0 100%;
+}
+#drawer #town .correspondence nav [data-id="sect"]:before {
+  background-position: 66.6667% 100%;
+}
+#drawer #town .correspondence nav [data-id="friend"]:before {
+  background-position: 33.3333% 33.3333%;
+}
+#drawer #town .correspondence nav [data-id="stranger"]:before {
+  background-position: 100% 33.3333%;
+}
+#drawer #town #smiles,
+#drawer #town #stamps button {
+  display: grid;
+  place-content: center;
+  min-width: 0;
+  padding: 2px 5px;
+  background: #1b3731;
+  border: 1px solid #99733a;
+  box-shadow: inset 0 0 0 2px #112522;
+}
+#drawer #town #smiles .chat-stamp {
+  width: 32px;
+}
+#drawer #town #stamps:not([hidden]) {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(100% + 6px);
+  left: 1px;
+  display: grid;
+  grid-template-columns: repeat(8, auto);
+  max-width: 100%;
+  background: linear-gradient(#16352f, #0b211f);
+  gap: 3px;
+  padding: 7px;
+  border: 4px double #c79f58;
+  box-shadow: 0 4px 10px #0007;
+}
+#drawer #town #stamps button {
+  padding: 4px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+#drawer #town #stamps button:is(:hover, :focus-visible),
+#drawer #town #smiles[aria-expanded="true"] {
+  background: #74331f;
+  border-color: #e4b657;
+}
+#drawer #town .letters .letter-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 0;
+  line-height: 1.45;
+}
+#town .letter-row canvas {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(#f1d6a5, #8e7144);
+  border: 3px double #e3b775;
+}
+#town .letter-row > span {
+  flex: 1;
+  min-width: 0;
+}
+#town .letter-row .letter-body {
+  display: block;
+  margin-top: 3px;
+}
+#town .letter-row .chat-stamp {
+  margin: 1px 3px;
+}
+#town .letter-row.mine canvas {
+  border-color: #89c7b1;
+}
+#drawer #town .letters .silent {
+  text-align: center;
+  justify-items: center;
+  gap: 6px;
+}
+#drawer #town .letters .silent:before {
+  content: "";
+  width: 62px;
+  aspect-ratio: 1;
+  background: url("../../../art/generated/realm17/reactions.webp") 0 100%/400%
+    400%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.no-effects) #app:not(.no-effects) #town #stamps .chat-stamp {
+    transition: transform 0.15s;
+  }
+  html:not(.no-effects)
+    #app:not(.no-effects)
+    #town
+    #stamps
+    button:hover
+    .chat-stamp {
+    transform: translateY(-2px) scale(1.12);
+  }
+}
+@media (max-height: 500px), (max-width: 680px) {
+  #drawer #town .composer {
+    margin-top: 4px;
+  }
+  #drawer #town #smiles .chat-stamp {
+    width: 27px;
+  }
+  #drawer #town #stamps button {
+    padding: 1px;
+  }
+  #drawer #town #stamps .chat-stamp {
+    width: min(36px, 8vw);
+  }
+  #drawer #town .correspondence nav button:before {
+    width: 19px;
+    margin-right: 3px;
+  }
+  #drawer #town .letters .silent {
+    font-size: 14px;
+    gap: 2px;
+  }
+  #drawer #town .letters .silent:before {
+    width: 32px;
+  }
+  #drawer #town .letters .letter-row {
+    padding: 5px 0;
+    font-size: 13px;
+  }
+  #town .letter-row canvas {
+    width: 34px;
+    height: 34px;
+  }
+}

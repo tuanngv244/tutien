@@ -1,0 +1,273 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color: #2c352a;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  background: #102420;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    linear-gradient(90deg, #061510e3, #09241fad),
+    url(/admin/town) center/cover fixed;
+  display: grid;
+  align-items: center;
+  padding: 24px;
+}
+main {
+  width: min(1150px, 100%);
+  min-width: 0;
+  margin: auto;
+}
+.paper {
+  background: #f7eacf url(/admin/paper) center/100% 100% no-repeat;
+  border: 1px solid #392410;
+  box-shadow:
+    0 0 0 1px #c19351,
+    0 16px 46px #0b110ec4;
+  padding: clamp(28px, 4.8vw, 65px);
+  color: inherit;
+}
+#login,
+dialog {
+  max-width: min(445px, 100%);
+  margin: auto;
+  text-align: center;
+  padding: 48px;
+}
+#login button {
+  width: 100%;
+  margin-top: 20px;
+}
+dialog::backdrop {
+  background: #071913af;
+}
+dialog p,
+.scroll p,
+#current {
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+button,
+th,
+#online {
+  font:
+    700 18px/1.25 Georgia,
+    serif;
+}
+h1 {
+  font-size: clamp(26px, 3vw, 37px);
+  margin: 4px 0 12px;
+  color: #163d32;
+}
+small {
+  color: #933715;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  font-size: 11px;
+}
+label {
+  display: block;
+  text-align: left;
+  font-weight: 600;
+  color: #583419;
+  margin: 14px 0;
+}
+input,
+select {
+  min-width: 0;
+  border: 1px solid #a67e48;
+  border-bottom: 2px solid #916238;
+  background: #fff5d788;
+  box-shadow: inset 1px 2px 7px #43230b15;
+  padding: 10px;
+  color: #402d16;
+  font: inherit;
+}
+label input {
+  width: 100%;
+  margin-top: 5px;
+}
+button {
+  cursor: pointer;
+  padding: 9px 15px;
+  color: #fff0bf;
+  background: linear-gradient(#315247, #112d27);
+  border: 3px double #bc995f;
+  font-size: 16px;
+}
+button:enabled:hover {
+  filter: brightness(1.25);
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+button[aria-pressed="true"],
+.red {
+  background: linear-gradient(#994025, #621b13);
+  color: #fff1c7;
+}
+:focus-visible {
+  outline: 2px solid #b96922;
+  outline-offset: 2px;
+}
+header,
+footer,
+.strip,
+nav,
+.tools,
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header {
+  padding-left: 5%;
+}
+.strip {
+  padding: 12px 0;
+  border-block: 3px double #a9804c93;
+  color: #563a21;
+  font-size: 14px;
+}
+#online {
+  color: #1a6246;
+}
+nav {
+  gap: 2px;
+  margin: 18px 0;
+}
+nav button {
+  flex: 1;
+  white-space: nowrap;
+}
+.tools input {
+  flex: 1 1 270px;
+}
+.scroll {
+  max-height: 48vh;
+  min-height: 24vh;
+  overflow: auto;
+  margin-top: 14px;
+  background: #fff1d3a6;
+  scrollbar-color: #98733e transparent;
+  scrollbar-width: thin;
+}
+table {
+  border-spacing: 0;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+th {
+  position: sticky;
+  top: 0;
+  background: #1c382f;
+  color: #ffe5af;
+  font-size: 15px;
+  z-index: 1;
+}
+td,
+th,
+.line {
+  padding: 10px 12px;
+  border-bottom: 1px solid #98733e55;
+}
+td span,
+time {
+  display: block;
+  color: #675038;
+  font-size: 12px;
+}
+td button,
+.line button,
+footer button {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+tr:nth-child(even),
+.line:nth-child(even) {
+  background: #9765340d;
+}
+tr:hover {
+  background: #ecd5ac91;
+}
+.line p {
+  flex: 1;
+  min-width: 160px;
+  margin: 0;
+}
+.live {
+  color: #126047;
+}
+footer {
+  margin-top: 14px;
+  font-size: 13px;
+}
+#status:not(:empty) {
+  background: #14261ee6;
+  border-left: 2px solid #e5bd75;
+  color: #fff1c6;
+  padding: 10px 16px;
+  max-width: 600px;
+  margin: 12px auto;
+}
+@media (max-width: 650px) {
+  body {
+    padding: 8px;
+  }
+  .paper {
+    padding: 24px 18px;
+  }
+  header {
+    padding-left: 8px;
+  }
+  nav button {
+    flex-basis: 45%;
+  }
+  #login,
+  dialog {
+    padding: 36px;
+  }
+  td {
+    font-size: 13px;
+  }
+}
+
+.prizes {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.prizes label {
+  flex: 1;
+  min-width: 120px;
+}
+#launch :is(input, select) {
+  display: block;
+  margin-top: 4px;
+  width: 100%;
+}
+#launch {
+  border-block: 3px double #a67e48;
+  padding: 0 12px 8px;
+  background: #fff0cb88;
+}
+#festivals .line p {
+  overflow-wrap: anywhere;
+}
+nav {
+  flex-wrap: wrap;
+}

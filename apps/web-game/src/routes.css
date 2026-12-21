@@ -1,0 +1,354 @@
+.outside :is(#minimap-east, #cart-pin, #search-zone, #vendor-pin, #home-pin),
+.in-duel #transit {
+  display: none;
+}
+.ware6,
+#transit i {
+  background-image: url("../../../art/generated/regions/travel.png");
+  background-size: 300% 200%;
+  background-position: 50% 100%;
+}
+#transit,
+#field-aim {
+  position: absolute;
+  right: 23px;
+  top: 183px;
+  background: #172922ed;
+  border: 1px solid var(--brass);
+  color: #ffebbd;
+  box-shadow: var(--rim);
+  padding: 0 14px 0 7px;
+  font: 600 16px var(--brush);
+  text-shadow: 0 1px 2px black;
+}
+#transit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: auto;
+}
+#transit i {
+  width: 38px;
+  height: 38px;
+  background-position: 0 0;
+}
+#transit:hover {
+  background: #354938;
+}
+#field-aim {
+  top: 92px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  background: #4d2018e0;
+  pointer-events: none;
+}
+#field-aim[data-ready="false"] {
+  background: #1f2928ef;
+  color: #e0d9c2;
+}
+.outside #toast {
+  top: auto;
+  bottom: 123px;
+  left: 18px;
+  transform: none;
+  max-width: min(30vw, 360px);
+  padding: 8px 14px;
+  background: #14231dec;
+  color: #ffedc9;
+  border-left: 2px solid var(--brass);
+  font-size: 13px;
+  text-align: left;
+  line-height: 1.55;
+  animation: none;
+}
+.road-map .road-mark.station {
+  transform: translate(-50%, -110%);
+}
+#open-orders,
+.quest-panel .trail {
+  display: block;
+  text-align: left;
+  pointer-events: auto;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.quest-panel .trail {
+  color: #92e3c7;
+  font-size: 13px;
+  padding: 4px 0;
+}
+.quest-panel .trail.boss {
+  color: #ffc790;
+  border-top: 1px solid #c8a15865;
+  margin-top: 4px;
+  padding-top: 7px;
+}
+.quest-panel .trail:enabled:hover {
+  color: white;
+  text-decoration: underline;
+}
+.playing .drawer.routes {
+  width: min(900px, 95vw);
+  padding: 18px 26px;
+  max-height: 94dvh;
+  overflow: auto;
+}
+.route-layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, min(70%, 79vh));
+  gap: 12px;
+}
+.route-layout nav {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 5px;
+}
+.route-layout nav button {
+  background:
+    linear-gradient(90deg, #0d1e19e8, #1921193d),
+    var(--view) center/cover;
+  color: #ffefc8;
+  text-shadow: 0 1px 4px #000;
+  font: 600 17px var(--brush);
+  text-align: left;
+  padding: 5px 10px;
+  border: 1px solid #694620;
+}
+.route-layout nav button:is(:hover, [aria-pressed="true"]) {
+  box-shadow: inset 0 0 0 2px #ffd184;
+  color: #ffe6a2;
+}
+.road-map {
+  position: relative;
+  border: 2px solid #7b5e30;
+  background: #233728;
+  isolation: isolate;
+}
+.road-map img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  display: block;
+  filter: brightness(0.85);
+}
+.road-mark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 12px;
+  pointer-events: none;
+  text-shadow: 0 1px 2px black;
+  color: white;
+  border: 1px solid #ffc477;
+  box-shadow: 0 1px 4px #140b04;
+}
+.road-mark.station,
+.road-mark.den,
+.road-mark.convoy {
+  padding: 3px 6px;
+  background: #113d36ef;
+}
+.road-mark.station {
+  pointer-events: auto;
+  z-index: 1;
+}
+.road-mark.station:hover {
+  background: #29655a;
+}
+.road-mark.den {
+  background: #75281be8;
+  transform: translate(-50%, -115%);
+}
+.road-mark.convoy {
+  background: #9b5517;
+  transform: translate(-50%, 60%);
+}
+.road-mark:is(.beast, .mine, .other) {
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+  background: #c93922;
+}
+.road-mark.mine {
+  background: #ffdc51;
+  height: 12px;
+  width: 12px;
+  border: 2px solid #432414;
+  z-index: 2;
+}
+.road-mark.other {
+  background: #ce96f5;
+}
+.playing .drawer.routes p {
+  margin: 6px 0;
+}
+.playing .drawer.routes .danger-note {
+  color: var(--seal);
+  font-weight: 600;
+}
+.route-actions,
+.orders {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid #ac945b92;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.routes :is(.route-actions, .orders) button {
+  color: #ffedc3;
+  background: #1e4036;
+  border: 2px ridge #bf9756;
+  font-size: 13px;
+  padding: 7px 12px;
+}
+.routes .orders button {
+  background: #60361f;
+}
+.routes :is(.route-actions, .orders) button:enabled:hover {
+  background: #854123;
+}
+.routes button:disabled {
+  opacity: 0.6;
+}
+@media (max-height: 560px), (max-width: 790px) {
+  #transit {
+    right: 12px;
+    top: 133px;
+    font-size: 13px;
+  }
+  #transit i {
+    width: 27px;
+    height: 27px;
+  }
+  #field-aim {
+    top: 49px;
+    font-size: 12px;
+  }
+  .outside #toast {
+    bottom: auto;
+    top: 7px;
+    left: 50%;
+    max-width: 46vw;
+    transform: translateX(-50%);
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  .playing .drawer.routes {
+    padding: 12px 16px;
+  }
+  .route-layout {
+    grid-template-columns: 1fr 69%;
+  }
+  .route-layout nav button {
+    font-size: 14px;
+  }
+  .road-mark.station,
+  .road-mark.den,
+  .road-mark.convoy {
+    font-size: 10px;
+    padding: 2px;
+  }
+  .outside .hud .quest-panel {
+    max-height: 42vh;
+    overflow: auto;
+    pointer-events: auto;
+  }
+}
+.road-map[data-area="thamlang"] .station {
+  font-size: 11px;
+  padding: 3px 4px;
+}
+.road-map[data-area="thamlang"]
+  :is(
+    [data-station="0"],
+    [data-station="1"],
+    [data-station="2"],
+    [data-station="3"]
+  ) {
+  transform: translate(-50%, 25%);
+}
+@media (max-height: 550px), (max-width: 750px) {
+  .road-map[data-area="thamlang"] .station {
+    font-size: 10px;
+    max-width: 58px;
+    white-space: normal;
+    line-height: 1.12;
+    min-height: 0 !important;
+  }
+  .road-map[data-area="thamlang"] [data-station="5"] {
+    transform: translate(-55%, -110%);
+  }
+}
+
+/* Size the pin layer to the painting, even when the station list is taller. */
+.road-map {
+  align-self: center;
+  container-type: inline-size;
+}
+.road-map .den {
+  transform: translate(-50%, calc(-100% - 8px));
+}
+.road-map .den:after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: calc(50% - 4px);
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #b12f19;
+  border: 1px solid #f6cb76;
+}
+.road-map[data-area="dunes"] .den {
+  transform: translate(-50%, calc(-100% - 14px));
+}
+.road-map[data-area="dunes"] [data-station="1"] {
+  transform: translate(-50%, -28%);
+}
+@container (max-width:610px) {
+  #app
+    #drawer
+    .road-map:not(
+      [data-area="thamlang"],
+      [data-area="sanmon"],
+      [data-area="dongphu"]
+    )
+    .station {
+    max-width: 18cqw;
+    white-space: normal;
+    font-size: clamp(10px, 2.2cqw, 12px);
+    padding: 3px 5px;
+    line-height: 1.15;
+    min-height: 30px;
+  }
+  #drawer .road-map[data-area="cascade"] [data-station="2"] {
+    transform: translate(-67%, -72%);
+  }
+  #drawer .road-map[data-area="cascade"] [data-station="1"] {
+    transform: translate(-34%, -27%);
+  }
+  #drawer .road-map[data-area="seal"] [data-station="1"],
+  #drawer .road-map[data-area="outskirts"] [data-station="1"] {
+    transform: translate(-52%, -28%);
+  }
+}
+@media (max-width: 740px) and (orientation: landscape) {
+  .touch-game #app #drawer .route-layout {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .touch-game #app #drawer .route-layout nav {
+    grid-template: repeat(2, 1fr) / repeat(3, 1fr);
+    gap: 3px;
+  }
+  .touch-game #app #drawer .route-layout nav button {
+    font-size: 12px;
+    padding: 2px 5px;
+    text-align: center;
+    min-height: 33px;
+  }
+}

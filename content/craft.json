@@ -1,0 +1,147 @@
+{
+  "materials": [
+    {
+      "id": "ore_iron",
+      "name": "Huyền thiết",
+      "description": "Thép đen từ Lò Cũ. Rèn thân binh khí.",
+      "price": 2,
+      "icon": 400
+    },
+    {
+      "id": "ore_jade",
+      "name": "Bích đồng",
+      "description": "Đồng xanh giữ linh văn trên mặt bảo vật.",
+      "price": 3,
+      "icon": 401
+    },
+    {
+      "id": "ore_sand",
+      "name": "Chu sa",
+      "description": "Cát đỏ dùng khép mạch lò.",
+      "price": 5,
+      "icon": 402
+    },
+    {
+      "id": "ore_scale",
+      "name": "Nghịch lân",
+      "description": "Hạ đại yêu ở Liên Thác hoặc Hang Động. Có thể nhận khi hoàn tất lệnh săn.",
+      "price": 0,
+      "icon": 403
+    },
+    {
+      "id": "ore_meteor",
+      "name": "Thiên ngoại vẫn thiết",
+      "description": "Hạ đại yêu ở sa mạc hoặc ngoại ô. Thiết tâm chỉ nguội một lần mỗi ngày.",
+      "price": 0,
+      "icon": 404
+    },
+    {
+      "id": "ore_thunder",
+      "name": "Tủy lôi tinh",
+      "description": "Hạ đại yêu tại vùng cấm. Chỉ người kết liễu lấy được một viên.",
+      "price": 0,
+      "icon": 405
+    }
+  ],
+  "recipes": [
+    {
+      "id": "relic42",
+      "story": "Làm nguội lưỡi thép giữa hai phiến đá phủ sương.",
+      "cost": {
+        "ore_iron": 4,
+        "ore_jade": 1
+      }
+    },
+    {
+      "id": "relic31",
+      "story": "Đèn cũ bên cổng trường vẫn đợi một người đi hái trúc.",
+      "cost": {
+        "ore_iron": 1,
+        "ore_jade": 3,
+        "ore_sand": 1
+      }
+    },
+    {
+      "id": "relic58",
+      "story": "Thợ lò khắc hình ngọn lửa đã thiêu rụi nửa bến vào sống kiếm.",
+      "cost": {
+        "ore_iron": 6,
+        "ore_jade": 2,
+        "ore_sand": 2
+      }
+    },
+    {
+      "id": "relic54",
+      "story": "Giữ than hồng qua đêm, đừng để vỏ trứng nghe tiếng búa.",
+      "cost": {
+        "ore_iron": 2,
+        "ore_jade": 5,
+        "ore_sand": 3
+      }
+    },
+    {
+      "id": "relic61",
+      "story": "Mũi kích đen còn vết dây cờ trong trận giữ kho lương.",
+      "cost": {
+        "ore_iron": 7,
+        "ore_jade": 3,
+        "ore_sand": 2
+      }
+    },
+    {
+      "id": "relic66",
+      "story": "Rút một ngăn lấy thuốc, khép một ngăn giữ mùi mưa.",
+      "cost": {
+        "ore_iron": 3,
+        "ore_jade": 6,
+        "ore_sand": 3
+      }
+    },
+    {
+      "id": "relic90",
+      "story": "Chẻ vẫn thiết thành mắt xích. Sấm trong đá đánh thức lời thề bỏ dở.",
+      "cost": {
+        "ore_iron": 8,
+        "ore_jade": 2,
+        "ore_sand": 3,
+        "ore_meteor": 1,
+        "ore_thunder": 1
+      }
+    },
+    {
+      "id": "relic83",
+      "story": "May vảy ngược vào tán để đỡ một cơn mưa trái mùa.",
+      "cost": {
+        "ore_iron": 2,
+        "ore_jade": 6,
+        "ore_sand": 4,
+        "ore_scale": 2,
+        "ore_thunder": 1
+      }
+    },
+    {
+      "id": "relic106",
+      "story": "Giao long từng cắn đứt xích trấn sông. Răng còn nằm lại trong lòng thác.",
+      "cost": {
+        "ore_iron": 9,
+        "ore_jade": 4,
+        "ore_sand": 5,
+        "ore_scale": 2,
+        "ore_meteor": 1,
+        "ore_thunder": 2
+      }
+    },
+    {
+      "id": "relic116",
+      "story": "Đúc lại điện xưa trên mây bằng ba luồng khí từng chia cắt dòng Khê.",
+      "cost": {
+        "ore_iron": 6,
+        "ore_jade": 9,
+        "ore_sand": 6,
+        "ore_scale": 3,
+        "ore_meteor": 2,
+        "ore_thunder": 2
+      }
+    }
+  ]
+}

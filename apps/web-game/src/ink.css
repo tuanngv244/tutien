@@ -1,0 +1,457 @@
+/* Vụ Mạch · lacquer, brass, vermilion and rice paper */
+.playing {
+  --brush: Georgia, "Times New Roman", serif;
+  --seal: #852e20;
+  --leaf: #233e34;
+  --brass: #dbb575;
+}
+.playing :is(.drawer, .dialogue-panel) {
+  background:
+    linear-gradient(110deg, #e6d6b5c9, #faf0d8ed 56%, #e3d1ace0),
+    var(--valley) center bottom/cover;
+  border: 3px ridge #b08c4b;
+  color: #282518;
+  box-shadow:
+    0 0 0 3px #261c11,
+    0 0 0 4px #cca760,
+    inset 0 0 0 3px #f4e1b5,
+    inset 0 0 0 4px #b69860,
+    inset 0 0 32px #784c2059,
+    0 20px 48px #080d08ad;
+}
+.playing .drawer header {
+  padding-bottom: 9px;
+  border-bottom: 3px double #97724178;
+  margin-bottom: 15px;
+}
+.playing .drawer h2 {
+  font: 600 27px/1.2 var(--brush);
+  color: #263a2e;
+}
+.playing .drawer .section-label {
+  color: #863020;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  font-size: 11px;
+}
+.playing .drawer :is(p, small, .drawer-note, .inventory-summary) {
+  color: #494835;
+  line-height: 1.6;
+  font-size: 13px;
+}
+.playing .drawer h3,
+.stock strong,
+.shopkeeper strong {
+  font: 600 18px/1.4 var(--brush);
+}
+.playing .dialog-close {
+  color: #752e1c;
+  font-size: 22px;
+}
+.playing .inventory-item {
+  padding: 13px 0;
+  border-color: #a0865a75;
+}
+.playing .inventory-item .item-picture,
+.ware {
+  border: 1px solid #988054;
+  outline: 1px solid #a88c54;
+  outline-offset: 2px;
+  background-color: #2f3223;
+  box-shadow:
+    inset 0 0 8px #110e07,
+    0 2px 5px #4535136b;
+}
+.playing .inventory-item > strong {
+  font: 600 17px var(--brush);
+  color: #773420;
+}
+.playing .hud .quest-panel {
+  background: linear-gradient(95deg, #15211ef0 5%, #1d231eda 64%, #18262200);
+  border-left: 2px solid #c29e60;
+}
+.hud .quest-panel h2 {
+  color: #ffe1a4;
+}
+.hud .quest-panel .section-label {
+  letter-spacing: 1px;
+  color: #efd9ad;
+}
+.hud .quest-panel .section-label:before {
+  content: "";
+  display: inline-block;
+  background: #a63823;
+  border: 1px solid #f09b68;
+  box-shadow: inset 0 0 0 2px #802619;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  margin-right: 9px;
+}
+.hud .character-panel:before,
+.hud .skills:before {
+  background:
+    linear-gradient(180deg, #31291eeb, #111917f7 42%, #162824ed 91%, #7c5937),
+    var(--valley) center/cover;
+  border-block: 3px double #ceac6a;
+}
+.hud .character-panel:after {
+  background: #a43523;
+}
+.hud .skills:after {
+  display: none;
+}
+.hud .skills button:first-child:before,
+.hud .skills button:last-of-type:after {
+  content: "";
+  position: absolute;
+  width: 78px;
+  height: 68px;
+  top: 6px;
+  background: url(./cloud.svg) center/contain no-repeat;
+  right: 86%;
+  pointer-events: none;
+  z-index: -1;
+}
+.hud .skills button:last-of-type:after {
+  right: auto;
+  left: 86%;
+  transform: scaleX(-1);
+}
+.hud .skills em,
+.game-menu button {
+  font: 600 15px var(--brush);
+  color: #fff1cd;
+  text-shadow:
+    0 2px 3px #160f0c,
+    0 0 6px #140f08;
+}
+.hud .skill-art {
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    #536655,
+    #182624 65%,
+    #141c1a
+  );
+  border: 2px ridge #efd99b;
+}
+.hud #talent .skill-art {
+  background: radial-gradient(#873819, #421711);
+  border-color: #ffe4ac;
+}
+.hud .skills button:enabled:hover .skill-art {
+  filter: brightness(1.15);
+  box-shadow:
+    0 0 0 2px #674422,
+    0 0 0 4px #efd197,
+    0 0 15px #ffcd66;
+}
+.hud .skills button.used .skill-art {
+  animation: trigger 0.52s ease-out;
+}
+.hud .skills kbd {
+  border-radius: 2px;
+  border-color: #967342;
+  background: #241d13;
+}
+.hud .minimap {
+  border: 3px double #d6b16e;
+  background: #171e1a;
+}
+.hud .minimap > span {
+  color: #ffe7ae;
+}
+.ware {
+  display: inline-block;
+  width: 54px;
+  height: 54px;
+  vertical-align: middle;
+  background-image: url("../../../art/generated/creek/wares.png");
+  background-size: 300% 200%;
+  background-repeat: no-repeat;
+}
+.ware1 {
+  background-position: 50% 0;
+}
+.ware2 {
+  background-position: 100% 0;
+}
+.ware3 {
+  background-position: 0 100%;
+}
+.ware4 {
+  background-position: 50% 100%;
+}
+.ware5 {
+  background-position: 100% 100%;
+}
+.game-menu .ware5,
+.wallet .ware {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+  background-color: transparent;
+  border-radius: 50%;
+}
+.game-menu .ware5 {
+  width: 38px;
+  height: 38px;
+  margin: 6px;
+  filter: drop-shadow(1px 2px 2px #100b04);
+}
+.game-menu button:hover .ware5 {
+  transform: translateY(-3px);
+}
+.atlas .local-view {
+  width: 100%;
+  aspect-ratio: 3680/1280;
+  overflow: hidden;
+}
+.atlas .local-view img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52.174%;
+  height: 100%;
+}
+.atlas .local-view img + img {
+  left: auto;
+  right: 0;
+  mask-image: linear-gradient(to right, transparent, #000 8.3%);
+}
+.trader {
+  --pin: #d6ad36;
+}
+.drawer.trading {
+  width: min(680px, 95vw);
+  padding: 22px 30px;
+}
+.trade-tabs,
+.wallet,
+.shopkeeper,
+.visit,
+.deal,
+#consign {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.trading button:not(.dialog-close),
+.playing .drawer .primary-button,
+.playing .dialogue-panel .primary-button {
+  min-height: 36px;
+  font: 600 15px var(--brush);
+  padding: 7px 15px;
+  color: #ffeac2;
+  background: linear-gradient(#385046, #1b332c);
+  border: 1px solid #77603a;
+  box-shadow:
+    inset 0 0 0 1px #d4bb7b99,
+    0 1px 2px #64431640;
+}
+.trading .trade-tabs button[aria-pressed="false"],
+.trading .deal [data-action="shopSell"] {
+  background: #e3d4ae;
+  color: #353320;
+}
+.trading .trade-tabs button[aria-pressed="true"],
+.trading #travel-shop,
+.trading #consign button {
+  background: linear-gradient(#994433, #722318);
+}
+.trading button:hover:enabled {
+  filter: brightness(1.13);
+}
+.trading button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+.wallet {
+  margin: 12px 0 2px;
+  padding: 4px 0;
+  gap: 20px;
+  border-block: 1px solid #a58b566b;
+  font-size: 13px;
+  font-weight: 600;
+}
+.wallet .ware {
+  width: 23px;
+  height: 23px;
+}
+.shopkeeper {
+  gap: 16px;
+  margin-top: 6px;
+}
+.vendor {
+  flex: none;
+  width: 83px;
+  height: 86px;
+  background: url("../../../art/generated/creek/vendors.png") 0 0/800% auto
+    no-repeat;
+  background-position: 7% top;
+}
+.vendor.logistics {
+  background-position: 35.8% top;
+}
+.vendor.courtyard {
+  background-position: 64.2% top;
+}
+.vendor.tracks {
+  background-position: 93% top;
+}
+.visit {
+  justify-content: space-between;
+  border-top: 1px solid #a58b566b;
+  padding-top: 10px;
+  font-size: 13px;
+  color: #64381d;
+}
+.stock {
+  margin: 10px 0;
+  list-style: none;
+  padding: 0;
+  max-height: 40vh;
+  overflow: auto;
+}
+.stock li {
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 5px;
+  border-top: 1px solid #a58b566b;
+  font-size: 13px;
+}
+.stock .ware {
+  width: 48px;
+  height: 48px;
+}
+.stock small {
+  margin-top: 3px;
+}
+.deal {
+  gap: 5px;
+  justify-content: end;
+  flex-wrap: wrap;
+  max-width: 234px;
+}
+.trading .deal button:not(.dialog-close) {
+  padding: 7px 10px;
+  min-width: 108px;
+  font-size: 14px;
+}
+.stock small span {
+  white-space: nowrap;
+  display: inline-block;
+  color: #6d4122;
+}
+#offers:has(li:only-child) li:only-child:not(:has(.ware)) {
+  display: block;
+}
+#offers {
+  font-size: 14px;
+  padding-block: 8px;
+}
+#consign {
+  align-items: end;
+  margin: 18px 0 10px;
+}
+#consign label {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  font-size: 13px;
+}
+#consign select,
+#consign input {
+  height: 37px;
+  padding: 5px 8px;
+  border: 1px solid #9a7e45;
+  background: #f8ebce;
+  color: #252918;
+  font:
+    13px "Be Vietnam Pro",
+    sans-serif;
+  width: 100%;
+  min-width: 0;
+}
+#consign input {
+  max-width: 96px;
+}
+#trade-status:not(:empty) {
+  font-size: 14px;
+  color: #793624;
+  font-weight: 600;
+  margin: 8px 0;
+}
+.trading h3 {
+  margin-top: 15px;
+}
+@media (max-width: 1080px), (max-height: 630px) {
+  .hud .skills em,
+  .game-menu button {
+    font-size: 12px;
+  }
+  .hud .skills button:first-child:before,
+  .hud .skills button:last-of-type:after {
+    width: 42px;
+    height: 50px;
+  }
+  .game-menu .ware5 {
+    width: 31px;
+    height: 31px;
+    margin: 5px;
+  }
+  .game-menu {
+    gap: 0;
+  }
+  .game-menu button {
+    min-width: 42px;
+    padding: 0 1px;
+  }
+}
+@media (max-height: 540px), (max-width: 600px) {
+  .drawer.trading {
+    padding: 15px 16px;
+    max-height: 94dvh;
+  }
+  .trading .stock {
+    max-height: none;
+    overflow: visible;
+  }
+  .playing .trading header {
+    margin-bottom: 8px;
+  }
+  .trading button:not(.dialog-close) {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+  .stock li {
+    gap: 6px;
+    grid-template-columns: 54px 1fr;
+  }
+  .stock li > button,
+  .stock .deal {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .trade-tabs,
+  .visit,
+  #consign {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  #consign label {
+    min-width: 100px;
+  }
+}
+@media (max-width: 770px) {
+  .game-menu button {
+    font-size: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud .skills button.used .skill-art {
+    animation: none;
+  }
+}

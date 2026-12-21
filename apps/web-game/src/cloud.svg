@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 78" fill="none">
+<g stroke="#2b1c12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path id="wave" d="M98 63H47C20 63 15 36 34 34c-8-22 27-25 27-6 0 14-20 13-17 1 1-5 9-5 9 0M97 50H47C34 50 34 40 22 40 11 40 5 49 5 56c6-8 13-7 21 1 10 10 18 13 39 13h30M96 44H54c24-9 11-39-10-38M97 55H59M29 20Q21 24 24 32"/></g>
+<use href="#wave" stroke="#d6b473" stroke-width="1.7"/>
+<path fill="#ffe6a5" d="m76 19 4 9 7 3-7 3-4 8-4-8-7-3 7-3z"/>
+<path fill="#387666" d="m76 25 3 6-3 5-3-5z"/>
+</svg>

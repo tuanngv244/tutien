@@ -1,0 +1,273 @@
+.ingredient {
+  width: 46px;
+  aspect-ratio: 1;
+  flex: none;
+  background-color: #080e0c;
+  background-repeat: no-repeat;
+  background-size: 800% 800%;
+  border: 1px solid #bc9854;
+  display: inline-block;
+  vertical-align: middle;
+}
+#tiles .ingredient {
+  width: min(85%, 8.8vh, 78px);
+  display: block;
+  margin: 3px auto 7px;
+  outline: 1px solid #997343;
+  outline-offset: 2px;
+}
+.sample,
+.bottle,
+.laboratory nav,
+.mixture li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sample .ingredient {
+  width: min(39%, 134px);
+  outline: 3px double #ad8345;
+  outline-offset: 2px;
+  margin: 5px;
+}
+.sample small,
+.bottle small {
+  display: block;
+}
+#inspect-item h4 {
+  margin: 13px 0 6px;
+  color: #773618;
+  font: 700 17px var(--brush);
+}
+.mixture {
+  padding: 0;
+  margin: 8px 0 14px;
+}
+.mixture li {
+  border-bottom: 1px solid #94673566;
+  padding: 4px 0;
+  font-size: 13px;
+}
+.mixture b {
+  margin-left: auto;
+  color: #1c673e;
+}
+.mixture .lacking {
+  color: #9c3722;
+}
+.mixture .ingredient {
+  width: 34px;
+}
+.drawer .city-gate,
+.laboratory button:not(.primary-button),
+.laboratory select {
+  padding: 7px 10px;
+  border: 1px solid #8e6334;
+  color: #502916;
+  background: #ffefc677;
+  font: 600 15px var(--brush);
+  cursor: pointer;
+}
+.drawer .city-gate {
+  background:
+    linear-gradient(90deg, #102119dd, #10211985),
+    url("../../../art/generated/atlas14/quarter0.png") center 29% / cover;
+  color: #ffedc3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  font-size: 18px;
+  text-shadow: 0 1px 3px black;
+}
+.drawer .city-gate:hover,
+.laboratory button:enabled:hover {
+  outline: 2px solid #c08839;
+}
+.laboratory nav {
+  flex-wrap: wrap;
+}
+.laboratory nav b {
+  margin-left: auto;
+}
+.laboratory button:disabled {
+  opacity: 0.68;
+  cursor: default;
+}
+.laboratory button[aria-pressed="true"],
+.laboratory nav button:disabled {
+  color: #ffebbc;
+  background: #22372d;
+  box-shadow: inset 0 0 0 2px #b69355;
+  opacity: 1;
+}
+.vessels,
+.formula {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.laboratory .bottle {
+  padding: 10px;
+  text-align: left;
+  font-size: 17px;
+}
+.bottle small {
+  font:
+    12px/1.7 "Be Vietnam Pro",
+    sans-serif;
+}
+.bottle .ingredient {
+  width: min(6vw, 62px);
+}
+.laboratory #trade-status {
+  margin: 4px 0;
+  min-height: 20px;
+}
+.formula {
+  grid-template-columns: 34% 1fr;
+  gap: 20px;
+}
+.laboratory select,
+.formula .primary-button {
+  width: 100%;
+}
+.furnace {
+  background: radial-gradient(ellipse at 50% 20%, #50331f, #101c18 80%);
+  text-align: center;
+  padding: 12px;
+  border: 4px double #b39659;
+}
+.playing .drawer:has(.laboratory) {
+  width: min(725px, 94vw);
+  max-height: 94dvh;
+  overflow: auto;
+}
+.playing .drawer .bottle[aria-pressed="true"] small,
+.playing .drawer .furnace :is(h3, p) {
+  color: #ffe5b1;
+  margin: 5px auto;
+}
+.playing .drawer .furnace p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+.furnace .ingredient {
+  width: min(86%, 150px);
+  border: none;
+  mix-blend-mode: screen;
+}
+.hud .skills .flasks button:before,
+.hud .skills .flasks button:after {
+  display: none;
+}
+.hud .skills .flasks {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  right: 6px;
+  display: flex;
+  gap: 8px;
+  padding: 4px;
+  background: #171b13e8;
+  box-shadow: 0 2px 6px #080904aa;
+  border: 1px solid #b7935d;
+}
+.hud .skills .flasks button {
+  position: relative;
+  display: block;
+  min-width: 0;
+  width: 42px;
+  height: 42px;
+  line-height: 1;
+}
+.hud .flasks button .ingredient {
+  width: 100%;
+  height: 100%;
+  filter: none;
+  opacity: 1;
+  border-color: #b68b53;
+}
+.hud .flasks button.empty .ingredient {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.hud .flasks button:enabled {
+  box-shadow: 0 0 6px #ffcd81;
+}
+.hud .flasks strong {
+  position: absolute;
+  bottom: -2px;
+  right: -3px;
+  background: #10160fdd;
+  color: #fff5cd;
+  font: bold 14px Georgia;
+  padding: 1px 4px;
+}
+.hud .skills .flasks kbd {
+  top: -7px;
+  left: -6px;
+  right: auto;
+}
+.hud .skills #skill-tip.has-effects,
+.in-duel .hud .skills #skill-tip {
+  right: 118px;
+  left: 4%;
+}
+.in-duel .hud .skills {
+  gap: 6px;
+}
+@media (max-width: 1050px), (max-height: 550px) {
+  .hud .skills .flasks button {
+    width: 33px;
+    height: 33px;
+  }
+  .hud .skills .flasks {
+    right: 12%;
+    bottom: calc(100% + 3px);
+  }
+  .hud .skills #skill-tip.has-effects,
+  .in-duel .hud .skills #skill-tip {
+    right: 32%;
+  }
+  .laboratory .mixture button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .formula,
+  .vessels {
+    grid-template-columns: 1fr;
+  }
+  .furnace .ingredient {
+    width: 60px;
+    float: left;
+  }
+  .laboratory .bottle {
+    padding: 6px;
+    font-size: 14px;
+  }
+  .bottle .ingredient {
+    width: 36px;
+  }
+  .hud .skills .flasks {
+    right: 24%;
+  }
+  .hud .skills #skill-tip.has-effects,
+  .in-duel .hud .skills #skill-tip {
+    right: 50%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .furnace .ingredient {
+    animation: incense 3s ease-in-out infinite alternate;
+  }
+}
+@keyframes incense {
+  to {
+    filter: brightness(1.22) drop-shadow(0 -4px 12px #ffb35055);
+    transform: translateY(-3px);
+  }
+}

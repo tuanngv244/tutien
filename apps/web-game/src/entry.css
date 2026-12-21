@@ -1,0 +1,771 @@
+/* The title, saved characters and fitting room share a painted landscape. */
+#app[data-entry] {
+  min-height: 0;
+}
+#app[data-entry] .world-wash {
+  background:
+    linear-gradient(90deg, #071714b8, transparent 65%),
+    url("../../../art/generated/intro/valley.png") center/cover;
+}
+#app[data-entry="creator"] .world-wash {
+  background:
+    linear-gradient(90deg, #071b18f7 0%, #0c201de6 30%, transparent 72%),
+    var(--valley) center/cover;
+}
+#app[data-entry="welcome"] .wordmark {
+  visibility: hidden;
+}
+#app[data-entry] #help-button {
+  background: #0d201c9c;
+  color: #fff2d1;
+  border-bottom: 1px solid #cdaa6e;
+  padding: 7px 12px;
+}
+#app[data-entry="character-preview"] .world-wash {
+  background:
+    linear-gradient(90deg, #071714f5, #0a1a19c7 30%, transparent 62%),
+    url("../../../art/generated/gallery/landing.png") 64% 74% / cover;
+}
+.gate-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: safe center;
+  overflow: auto;
+  padding: 88px 6vw 28px;
+  color: #f9ebcc;
+  text-shadow: 0 2px 5px #09150e;
+}
+#welcome {
+  padding-block: 50px;
+}
+.game-title {
+  width: 40vw;
+  text-align: center;
+  position: relative;
+}
+.game-title h1,
+.entry-copy h1 {
+  font:
+    600 clamp(36px, 5.5vw, 100px)/1.25 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  color: #f5dfae;
+  text-shadow:
+    0 2px 0 #644421,
+    0 4px 16px #071410;
+}
+.game-title p {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  justify-content: center;
+  color: #fff0cf;
+  font:
+    500 clamp(14px, 1.5vw, 26px) Georgia,
+    serif;
+  letter-spacing: 0.42em;
+  margin: 12px 0 0;
+}
+.game-title p::before,
+.game-title p::after {
+  content: "";
+  height: 1px;
+  width: 18%;
+  background: linear-gradient(90deg, transparent, #e9c889);
+}
+.game-title p::after {
+  transform: scaleX(-1);
+}
+.gate-button,
+#review-button {
+  border: 1px solid #edcf94;
+  outline: 1px solid #be945b;
+  outline-offset: 3px;
+  background: linear-gradient(180deg, #8e3825, #5c2117);
+  font:
+    600 21px/1.25 Georgia,
+    serif;
+  color: #fff2cb;
+  text-shadow: 0 2px 2px #370e03;
+  min-height: 48px;
+  min-width: 198px;
+  padding: 10px 27px;
+  box-shadow:
+    inset 0 0 0 3px #602217,
+    0 5px 22px #08141088;
+  cursor: pointer;
+}
+.gate-button:hover,
+#review-button:hover {
+  background: #9d452f;
+  color: #fff0cb;
+}
+.gate-button:focus-visible,
+#review-button:focus-visible {
+  outline: 3px solid #fff4bf;
+}
+#open-game {
+  margin-top: clamp(42px, 9vh, 100px);
+  width: clamp(195px, 18vw, 315px);
+  letter-spacing: 0.06em;
+}
+.gate-button:before,
+.gate-button:after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 14px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #f6cb7b;
+  transform: rotate(45deg);
+}
+.entry-copy {
+  width: min(38vw, 416px);
+  position: relative;
+  z-index: 1;
+}
+.entry-copy h1 {
+  font-size: clamp(32px, 4vw, 59px);
+  overflow-wrap: anywhere;
+}
+.entry-back {
+  font-size: 15px;
+  display: block;
+  background: none;
+  color: #ebd8ae;
+  border: 0;
+  padding: 6px 0;
+  margin-bottom: 17px;
+  cursor: pointer;
+}
+.entry-back:hover {
+  color: white;
+  text-decoration: underline;
+}
+#creator .entry-back {
+  margin: 0 0 4px;
+}
+#creator .section-label {
+  display: none;
+}
+#character-preview dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 13px 20px;
+  line-height: 1.4;
+  padding: 20px 0;
+  border-block: 1px solid #d6bd7966;
+  margin: 20px 0 29px;
+}
+#character-preview dt {
+  color: #ddcda7;
+}
+#character-preview dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+#preview-realm {
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: #f5c57d;
+}
+#preview-origin {
+  margin-top: 8px;
+}
+#preview-error:not(:empty),
+#roster-status:not(:empty) {
+  color: #ffd2a4;
+  font-size: 15px;
+  margin-bottom: 17px;
+}
+#roster #saved-characters {
+  display: grid;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 4px;
+  max-height: 42vh;
+  overflow: auto;
+  margin: 18px 0 22px;
+  scrollbar-width: thin;
+}
+#roster #saved-characters button {
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #1a312bef, #14211fcc);
+  color: #ffeac0;
+  border: 1px solid #bca16c88;
+  border-left: 3px solid #d2b57e;
+  font:
+    600 20px Georgia,
+    serif;
+  padding: 16px;
+  cursor: pointer;
+  align-items: center;
+  text-align: left;
+}
+#roster #saved-characters button:is(:focus-visible, :hover) {
+  border-color: #e0ba77;
+  background: #284739;
+}
+#roster #saved-characters small {
+  color: #e2d6b8;
+  font:
+    13px "Be Vietnam Pro",
+    sans-serif;
+  white-space: nowrap;
+}
+.mountain-model {
+  position: absolute;
+  left: 70%;
+  transform: translateX(-50%);
+  bottom: 23%;
+  height: min(60dvh, 49vw);
+  width: 45%;
+  display: grid;
+  place-items: end center;
+  pointer-events: none;
+  margin: 0;
+}
+.mountain-model canvas,
+.gallery .stage .robe-fit {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  position: absolute;
+  inset: 0;
+  object-position: center bottom;
+  filter: drop-shadow(2px 3px 2px #261a0e55);
+}
+.mountain-model:before,
+.gallery .stage.fitting:before {
+  content: "";
+  width: 52%;
+  position: absolute;
+  bottom: -4%;
+  height: 11%;
+  background: radial-gradient(ellipse, #20180dd9, transparent 68%);
+  transform: skew(-30deg);
+}
+.gallery .stage.fitting {
+  height: clamp(230px, 36vh, 365px);
+  background:
+    linear-gradient(#142b3229, transparent 70%, #171a153d),
+    url("../../../art/generated/gallery/landing.png") 78% 74% / cover;
+}
+.gallery .stage.fitting .robe-fit {
+  inset: auto 0 18%;
+  height: 78%;
+  width: 100%;
+}
+.gallery .stage.fitting:before {
+  bottom: 14%;
+}
+.fitting button {
+  position: absolute;
+  right: 9px;
+  bottom: 8px;
+  color: #ffeac2;
+  border: 1px solid #d7b578;
+  background: #162a25ec;
+  padding: 6px 11px;
+  font:
+    600 14px Georgia,
+    serif;
+  cursor: pointer;
+}
+.gallery .stage.fitting span {
+  background: #1b2e25dc;
+  padding: 3px 7px;
+}
+.playing .drawer .dialog-close,
+#app dialog .dialog-close {
+  position: absolute;
+  inset: 14px 16px auto auto;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  z-index: 3;
+  font-size: 0;
+  line-height: 0;
+  border-radius: 0;
+  border: 3px double #cdab6a;
+  background: #60251a;
+  color: #ffecc0;
+  box-shadow: 0 1px 3px #2b150c88;
+  cursor: pointer;
+}
+#app dialog.gallery .dialog-close {
+  top: 30px;
+  right: 48px;
+}
+#app dialog .dialog-close:before,
+#app dialog .dialog-close:after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: calc(50% - 9px);
+  background: currentColor;
+  width: 18px;
+  height: 2px;
+  transform: rotate(45deg);
+}
+#app dialog .dialog-close:after {
+  transform: rotate(-45deg);
+}
+#app dialog .dialog-close:hover {
+  background: #8c3828;
+}
+#app dialog .dialog-close:focus-visible {
+  outline: 2px solid #d6984d;
+  outline-offset: 2px;
+}
+.hud .character-panel {
+  height: 88px;
+}
+.hud .character-panel strong {
+  font-size: 16px;
+}
+.hud .character-panel > div > span {
+  margin-top: 0;
+  line-height: 14px;
+}
+.character-panel .health-track {
+  margin-top: 5px;
+  height: 12px;
+}
+.character-panel .health-track small {
+  line-height: 12px;
+  font-size: 10px;
+}
+.character-panel .health-track i {
+  height: 100%;
+}
+.character-panel .energy-track {
+  background: #10263b;
+}
+.character-panel .energy-track i {
+  background: linear-gradient(#9bdfff, #338ac4 28%, #205482 73%, #306c9b);
+}
+.hud .character-panel .wealth {
+  height: 22px;
+}
+@media (max-height: 630px) {
+  .gate-page {
+    padding-block: 58px 15px;
+  }
+  .entry-copy h1 {
+    font-size: 30px;
+  }
+  .entry-back {
+    margin: 0 0 4px;
+    padding: 5px 0;
+    font-size: 14px;
+  }
+  #preview-origin {
+    margin-top: 3px;
+  }
+  #character-preview dl {
+    padding: 9px 0;
+    margin: 9px 0 16px;
+    gap: 5px 10px;
+    font-size: 14px;
+  }
+  .gate-button,
+  #review-button {
+    min-height: 38px;
+    font-size: 17px;
+    padding: 6px 16px;
+  }
+  #creator .entry-back {
+    display: inline-block;
+    margin-right: 16px;
+  }
+  #creator h1 {
+    display: inline-block;
+  }
+  .gallery .stage.fitting {
+    height: 180px;
+  }
+  #app dialog.gallery .dialog-close {
+    top: 10px;
+    right: 24px;
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 620px) and (orientation: portrait) {
+  .game-title {
+    width: 100%;
+    align-self: flex-end;
+    margin-bottom: 10dvh;
+  }
+  #app[data-entry="welcome"] .world-wash {
+    background:
+      linear-gradient(transparent 25%, #0a1c18f5 95%),
+      url("../../../art/generated/intro/valley.png") 66% center/cover;
+  }
+  .game-title h1 {
+    font-size: 12vw;
+  }
+  .entry-copy {
+    width: 100%;
+  }
+  #app[data-entry="character-preview"] .world-wash {
+    background:
+      linear-gradient(transparent 20%, #0a1c18 56%),
+      url("../../../art/generated/gallery/landing.png") 70% top/auto 55%
+        no-repeat #0a1c18;
+  }
+  .mountain-model {
+    height: 33dvh;
+    bottom: 56%;
+    left: 50%;
+    width: 70%;
+  }
+  #character-preview {
+    padding: 46dvh 8vw 26px;
+  }
+  #character-preview .entry-copy {
+    font-size: 14px;
+  }
+  #character-preview dl {
+    margin: 12px 0 20px;
+    gap: 6px;
+    padding: 9px 0;
+  }
+  #character-preview .entry-back {
+    margin-bottom: 0;
+  }
+  #app dialog.gallery .dialog-close {
+    top: 18px;
+    right: 22px;
+  }
+  #app[data-entry="creator"] .world-wash {
+    background:
+      linear-gradient(#102821ba, #0d221ef5),
+      var(--valley) center/cover;
+  }
+}
+@media (max-height: 420px) {
+  .hud .character-panel .wealth {
+    height: 20px;
+  }
+}
+
+/* The illustrated scene sits to the right of a shaded writing area. */
+#app[data-lens="herbs"] {
+  --scene: 0% 0%;
+}
+#app[data-lens="logistics"] {
+  --scene: 100% 0%;
+}
+#app[data-lens="courtyard"] {
+  --scene: 0% 100%;
+}
+#app[data-lens="tracks"] {
+  --scene: 100% 100%;
+}
+#app:is([data-entry="creator"], [data-entry="character-preview"]) .world-wash {
+  background: #101e1c;
+  overflow: hidden;
+}
+#app:is([data-entry="creator"], [data-entry="character-preview"])
+  .world-wash:before {
+  content: "";
+  position: absolute;
+  inset: 0 -10% 0 auto;
+  width: max(84vw, 112dvh);
+  background: url("../../../art/generated/intro/origins.png") var(--scene) /
+    200% 200%;
+  mask-image: linear-gradient(to right, transparent, black 43%);
+}
+#app:is([data-entry="creator"], [data-entry="character-preview"])
+  .world-wash:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #091f1bed 5%, #102824bb 32%, transparent 62%),
+    linear-gradient(transparent 77%, #071613c7);
+}
+#creator .mountain-model {
+  position: fixed;
+  left: 70%;
+  bottom: 15dvh;
+  height: min(66dvh, 52vw);
+  width: 40%;
+}
+#creator .landscape-caption {
+  align-self: end;
+  justify-self: center;
+  z-index: 1;
+}
+#creator .origin-index {
+  opacity: 1;
+}
+.origin-index canvas {
+  display: block;
+  border-radius: 50%;
+  border: 1px solid #c6a862;
+  background: #9d957a;
+  width: clamp(30px, 4.8dvh, 46px);
+}
+#creator .origin-option {
+  grid-template-columns: clamp(40px, 6.4dvh, 56px) 1fr 18px;
+  padding-block: 4px;
+}
+#creator .origin-detail p {
+  text-shadow: 0 1px 3px #081b17;
+}
+.invitation {
+  font:
+    italic clamp(16px, 1.45vw, 24px)/1.6 Georgia,
+    serif;
+  color: #ffebc4;
+  margin-top: 4vh;
+  text-shadow: 0 2px 4px #0a1613;
+}
+#welcome #open-game {
+  margin-top: 5vh;
+}
+.wisps {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wisps i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff6c2;
+  box-shadow: 0 0 8px 3px #ffca609c;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.no-effects) #welcome:not([hidden]) .game-title h1 {
+    animation: ink-in 1.35s ease-out both;
+  }
+  html:not(.no-effects) #welcome:not([hidden]) .invitation {
+    animation: ink-in 1.5s 0.48s ease-out both;
+  }
+  html:not(.no-effects) .wisps i {
+    animation-name: firefly;
+    animation-duration: 9s;
+    animation-iteration-count: infinite;
+  }
+  html:not(.no-effects) #app[data-entry="welcome"] .world-wash {
+    animation: open-valley 14s ease-out both;
+  }
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+@keyframes firefly {
+  0%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+  42% {
+    opacity: 0.9;
+  }
+  90%,
+  100% {
+    transform: translate(7vw, -29vh);
+  }
+}
+@keyframes open-valley {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (max-height: 580px) and (min-width: 600px) {
+  #creator .origin-panel {
+    width: 80%;
+  }
+  #creator .origin-option {
+    padding-inline: 4px;
+    min-height: 44px;
+  }
+  #creator .origin-option > span:nth-of-type(2) {
+    font-size: 13px;
+  }
+  #creator .mountain-model {
+    left: 88%;
+    height: 50dvh;
+    width: 23%;
+  }
+  #creator .origin-detail {
+    background: #102321b3;
+    padding: 5px;
+  }
+  #creator .origin-detail p {
+    line-height: 1.35;
+  }
+  #creator .origin-panel form {
+    gap: 3px 2vw;
+  }
+  #creator .identity-fields {
+    background: #102321ab;
+    padding: 4px;
+  }
+}
+@media (max-width: 599px) {
+  #app:is([data-entry="creator"], [data-entry="character-preview"])
+    .world-wash:before {
+    width: 100%;
+    inset: 0 0 auto;
+    height: 46dvh;
+    mask-image: linear-gradient(black 78%, transparent);
+  }
+  #app:is([data-entry="creator"], [data-entry="character-preview"])
+    .world-wash:after {
+    background: none;
+  }
+  #creator .mountain-model {
+    position: absolute;
+    height: 25dvh;
+    top: 0;
+    left: 50%;
+    width: 50%;
+  }
+  #creator .origin-panel {
+    margin-top: 27dvh;
+  }
+  .game-title {
+    width: 100%;
+  }
+}
+
+/* Realm progress and sound use the same paper, bronze rules and ink as the journal. */
+#hud .character-panel > div > span {
+  white-space: nowrap;
+  gap: 4px;
+}
+#hud .character-panel #player-origin {
+  max-width: 74px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.audio-settings,
+.trial-panel {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px solid #957345;
+  background: #fff4d447;
+  min-width: 0;
+}
+.audio-settings legend,
+.trial-panel small,
+.chapter-progress strong {
+  color: #80361d;
+  font: bold 15px var(--brush);
+}
+.audio-settings label {
+  display: grid;
+  grid-template-columns: minmax(94px, 1fr) 2fr 44px;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+}
+.audio-settings input {
+  accent-color: #295e49;
+  margin: 0;
+  max-width: 100%;
+}
+.audio-settings input[type="range"] {
+  width: 100%;
+  min-width: 0;
+}
+.audio-settings :has(#mute) {
+  grid-template-columns: 1fr auto;
+}
+.audio-settings #mute {
+  width: 20px;
+  height: 20px;
+}
+.audio-settings output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.trial-panel label,
+.chapter-progress {
+  display: grid;
+  gap: 5px;
+  margin: 9px 0;
+  font-size: 14px;
+}
+.trial-panel .met {
+  color: #205340;
+}
+.trial-panel .met:before {
+  content: "✓ ";
+  position: absolute;
+  margin-left: -13px;
+}
+.trial-panel progress,
+.chapter-progress progress {
+  width: 100%;
+  height: 8px;
+  accent-color: #36644b;
+}
+.chapter-progress {
+  margin-bottom: 18px;
+}
+.trial-panel h3 {
+  margin: 6px 0;
+}
+@media (min-width: 980px) {
+  .trial-panel label {
+    grid-template-columns: minmax(215px, 1.5fr) 1fr;
+    align-items: center;
+  }
+}
+
+.story-ink:has(span) {
+  display: flex;
+  align-items: flex-end;
+  background-color: #213d30;
+}
+.story-ink > span {
+  padding: 24px 10px 9px;
+  width: 100%;
+  font: bold 15px var(--brush);
+  color: #fff0c2;
+  background: linear-gradient(transparent, #0b211cfa);
+}
+#hud .quest-panel .story-link {
+  width: 100%;
+  line-height: 1.45;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+  color: #f5d795;
+  border-bottom: 1px solid #b9985a80;
+}

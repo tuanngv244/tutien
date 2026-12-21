@@ -1,0 +1,310 @@
+0001 Kiến trúc kỹ thuật cho VL Game Tu Tiên — Cửu Khê Giới: Vụ Mạch
+0002 Phạm vi, ràng buộc canon và quyết định tổng thể
+0003 Narrative Bible đã xác định khá rõ loại game cần xây: Web-first, 2D/2.5D, server-authoritative, tuyến đầu 120 phút từ tạo nhân vật đến Khe Cạn, sau đó mở cultivation, faction, economy và cuối V0.1 đi tới Trúc Cơ. Server phải sở hữu quest state, inventory, RNG, combat, gathering, crafting, breakthrough, reputation, world event và reward; client chỉ giữ presentation, input, prediction nhẹ và UI. Tài liệu cũng chốt party 1–4, personal story tách khỏi shared world, NPC chạy schedule deterministic, late join phải hợp lý với world state, và reward/quest transition phải idempotent khi reconnect. fileciteturn1file2 fileciteturn1file3
+0004 Với các ràng buộc đó, stack tôi chốt cho bản đầu là:
+0005 Client Web: Phaser + TypeScript + ViteAndroid về sau: cùng code Phaser/TypeScript, đóng gói bằng CapacitorUI ngoài canvas: HTML/CSS, có thể dùng React hoặc Solid chỉ cho launcher/menu nếu cầnBackend: ASP.NET Core trên .NET 10 LTS, modular monolithRealtime: WebSocket/WSS tự quản lý, protocol nhị phân ở gameplay path; HTTPS JSON cho account/admin/query thông thườngDatabase: PostgreSQL 18 ở production đầu tiênCache/presence: chưa dùng Redis ngay; thêm Valkey/Redis khi scale nhiều processDeployment: Docker Compose trên 1–2 VM ở giai đoạn đầu; không KubernetesObservability: OpenTelemetry + Prometheus/Grafana hoặc một dịch vụ tương đươngLoad test: k6 cho HTTPS và WebSocketAsset/IP: tuyệt đối không copy code hoặc asset từ FanRen-unity vào sản phẩm thương mại, đúng với cảnh báo trong Narrative Bible. fileciteturn1file0
+0006 Phaser phù hợp nhất vì chính Phaser xác định mình là framework HTML5 tập trung vào browser, dùng JavaScript/TypeScript, WebGL/Canvas, và thiết kế chủ yếu cho game 2D. Phaser được cấp phép MIT và cho phép sử dụng thương mại. [1] Capacitor cũng là MIT và được thiết kế để mang một web app hiện đại sang Android/iOS bằng native container mà vẫn giữ phần lớn code web. [2]
+0007 Backend nên dùng .NET 10 thay vì .NET 11 cho dự án này. Tại ngày 15/12/2026, .NET 10 là LTS đang active và được hỗ trợ đến tháng 11/2028; .NET 11 là STS. [3]
+0008 Một điểm canon hiện chưa thể tự sửa bằng quyết định kỹ thuật: Narrative Bible vừa nói Thiên Trắc được server roll và preview trước khi người chơi bấm “Nhập thế”, lại vừa nói cuối Khe Cạn server mới resolve spirit_root_profile và NPC lần đầu xác nhận player “có linh căn”. fileciteturn1file4 fileciteturn1file5 Đây là mâu thuẫn về thời điểm roll/reveal, không phải bug implementation. Tôi ghi nó thành ADR “Pending Canon Approval” ở phần dưới.
+0009 So sánh công nghệ và lý do chọn stack
+0010 Client engine
+0011 Công nghệ | Điểm mạnh đối với Vụ Mạch | Điểm yếu | Kết luận
+0012 Phaser + TypeScript | Web là platform chính; 2D native; startup nhẹ; DOM/UI web dễ; Capacitor sang Android gần như giữ nguyên code | Không phải engine 3D; editor workflow kém Unity/Godot; 2.5D phải làm bằng sorting/isometric/fake depth | Chọn
+0013 PixiJS | Renderer 2D rất mạnh, MIT; WebGL production ổn định | Chủ yếu là renderer, phải tự xây scene/game loop/collision/tile/quest integration nhiều hơn | Backup nếu muốn framework cực mỏng
+0014 Godot | MIT; editor rất tốt; Android native tốt; scene system thuận lợi | Web build dùng WebAssembly; Godot khuyến nghị single-thread Web export và WebGL2 Compatibility; native mobile sẽ nhanh hơn web đáng kể | Tốt nếu ưu tiên native/mobile hơn web
+0015 Unity Web | Tooling/content pipeline mạnh, editor/animation/assets tốt; Unity 6 hiện hỗ trợ một số mobile browser | Web build nặng hơn, runtime/WASM phức tạp hơn; license/plan thương mại cần quản trị; quá nặng cho vertical slice 2D nhỏ | Không chọn cho Web-first V0.1
+0016 PixiJS hiện sử dụng WebGL/WebGL2/WebGPU; tài liệu khuyến nghị WebGL renderer cho production vì WebGPU renderer vẫn đang trưởng thành. PixiJS cũng MIT và có thể được gói bằng Capacitor. [4]
+0017 Godot 4 Web export chỉ dùng Compatibility/WebGL2; single-thread export đã trở thành lựa chọn mặc định và tương thích hơn, trong khi native Android/iOS có hiệu năng tốt hơn đáng kể. Godot cũng MIT. [5] Điều này không làm Godot “xấu”, nhưng nó đi ngược ưu tiên của dự án: web là sản phẩm đầu tiên, APK là hậu kỳ.
+0018 Unity 6 hiện đã có hỗ trợ browser mobile ở các phiên bản hiện hành, khác với tài liệu Unity 2023 trước đây từng nói mobile Web không được hỗ trợ. [6] Tuy vậy, Unity vẫn đưa thêm chi phí runtime, build pipeline và licensing không cần thiết cho slice 2D/2.5D này. Unity Personal hiện miễn phí dưới ngưỡng tài chính 200.000 USD trong 12 tháng; vượt ngưỡng phải dùng plan tương ứng. [7]
+0019 Điểm quyết định: Vụ Mạch chưa có phi hành tự do, full 3D, siege hay world physics; scope hiện có khoảng 40 quest, 25 NPC schedule, ba dungeon, party 1–4 và combat nhẹ. fileciteturn1file6 Trong scope đó, Phaser giảm rủi ro kỹ thuật nhiều hơn giá trị mà Unity/Godot đem lại.
+0020 Backend
+0021 Backend | Điểm mạnh | Điểm yếu cho dự án này | Vai trò đề xuất
+0022 ASP.NET Core .NET 10 LTS | Strong typing, async I/O, concurrency tốt, profiling tốt, WebSocket native, ecosystem DB/observability mạnh | Hai ngôn ngữ TS + C# | Primary
+0023 NestJS / Node 26 LTS | Full TypeScript, module/DI tốt, WebSocket adapter sẵn | Gameplay loop CPU-heavy cần kỷ luật hơn; single-language không bù được toàn bộ | Phương án thay thế số một
+0024 Go 1.27 | Runtime nhỏ, concurrency tốt, deploy đơn giản | Nhiều plumbing phải tự viết; productivity cho quest/domain thấp hơn C# | Hợp với realtime node về sau
+0025 Nakama | Auth/social/matchmaking/authoritative multiplayer có sẵn | Platform opinionated; domain quest/world/evidence rất custom | Có thể dùng nếu muốn outsource social/backend generic
+0026 Colyseus | Authoritative room/state sync, TypeScript, room scaling dễ hiểu | Tốt nhất cho room/session game; world persistence phức tạp vẫn phải tự làm | Alternate nếu muốn all-TS
+0027 Node 26 hiện là LTS. [8] NestJS hỗ trợ WebSocket thông qua Socket.IO hoặc ws, có message/payload limits và cơ chế module/DI tốt; framework được MIT license. [9]
+0028 Go 1.27.5 là bản ổn định hiện hành tại ngày nghiên cứu. [10] Tôi không chọn Go làm backend đầu tiên vì vấn đề khó nhất ở Vụ Mạch không phải raw network throughput mà là transactional gameplay: inventory, evidence, quest version, NPC knowledge, reputation, breakthrough, idempotency và world/personal split.
+0029 Nakama có authoritative match loop với tick rate cố định và cho phép Go/TypeScript/Lua runtime. [11] Colyseus cũng rất mạnh cho session/room: server là bên duy nhất mutate state, client nhận delta; phiên bản hiện hành còn hỗ trợ prediction/interpolation/rollback. [12] Nhưng cả hai không xóa được phần khó nhất của Cửu Khê Giới: domain model persistent và narrative state. Vì vậy, dùng chúng ngay từ ngày đầu có nguy cơ biến framework thành kiến trúc của game thay vì ngược lại.
+0030 Kiến trúc mục tiêu và các ADR cần khóa
+0031 Topology cho vertical slice
+0032 Không cần API Gateway riêng, microservices, Kubernetes hoặc EventStoreDB.
+0033                          ┌───────────────────────────┐                         │ Browser / Capacitor App   │                         │ Phaser + TypeScript       │                         └────────────┬──────────────┘                                      │                         HTTPS        │        WSS                   ┌──────────────────┴──────────────────┐                   │                                     │          ┌────────▼────────┐                   ┌────────▼─────────┐          │ HTTP API        │                   │ Realtime Gateway │          │ ASP.NET Core    │                   │ ASP.NET Core     │          └────────┬────────┘                   └────────┬─────────┘                   │                                     │                   └──────────────────┬──────────────────┘                                      │                    ┌─────────────────▼─────────────────┐                    │ Modular Game Application          │                    │ Auth / Character / Quest          │                    │ Combat / Cultivation / Economy    │                    │ NPC / World / Party / Instances   │                    └──────────────┬────────────────────┘                                   │                     ┌─────────────▼─────────────┐                     │ PostgreSQL 18             │                     │ authoritative persistence │                     └─────────────┬─────────────┘                                   │                          optional │                     ┌─────────────▼─────────────┐                     │ Valkey / Redis            │                     │ presence, routing, cache  │                     └───────────────────────────┘
+0034 PostgreSQL 19 vừa phát hành ngày 19/11/2026; PostgreSQL 18 đã có nhiều patch và được hỗ trợ tới tháng 11/2030. [13] Vì vậy tôi khuyên production đầu tiên dùng PostgreSQL 18, chờ 19 trưởng thành thêm rồi nâng cấp.
+0035 Module boundaries
+0036 Đây là modular monolith, nhưng boundary phải thật từ đầu:
+0037 IdentityAccountServerDirectoryCharacterSpiritRootInventoryQuestDialogueEvidenceReputationFactionCultivationCombatGatheringCraftingPartyInstanceNpcScheduleWorldStateWorldEventSeasonEconomyAdminTelemetry
+0038 Quy tắc dependency:
+0039 Quest ─────► CharacterQuest ─────► EvidenceQuest ─────► ReputationCombat ────► CharacterCombat ────► InventoryCultivation ► CharacterCultivation ► InventoryCultivation ► WorldState(read)WorldEvent ► SeasonWorldEvent ► WorldStateWorldEvent ► FactionNPC ► WorldState(read)NPC ► Quest(read)
+0040 Không module nào được update bảng của module khác trực tiếp. Nó gọi application command hoặc ghi domain event/outbox.
+0041 ADR
+0042 ADR | Quyết định | Trạng thái
+0043 ADR-CLIENT | Phaser + TypeScript + Capacitor | Accepted
+0044 ADR-BACKEND | .NET 10 LTS modular monolith | Accepted
+0045 ADR-DB | PostgreSQL 18, explicit migrations | Accepted
+0046 ADR-REALTIME | HTTPS cho transactional/query; WSS cho movement/combat/world presence | Accepted
+0047 ADR-CACHE | Không Redis/Valkey trong slice single-node | Accepted
+0048 ADR-EVENTS | PostgreSQL current-state + outbox + append-only audit; không full Event Sourcing | Accepted
+0049 ADR-NPC | Deterministic rule/schedule engine, không LLM-authoritative | Accepted
+0050 ADR-SPIRIT-ROOT | Khi nào roll và khi nào player được biết linh căn | Pending Canon Approval
+0051 ADR-SPIRIT-ROOT phải ghi nguyên văn hai option:
+0052 Option A — roll ở character creation, reveal ở character creation. Đúng với UI “Thiên Trắc/Định Căn”, preview và anti-reroll hiện tại. fileciteturn1file4
+0053 Option B — roll ở character creation nhưng sealed cho tới Khe Cạn. Vẫn chống reroll nhưng giữ narrative “lần đầu phát hiện linh căn” cuối Q0005.
+0054 Option C — chưa roll cho tới Q0005. Mạnh nhất về narrative, nhưng khi đó UI Thiên Trắc ở character creation không thể preview profile như Bible hiện mô tả.
+0055 Không nên để developer tự chọn một trong ba.
+0056 Runtime gameplay, protocol và dữ liệu
+0057 Zone, instance và AOI
+0058 Tôi đề xuất ba loại runtime container:
+0059 PERSONAL INSTANCE- 1 player- Origin prologue- story phase- không cần AOI phức tạpPARTY INSTANCE- 1–4 player- Dry Ravine- dungeon / breakthrough trial- snapshot toàn room nhỏSHARED ZONE- Vọng Khê Trấn- Riverbank- North Road- shared NPC + players- AOI spatial grid
+0060 Trong slice, một ZoneRuntime nên chạy như một logical actor: mọi simulation mutation của zone đi qua một queue và được xử lý theo tick, tránh lock dày đặc.
+0061 Baseline ban đầu:
+0062 Simulation tick             20 Hz combat/instanceShared-zone simulation      10–20 HzNetwork snapshot            10 HzClient render               60 Hz+Input send                  <= 15 msg/sAOI radius                  40–60 mAOI cell                    12–16 mParty size                  1–4Disconnect grace            15 s
+0063 Các giá trị này là starting assumptions để load-test, không phải canon.
+0064 Movement sử dụng client prediction nhưng server authority:
+0065 Client  input(seq=841, dx=.7, dy=.2)       │       ▼Server tick  validate speed/state  simulate collision  position = authoritative       │       ▼Snapshot  serverTick=18491  ackInputSeq=841  pos=(32.11, 18.02)       │       ▼Client  rewind to authoritative state  replay seq 842...  smooth visual correction
+0066 Damage không prediction-authoritative. Client có thể predict animation, hit flash và local anticipation, nhưng không được tự quyết định HP, loot hay cooldown.
+0067 Narrative Bible đã đặt nguyên tắc đúng: client gửi “tôi thử skill X lên target Y ở sequence Z”, không bao giờ gửi “tôi gây 822 damage”. fileciteturn1file9
+0068 Message protocol
+0069 HTTP dùng cho các action có bản chất transaction:
+0070 POST /v1/auth/loginPOST /v1/charactersGET  /v1/servers/{serverId}/charactersPOST /v1/characters/{id}/enterPOST /v1/dialogue/{sessionId}/choosePOST /v1/crafting/startPOST /v1/cultivation/breakthrough/startPOST /v1/quest/{id}/claim
+0071 Realtime WSS:
+0072 {  "t": "input.move",  "seq": 4812,  "clientTick": 99122,  "dirX": 0.70,  "dirY": -0.11}
+0073 {  "t": "skill.use",  "seq": 4813,  "skill": "basic_slash",  "target": "e_8891"}
+0074 Snapshot logic:
+0075 {  "t": "snapshot",  "serverTick": 55812,  "ackSeq": 4813,  "self": {    "x": 118.24,    "y": 77.11,    "hp": 82  },  "entities": [    ["p17",118.9,78.0],    ["rat4",121.0,77.4]  ]}
+0076 Trong prototype có thể dùng JSON để debug. Khi profile bandwidth cho thấy realtime là hotspot, chuyển snapshot sang MessagePack hoặc binary schema nhưng giữ cùng semantic contract.
+0077 Authentication và reconnect
+0078 Browser WebSocket không thể tùy ý gửi custom HTTP headers ở handshake như native socket client; tài liệu ASP.NET Core cũng khuyến nghị đặc biệt chú ý authentication và origin validation cho WebSocket. [14]
+0079 Flow nên là:
+0080 Login HTTPS   ↓short-lived access token   ↓POST /v1/world/ticket   ↓one-time ticket, TTL 30 s   ↓wss://game/.../connect?ticket=ONE_TIME_TOKEN   ↓ticket consumed   ↓server returns connection_session_id
+0081 Không đặt refresh token dài hạn vào URL WebSocket.
+0082 Reconnect:
+0083 WSS drops   ↓client retains lastServerTick + lastAckSeq   ↓new one-time ticket   ↓ResumeConnection   ↓server checks character session   ├─ delta state still retained → send delta   └─ otherwise → full authoritative snapshot
+0084 Disconnect không rollback committed quest/crafting/reward. Điều này đúng với yêu cầu Bible: boss chết nhưng cinematic chưa chạy thì boss không được respawn và reward không cấp lần hai. fileciteturn1file1
+0085 PostgreSQL model
+0086 Không dùng một bảng character khổng lồ với JSON chứa toàn bộ game.
+0087 Core schema:
+0088 accountsaccount_identitiesaccount_server_statecharacterscharacter_spirit_rootsquest_instancesquest_objectivesquest_flagsdialogue_sessionsevidence_entriescharacter_reputationsfaction_relationsitem_instancesinventory_containersinventory_slotscurrenciescraft_jobscultivation_statecultivation_attemptsinjuriespartiesparty_membersgame_instancesinstance_membersnpc_definitionsnpc_schedule_rulesnpc_schedule_overridesseasonsworld_stateworld_eventsworld_influenceidempotency_keysreward_claimsgame_eventsoutbox_messages
+0089 Ví dụ anti-reroll phải account/server scope:
+0090 CREATE TABLE account_server_state (    account_id uuid NOT NULL,    server_id text NOT NULL,    heaven_test_used_at timestamptz,    heaven_test_cooldown_until timestamptz,    PRIMARY KEY (account_id, server_id));
+0091 Điều này bám đúng rule “xóa character không reset Thiên Trắc trong 30 ngày”. fileciteturn1file4
+0092 Reward:
+0093 CREATE TABLE reward_claims (    reward_key text PRIMARY KEY,    character_id uuid NOT NULL,    quest_instance_id uuid NOT NULL,    reward_stage text NOT NULL,    created_at timestamptz NOT NULL DEFAULT now());
+0094 Quest dùng explicit version:
+0095 quest_instance  id  character_id  quest_id  state  stage  version bigint  started_at  completed_at
+0096 Transition:
+0097 BEGINSELECT ... FOR UPDATEverify expected_versionverify prerequisitesapply objective / rewardinsert reward_claiminsert game_eventinsert outbox_messageUPDATE quest_instance SET version=version+1COMMIT
+0098 Transactional outbox
+0099 Khi một transaction vừa đổi inventory vừa cần gửi realtime event:
+0100 DB transaction ├─ UPDATE inventory ├─ UPDATE quest ├─ INSERT game_event └─ INSERT outbox_messageCOMMIT       │       ▼OutboxWorker       │       ├─ publish realtime event       └─ mark dispatched
+0101 Không publish WebSocket trước khi DB commit.
+0102 Full Event Sourcing chưa cần. Bible cũng chủ động tránh operational complexity đó. fileciteturn1file1
+0103 Redis/Valkey
+0104 Ban đầu không cần cache distributed. PostgreSQL + memory cache đủ cho slice.
+0105 Thêm Redis/Valkey khi:
+0106 >1 realtime processshared presence cần cross-nodeparty/member routing cross-nodedistributed rate limitszone ownership lookupephemeral pub/sub
+0107 Redis 8 hiện cho lựa chọn AGPLv3, RSALv2 hoặc SSPLv1. [15] Nếu muốn dependency có giấy phép BSD đơn giản hơn, Valkey là lựa chọn đáng cân nhắc; Valkey hiện là BSD và được Linux Foundation hậu thuẫn. [16]
+0108 Redis/Valkey không phải source of truth cho inventory, cultivation, quest hay currency.
+0109 Narrative runtime, anti-cheat và Android
+0110 Quest Q0001–Q0039 dưới góc kỹ thuật
+0111 Quest graph của Bible chạy từ Q0001 → Q0005 → Q0010 → Q0012 → Q0015 → Q0020 → Q0024 → Q0028 → Q0031 → Q0035 → Q0039. fileciteturn1file7
+0112 Nên implement quest engine theo event, không hard-code từng quest trong C#:
+0113 Gameplay event:  ITEM_GATHERED  NPC_TALKED  AREA_ENTERED  EVIDENCE_FOUND  CRAFT_COMPLETED  CULTIVATION_COMPLETED  FACTION_SELECTED  WORLD_EVENT_RESOLVED
+0114 Quest definition:
+0115 id: Q0001_BITTER_WATERstages:  - id: gather    objectives:      - event: ITEM_GATHERED        item: herb_green_leaf        count: 3    effects:      - unlock: herbal_notebook
+0116 Nhưng quest effect vẫn được server interpreter thực thi, không để YAML tùy ý chạy script.
+0117 Evidence/reputation giữ riêng:
+0118 Evidence- id- discovered_by- source- reliability- public_state- season_idReputation- trust- fear- debt- notoriety
+0119 Điều này phù hợp với thiết kế “nhân quả là quan hệ chứ không phải thiện/ác”. fileciteturn1file2
+0120 NPC deterministic schedule
+0121 NPC schedule không chạy pathfinding toàn bộ 24 giờ dù không có player.
+0122 Runtime chia hai mức:
+0123 MACRO06:00 herbs08:00 apothecary13:00 apothecary...MATERIALIZEDkhi player AOI gần NPC:  spawn position  path local  animation/action
+0124 World state thay đổi schedule bằng rule:
+0125 when:  river_contamination: "> 0.6"schedule:  from: "13:00"  to: "16:00"  location: east_village_clinic
+0126 Bible yêu cầu đúng mô hình này: NPC không teleport về shop chỉ vì player cần quest. fileciteturn1file3
+0127 Party và late join
+0128 Party 1–4 có party_id và instance_reservation.
+0129 party enters Dry Ravine   ↓server creates instance_id   ↓member 1..4 assigned   ↓late join request   ├─ encounter allows join → snapshot + spawn checkpoint   └─ encounter locked → queue until checkpoint
+0130 Evidence vẫn character-owned. Một member nhặt evidence không consume evidence của member khác, đúng canon. fileciteturn1file3
+0131 Late-join story variation không nên fork quest IDs. Dùng narrative condition:
+0132 text_variants:  - if: "season.reverse_tide_public == false"    text: "Đừng nói chuyện này với ai."  - else:    text: "Ngoài chợ đã đồn đủ thứ..."
+0133 Anti-cheat
+0134 Không cố “ngăn client bị sửa”. Client luôn bị coi là hostile.
+0135 Server validate:
+0136 movement speedcollisionattack rateskill cooldownresource costdistance/rangeline-of-sight nếu cầninventory ownershiprecipe ownershipgather node statequest prerequisitetransaction versionRNGbreakthrough probability
+0137 Các rule quan trọng:
+0138 client time không authoritativeclient HP không authoritativeclient inventory không authoritativeclient RNG không authoritativeclient quest flags không authoritative
+0139 Thêm telemetry suspicion:
+0140 impossible travel distancerepeated invalid cooldowninput rate anomalygather timing anomalyduplicate request IDsclock skew patterns
+0141 Không autoban trực tiếp từ một signal; flag account để review/rule aggregation.
+0142 Android path
+0143 Capacitor Android hiện hỗ trợ Android API 26+ ở runtime; Capacitor 9 đã chuyển target lên API 37. [17] Google Play hiện yêu cầu app/update target ít nhất Android 16/API 36 trong chu kỳ 2026, và yêu cầu target sẽ tiếp tục dịch chuyển theo thời gian. [18]
+0144 Google Play yêu cầu app mới dùng Android App Bundle từ năm 2021. [19] Capacitor CLI có thể build APK hoặc signed AAB trong CI. [20]
+0145 Đường nâng cấp:
+0146 Web production  Phaser/Vite      │      ▼Capacitor add android      │      ▼Android Studio project      │      ├─ touch UI      ├─ haptics      ├─ lifecycle handling      ├─ secure token storage      └─ network reconnect      │      ▼AAB      │      ▼Google Play
+0147 Touch UI không nên làm sau cùng. Ngay từ slice:
+0148 desktop:WASD + mousemobile:left virtual stickright action clustercontext interactlarge dialogue targetsminimum touch-safe spacing
+0149 Foreground/background cần xử lý qua Capacitor App lifecycle; plugin phát event khi Activity Android onResume/onStop và khi document visibility thay đổi trên Web. [21] Network plugin cũng cung cấp network-status change event. [22]
+0150 Khi app background:
+0151 stop local inputmark connection suspendeddo not assume socket survivesdo not continue combat prediction
+0152 Khi resume:
+0153 Network.getStatus()refresh token if neededrequest WSS ticketresume authoritative sessionfull snapshot if delta window expired
+0154 Không lưu refresh token trong localStorage hoặc Capacitor Preferences. Capacitor cảnh báo token/key nhạy cảm nên dùng Keychain/Keystore; Android Keystore cho phép credential chỉ app đó truy cập. [23]
+0155 Deployment, observability, backup và scaling
+0156 Monorepo
+0157 cuu-khe-gioi/├── apps/│   ├── web-game/│   │   ├── src/│   │   │   ├── scenes/│   │   │   ├── entities/│   │   │   ├── net/│   │   │   ├── prediction/│   │   │   ├── ui/│   │   │   └── content/│   │   └── capacitor/│   ││   ├── game-server/│   │   ├── Api/│   │   ├── Realtime/│   │   ├── Modules/│   │   │   ├── Character/│   │   │   ├── Quest/│   │   │   ├── Combat/│   │   │   ├── Cultivation/│   │   │   ├── Inventory/│   │   │   ├── Npc/│   │   │   └── World/│   │   ├── Persistence/│   │   └── Workers/│   ││   └── admin-web/│├── packages/│   ├── protocol/│   ├── content-schema/│   ├── quest-data/│   └── map-data/│├── infra/│   ├── docker/│   ├── terraform/│   └── nginx/│├── tests/│   ├── integration/│   ├── load/│   └── replay/└── docs/    ├── adr/    └── protocol/
+0158 Không cố share C# domain types trực tiếp với TS. Share protocol bằng generated schema hoặc JSON Schema/OpenAPI.
+0159 Docker và CI/CD
+0160 Dev:
+0161 docker compose:game-serverpostgresotel-collectorgrafanaprometheus
+0162 Production đầu:
+0163 CDN/static web     │Reverse proxy     │game-server container     │managed PostgreSQL
+0164 Pipeline:
+0165 PR ├─ lint TS ├─ client unit tests ├─ dotnet test ├─ content schema validation ├─ migration validation └─ buildmain ├─ build immutable images ├─ integration tests ├─ migration dry-run ├─ deploy staging ├─ smoke test └─ manual promote production
+0166 DB migration không tự chạy ngầm khi app startup production. Một migration job riêng chạy với advisory lock trước application rollout.
+0167 Observability
+0168 OpenTelemetry hiện có instrumentation cho ASP.NET Core và .NET. [24]
+0169 Metrics quan trọng:
+0170 http_request_durationws_active_connectionsws_messages_in/outzone_tick_duration_mszone_tick_overrunsnapshot_bytesdb_query_durationdb_pool_waitoutbox_backlogquest_transition_failurereward_duplicate_attemptinvalid_combat_commandreconnect_success_rateclient_rtt
+0171 Trace phải cho phép đi từ:
+0172 client_request_id → HTTP command → DB transaction → outbox event → WSS response
+0173 Structured logs luôn có:
+0174 account_idcharacter_idserver_idzone_idinstance_idrequest_idconnection_id
+0175 Không log access token, password, full email hoặc refresh token.
+0176 Backup
+0177 PostgreSQL khuyến nghị backup thường xuyên và cung cấp cả SQL dump, filesystem/base backup và continuous WAL/PITR. [25]
+0178 Giai đoạn alpha:
+0179 nightly pg_dump7 daily4 weeklyrestore test mỗi tuần
+0180 Production có tiền thật/economy:
+0181 continuous WAL / PITRdaily logical backupoffsite copyquarterly disaster drill
+0182 pg_dump tạo consistent export trong khi DB vẫn hoạt động, nhưng PostgreSQL cũng cảnh báo đây không phải chiến lược duy nhất phù hợp cho backup production lớn. [26]
+0183 Load testing và giả định CCU
+0184 k6 hiện có hỗ trợ WebSocket load testing chính thức. [27]
+0185 Không benchmark bằng “số request API/giây” đơn thuần. Test theo player session:
+0186 loginselect characterenter zonemoveinteract NPCfightgatherdisconnectreconnectclaim reward
+0187 Giả định realtime:
+0188 input/player        15 msg/s maxsnapshot/player     10 msg/savg snapshot        ~1 KB after AOI/delta
+0189 Ở 500 CCU:
+0190 ~7,500 inbound gameplay messages/s~5 MB/s raw snapshot outbound~40 Mbps trước protocol/TLS overhead
+0191 Ở 2.000 CCU:
+0192 ~30,000 inbound gameplay messages/s~20 MB/s raw snapshot outbound~160 Mbps trước overhead
+0193 Đây là planning model, không phải tuyên bố capacity của .NET hay một VM cụ thể.
+0194 Chi phí giả định
+0195 DigitalOcean hiện có Singapore region. Basic Droplet 2 vCPU/4 GB hiện niêm yết khoảng 24 USD/tháng, 4 vCPU/8 GB khoảng 48 USD/tháng. [28] Managed PostgreSQL single-node bắt đầu khoảng 15 USD/tháng; cấu hình HA cơ bản bắt đầu từ primary 30 USD và standby tương ứng. [29]
+0196 Ước tính không gồm nhân công, art, phí store, thuế và paid observability:
+0197 Giai đoạn | Giả định | Infra/tháng ước tính
+0198 Dev/internal | <50 CCU | 25–60 USD
+0199 Closed alpha | ~100–300 CCU | 50–100 USD
+0200 Early public | ~500 CCU | 80–160 USD
+0201 ~2.000 CCU | multi-node realtime + HA DB | 180–400+ USD
+0202 Đừng mua cluster lớn trước load test. Server game kiểu này thường bị giới hạn bởi fan-out/AOI, tick latency, DB write pattern và asset delivery, không phải một con số CCU lý thuyết.
+0203 Hetzner cũng đã có cloud region Singapore; giá 2026 của CPX12 tại Singapore khoảng 17,99 USD/tháng và CPX22 khoảng 30,99 USD/tháng sau điều chỉnh tháng 6/2026. [30] Có thể dùng nó nếu ưu tiên chi phí và tự quản PostgreSQL.
+0204 Backlog triển khai và acceptance gates
+0205 Foundation
+0206 Mục tiêu:
+0207 register/loginserver listcharacter slotscharacter createanti-reroll account/server 30 daysenter worldWSS connectdisconnect/reconnectbasic telemetry
+0208 Acceptance:
+0209 10 CreateCharacter cùng request_id → 1 character2 account tạo cùng name đồng thời → 1 winnerdelete character → không reset Heaven Test cooldownserver restart → character/state còn nguyênreconnect → không duplicate inventory/quest
+0210 Mortal Slice
+0211 Implement Q0001–Q0004:
+0212 movementinteractionorigin instanceVọng Khê shared zoneinventorygatheringNPC schedulebasic evidencedialogue conditions
+0213 Acceptance:
+0214 player có thể chơi 30 phút không cần GMNPC schedule thay đổi location đúng world stateclient fake quest flag không mở dialoguegather yield luôn server-resolved
+0215 Combat Slice
+0216 Nham Thửattack/dodge/guardserver collisionHP/death/revivelootparty baseprediction/reconciliation
+0217 Acceptance:
+0218 client gửi fake damage → ignoredspeed hack input → corrected/rejectedattack ngoài range → rejectdisconnect sau enemy death → enemy không respawn vì request retry
+0219 First Qi
+0220 Implement Q0005 và Q0010:
+0221 Dry Ravine instanceparty 1–4evidence ownershipspirit-root revealfirst cultivation
+0222 Đây là milestone phải chặn bởi ADR-SPIRIT-ROOT.
+0223 Acceptance:
+0224 solo finish được2/4 player có mechanic variationlate join theo checkpoint ruleevidence per-charactercultivation state server authoritative
+0225 Khi milestone này pass, vertical slice 120 phút đã có thể external playtest.
+0226 Living Creek
+0227 NPC macro schedulesmarket indexesriver contaminationworld rumorseason statepersonal/shared presentation
+0228 Acceptance:
+0229 world fact và personal fact không leak lẫn nhaulate join dialogue phù hợp seasonserver restart không reset world state
+0230 Sect or Road
+0231 Q0012–Q0020Vân Trúc / tán tualchemycraftingeconomyreputation/debt
+0232 Acceptance:
+0233 craft double click → consume một lầntrade/craft race → transaction sạchfaction route khác utility nhưng không stat superiority cố định
+0234 Reverse Tide
+0235 Q0024Q0028Q0031Q0035world influenceSeal / Break / Divide
+0236 Mỗi lựa chọn cá nhân được lưu riêng; server season aggregate được lưu riêng. Điều này bắt buộc vì Bible tách personal story khỏi shared world. fileciteturn1file3
+0237 Foundation Realm
+0238 Q0039three breakthrough methodsinjurypity/knowledge statefoundation epilogueseason resolve
+0239 Acceptance:
+0240 spam breakthrough → resolve một lầnmaterials bị trade đồng thời → transaction fail sạchdisconnect giữa resolve → không consume lần haifailure → character không bị xóa/mất toàn tu vi
+0241 Blocker thực tế
+0242 Blocker lớn nhất là art/content pipeline, không phải backend. Scope đã gồm nhiều map, modular player rig, NPC silhouette, combat animation, VFX, UI, audio và three-instance content; Narrative Bible cũng chủ động giới hạn content vì branch explosion là rủi ro chính. fileciteturn1file8
+0243 Bốn dữ kiện hiện chưa có khiến estimate production chưa thể chính xác:
+0244 Target device: PC browser tối thiểu và Android RAM/GPU tối thiểu chưa chốt. Điều này quyết định texture atlas, resolution, animation rig và memory budget.
+0245 CCU target: chưa biết game nhắm 200, 2.000 hay 20.000 CCU. Architecture trên cố tình cho phép scale dần mà không trả chi phí trước.
+0246 Art budget: chưa biết dùng pixel, painted 2D, Spine, Live2D hay prerendered 3D. Đây có thể thay đổi khối lượng sản xuất nhiều lần.
+0247 Commercial budget/store strategy: chưa xác định self-host, managed DB, Google Play-only hay có sideload APK.
+0248 Với các bất định hiện có, kiến trúc an toàn nhất là Phaser/TypeScript Web-first + Capacitor Android, ASP.NET Core .NET 10 LTS modular monolith, PostgreSQL 18, WSS authoritative zones, Redis/Valkey chỉ khi scale, giữ quest/world/cultivation dưới domain code của riêng Cửu Khê Giới. Cách này đủ nhỏ để solo dev hoặc nhóm 2–4 người bắt đầu code ngay, nhưng không khóa game vào một prototype architecture khó mở rộng về sau.
+0249 [1] Phaser License | Phaser
+0250 https://phaser.io/download/license?utm_source=chatgpt.com
+0251 [2] Capacitor - Cross-platform Native Runtime for Web Apps | Capacitor Documentation
+0252 https://capacitorjs.com/docs?utm_source=chatgpt.com
+0253 [3] The official .NET support policy | .NET
+0254 https://dotnet.microsoft.com/en-us/platform/support/policy?utm_source=chatgpt.com
+0255 [4] What PixiJS Is | PixiJS
+0256 https://pixijs.com/7.x/guides/basics/what-pixijs-is?utm_source=chatgpt.com
+0257 [5] Exporting for the Web — Godot Engine (4.5) documentation in English
+0258 https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html?utm_source=chatgpt.com
+0259 [6] Unity - 手册: Unity 6 的系统要求
+0260 https://docs.unity3d.com/cn/current/Manual/system-requirements.html?utm_source=chatgpt.com
+0261 [7] Unity Plans & Pricing: Pro, Personal, Enterprise, Industry | Unity
+0262 https://unity.com/products?clickref=1101lqI5x&utm_source=chatgpt.com
+0263 [8] Node.js — Node.js Releases
+0264 https://nodejs.org/en/about/previous-releases?jmp=dzone-ref&utm_source=chatgpt.com
+0265 [9] Adapter - Gateways | NestJS - A progressive Node.js framework
+0266 https://docs.nestjs.com/websockets/adapter?utm_source=chatgpt.com
+0267 [10] Release History - The Go Programming Language
+0268 https://go.dev/doc/devel/release?utm_source=chatgpt.com
+0269 [11] Authoritative Multiplayer - Heroic Labs Documentation
+0270 https://heroiclabs.com/docs/nakama/concepts/multiplayer/authoritative/?utm_source=chatgpt.com
+0271 [12] State Synchronization – Colyseus
+0272 https://docs.colyseus.io/state?utm_source=chatgpt.com
+0273 [13] PostgreSQL: Release Notes
+0274 https://www.postgresql.org/docs/release/?utm_source=chatgpt.com
+0275 [14] Security considerations for the ASP.NET Core Kestrel web server | Microsoft Learn
+0276 https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel/security-considerations?view=aspnetcore-10.0&utm_source=chatgpt.com
+0277 [15] Licenses | Redis
+0278 https://redis.io/legal/licenses/?utm_source=chatgpt.com
+0279 [16] Valkey
+0280 https://valkey.io/?trk=public_post_reshare-text&utm_source=chatgpt.com
+0281 [17] Capacitor Android Documentation | Capacitor Documentation
+0282 https://capacitorjs.com/docs/android?utm_source=chatgpt.com
+0283 [18] Meet Google Play's target API level requirement  |  Other Play guides  |  Android Developers
+0284 https://developer.android.com/google/play/requirements/target-sdk?utm_source=chatgpt.com
+0285 [19] About Android App Bundles  |  Other Play guides  |  Android Developers
+0286 https://developer.android.com/guide/app-bundle?utm_source=chatgpt.com
+0287 [20] Development Workflow | Capacitor Documentation
+0288 https://next.capacitorjs.com/docs/basics/workflow?utm_source=chatgpt.com
+0289 [21] App Capacitor Plugin API | Capacitor Documentation
+0290 https://capacitorjs.com/docs/v8/apis/app?utm_source=chatgpt.com
+0291 [22] Network Capacitor Plugin API | Capacitor Documentation
+0292 https://capacitorjs.com/docs/v8/apis/network?utm_source=chatgpt.com
+0293 [23] Security | Capacitor Documentation
+0294 https://capacitorjs.com/docs/v8/guides/security?utm_source=chatgpt.com
+0295 [24] Instrumentation | OpenTelemetry
+0296 https://opentelemetry.io/docs/languages/dotnet/instrumentation/?utm_source=chatgpt.com
+0297 [25] PostgreSQL: Documentation: 19: Chapter 25. Backup and Restore
+0298 https://www.postgresql.org/docs/current/backup.html?utm_source=chatgpt.com
+0299 [26] PostgreSQL: Documentation: 19: pg_dump
+0300 https://www.postgresql.org/docs/19/app-pgdump.html?utm_source=chatgpt.com
+0301 [27] WebSockets | Grafana k6 documentation
+0302 https://grafana.com/docs/k6/latest/using-k6/protocols/websockets/?utm_source=chatgpt.com
+0303 [28] Droplet Pricing | DigitalOcean
+0304 https://www.digitalocean.com/pricing/droplets?utm_source=chatgpt.com
+0305 [29] PostgreSQL Pricing | DigitalOcean Documentation
+0306 https://docs.digitalocean.com/products/databases/postgresql/details/pricing/?utm_source=chatgpt.com
+0307 [30] Cloud Hosting Singapore: VPS with AMD & NVMe | Hetzner
+0308 https://www.hetzner.com/cloud-singapore/?utm_source=chatgpt.com
+0309 
+0310 

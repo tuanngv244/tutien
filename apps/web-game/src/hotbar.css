@@ -1,0 +1,257 @@
+/* Two jade gauges surround the eight equip slots. Keep the basic actions independent. */
+.hud .skills {
+  left: 46%;
+  gap: 6px;
+  padding-inline: 14px;
+}
+.hud .skills button {
+  width: 59px;
+}
+.hud .skills .skill-art {
+  width: 50px;
+  height: 50px;
+}
+.hud .skills [data-kind="basic"] {
+  order: -2;
+}
+.hud .skills button[data-kind="basic"] .skill-art {
+  border-radius: 50%;
+  border-color: #af9966;
+  width: 44px;
+  height: 44px;
+}
+.hud .skills button em {
+  max-width: 57px;
+}
+.hud .skills button.depleted .skill-art b {
+  color: #a3dcff;
+}
+.hud .skills button[data-kind="art"] .skill-art {
+  border-radius: 50%;
+  border-color: #b0d4af;
+}
+.hud .skills .resource {
+  --fluid: #c43527;
+  --shade: #65100f;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  align-content: center;
+  font:
+    600 13px Georgia,
+    serif;
+  color: #fff3cf;
+  line-height: 1.25;
+  border: 3px double #f6d08a;
+  border-radius: 50%;
+  text-shadow:
+    0 1px 3px #140f06,
+    0 0 4px black;
+  background:
+    radial-gradient(ellipse at 32% 16%, #fff8 0%, transparent 21%),
+    linear-gradient(
+      to top,
+      var(--shade),
+      var(--fluid) var(--level),
+      #142329 var(--level)
+    );
+  box-shadow:
+    inset 0 0 10px 4px #0e0c09a6,
+    0 0 0 2px #4a311a,
+    0 3px 5px #110e07;
+}
+.hud .resource span {
+  font: 600 11px var(--brush);
+  white-space: nowrap;
+}
+.hud #health-orb {
+  order: -3;
+}
+.hud #mana-orb {
+  order: -3;
+  --fluid: #297ac2;
+  --shade: #112e60;
+}
+.hud .game-menu {
+  gap: 1px;
+  right: 10px;
+}
+.hud .game-menu button {
+  min-width: 50px;
+}
+.hud .game-menu .menu-art {
+  height: 42px;
+  width: 42px;
+}
+.hud .game-menu .library-art {
+  background: url("../../../art/generated/gallery/wonders.png") 28.57143% 0/800%
+    800%;
+  mask-image: radial-gradient(ellipse, black 56%, transparent 74%);
+}
+.in-duel .hud .skills {
+  left: 50%;
+  gap: 16px;
+}
+.in-duel .hud #skill-tip {
+  left: 0;
+  right: 0;
+}
+@media (max-width: 1410px) {
+  .hud .skills {
+    left: 43%;
+    gap: 5px;
+  }
+  .hud .skills button {
+    width: 53px;
+  }
+  .hud .skills .skill-art {
+    width: 46px;
+    height: 46px;
+  }
+  .hud .skills button em {
+    max-width: 52px;
+  }
+  .hud .skills .resource {
+    width: 60px;
+    height: 60px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 1250px) {
+  .hud .game-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px 0;
+  }
+  .hud .game-menu button {
+    min-width: 49px;
+    font-size: 11px;
+  }
+  .hud .skills {
+    left: 48%;
+  }
+  .hud .game-menu .menu-art {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 1050px), (max-height: 550px) {
+  .hud .skills {
+    gap: 4px;
+    padding-inline: 8px;
+    left: 47%;
+  }
+  .hud .skills button {
+    width: 39px;
+  }
+  .hud .skills .skill-art,
+  .hud .skills button[data-kind="basic"] .skill-art {
+    width: 34px;
+    height: 34px;
+  }
+  .hud .skills button em {
+    max-width: 38px;
+    font-size: 10px;
+  }
+  .hud .skills .resource {
+    width: 51px;
+    height: 51px;
+    font-size: 10px;
+  }
+  .hud .resource span {
+    font-size: 9px;
+  }
+  .hud .skills kbd {
+    top: -10px;
+    right: -4px;
+    font-size: 10px;
+    min-width: 15px;
+    height: 16px;
+    line-height: 11px;
+  }
+  .hud .skills button:nth-child(5),
+  .hud .skills button:nth-child(8) {
+    margin-left: 4px;
+  }
+}
+@media (max-width: 835px) {
+  .hud .game-menu {
+    bottom: 88px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hud .game-menu button {
+    min-width: 40px;
+    font-size: 0;
+  }
+  .hud .skills {
+    left: 53%;
+  }
+}
+@media (max-width: 730px) {
+  .hud .skills {
+    left: 50%;
+    gap: 3px;
+    padding-inline: 4px;
+  }
+  .hud .skills button {
+    width: 7vw;
+    margin: 0 !important;
+  }
+  .hud .skills .skill-art,
+  .hud .skills button[data-kind="basic"] .skill-art {
+    width: min(6.6vw, 36px);
+    height: min(6.6vw, 36px);
+  }
+  .hud .skills .resource {
+    width: 12vw;
+    height: 12vw;
+    max-width: 52px;
+    max-height: 52px;
+  }
+  .hud .skills button em {
+    max-width: 6.9vw;
+  }
+  .hud .touch-stick {
+    bottom: 100px;
+  }
+}
+@media (max-width: 550px) {
+  .hud .skills {
+    width: 98vw;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 6px;
+  }
+  .hud .skills button {
+    width: 10vw;
+  }
+  .hud .skills .skill-art,
+  .hud .skills button[data-kind="basic"] .skill-art {
+    width: 9vw;
+    height: 9vw;
+  }
+  .hud .skills button em {
+    max-width: 10vw;
+  }
+  .hud .skills:before {
+    inset: 0;
+  }
+  .hud .skills:after {
+    display: none;
+  }
+  .hud .skills [data-kind="art"],
+  .hud .skills [data-kind="relic"],
+  .hud .skills [data-kind="weapon"] {
+    order: 2;
+  }
+  .hud .skills .resource {
+    width: 26vw;
+    max-width: none;
+    height: 36px;
+    border-radius: 6px;
+  }
+  .hud .game-menu,
+  .hud .touch-stick {
+    bottom: 145px;
+  }
+}
