@@ -202,6 +202,13 @@ export class Pedestrian {
       this.actor.play("work", { x: p.x + 40, y: p.y + 50 });
     this.resting = resting;
     this.actor.image.setPosition(p.x, p.y);
-    this.actor.draw(ms);
+    const view = this.actor.image.scene.cameras.main.worldView;
+    if (
+      p.x >= view.left - 90 &&
+      p.x <= view.right + 90 &&
+      p.y >= view.top - 30 &&
+      p.y <= view.bottom + 130
+    )
+      this.actor.draw(ms);
   }
 }

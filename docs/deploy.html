@@ -1,115 +1,287 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Đưa Cửu Khê Giới lên ans-game.fun</title>
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#26352e;background:#f7f1e2}h1,h2,h3,b.brand{font-family:Georgia,serif;line-height:1.23}
-header{background:#112c27;color:#f9edd0;border-bottom:5px double #ad8650}header>div,main,footer{width:min(1040px,90%);margin:auto}
-header>div{padding:44px 0}header span,small{font-size:.78rem;font-weight:700;letter-spacing:.12em;color:#a34624}
-header span{color:#e4be77}h1{font-size:clamp(31px,5vw,56px);margin:12px 0}header p{max-width:740px}
-main{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(20px,5vw,68px);padding:25px 0}
-nav{align-self:start;position:sticky;top:24px;padding:13px 0}nav a{display:block;border-bottom:1px solid #a27b4c70;padding:8px 0;text-decoration:none;font-size:14px}a{color:#175c51;text-underline-offset:4px}
-section{border-bottom:3px double #ad86507a;padding:20px 0 26px}h2{font-size:28px;margin:2px 0 12px;color:#123d32}h3{font-size:21px;color:#74311e;margin:24px 0 5px}
-code,pre{font:14px/1.65 ui-monospace,Consolas,monospace}code{overflow-wrap:anywhere;background:#e6dac0;padding:2px 4px}
-pre{white-space:pre;overflow:auto;background:#132e29;color:#ffedc9;border-left:4px solid #b78847;margin:8px 0 15px;padding:14px}
-aside{padding:12px 16px;background:#f2e2c7;color:#77341b;border-left:3px solid #9b4626}li{margin-bottom:.5em}footer{padding-bottom:44px;font-size:14px}
-@media(max-width:740px){main{display:block}nav{position:static;display:flex;flex-wrap:wrap;gap:0 16px}header>div{padding:26px 0}body{font-size:15px}}
-@media print{nav{display:none}main{display:block}header,pre{background:white;color:black}pre{white-space:pre-wrap;overflow-wrap:anywhere}section{break-inside:avoid}}
-</style></head>
-<body><header><div><span>CỬU KHÊ GIỚI　·　VỤ MẠCH　/　VẬN HÀNH</span><h1>Đưa game lên ans-game.fun</h1>
-<p>Hướng dẫn thay Duckpilot trên VPS Linux đang dùng Nginx và Docker Compose. Sau khi chép mã nguồn, chạy <strong>sudo bash deploy.sh</strong> để build, kiểm tra và chuyển dịch vụ.</p></div></header>
-<main><nav aria-label="Nội dung"><a href="#check">01　Kiểm tra VPS</a><a href="#copy">02　Chép game</a><a href="#nginx">03　Nginx và TLS</a><a href="#run">04　Chạy một lần</a><a href="#admin">05　Mở CMS</a><a href="#data">06　Cập nhật và lưu</a><a href="#rollback">07　Quay lại</a><a href="#errors">08　Xử lý lỗi</a></nav><article>
-<section id="check"><small>01　TRÊN VPS</small><h2>Kiểm tra dịch vụ hiện tại</h2>
-<p>Đã đối chiếu <code>make-money/duckpilot/compose.yaml</code>, <code>deploy.sh</code> và README của Duckpilot. Repo cũ dùng <strong>https://ans-game.fun → Nginx → 127.0.0.1:5454</strong>. Cần kiểm tra máy thật trước khi chuyển. Script giữ nguyên DNS, chứng chỉ và cấu hình Nginx.</p>
-<pre>sudo docker version
-sudo docker compose version
-sudo docker ps --format 'table {{.Names}}\t{{.Ports}}'
-sudo nginx -t
-sudo ss -ltnp | grep -E ':5454|:5089|:443'
-df -h / /var/lib/docker
-curl -fsS https://ans-game.fun/api/health</pre>
-<p>Lần đầu, tìm dịch vụ <code>duckpilot</code> trên 127.0.0.1:5454. Cổng 5089 cần trống. Khi cập nhật game, hai cổng sẽ do dịch vụ <code>cuukhe-game</code> giữ và địa chỉ kiểm tra đổi thành <code>/health</code>. Cần Docker Engine, Compose v2, Bash, tar, curl và flock. Máy cần truy cập npm, NuGet và kho image Docker, Microsoft.</p>
-<aside>Chụp snapshot VPS hoặc sao lưu volume Duckpilot trước khi chuyển. Giữ chung SQLite và master.key. Giữ thư mục Duckpilot để có thể khởi động lại. Game có tài khoản, mật khẩu CMS và bản lưu riêng.</aside>
-<p>Nếu VPS mới hoàn toàn, trỏ DNS về VPS, cài Docker theo <a href="https://docs.docker.com/engine/install/ubuntu/">hướng dẫn Docker cho Ubuntu</a> rồi cấu hình HTTPS cho Nginx trước bước 04. Chỉ mở HTTP, HTTPS và SSH theo chính sách máy. Dùng Docker Engine từ 28 trở lên để tránh giới hạn của các bản cũ khi <a href="https://docs.docker.com/engine/network/port-publishing/">bind cổng localhost</a>.</p>
-</section>
-<section id="copy"><small>02　TỪ THƯ MỤC TUTIEN TRÊN MÁY CÁ NHÂN</small><h2>Chép vào thư mục riêng</h2>
-<p>Thay <code>user@VPS_IP</code> bằng tài khoản SSH. Lệnh chỉ gửi mã nguồn và tài nguyên cần thiết. Không gửi bản lưu thử hoặc mật khẩu trên máy phát triển.</p>
-<pre>ssh user@VPS_IP 'mkdir -p ~/tutien'
-tar --exclude=node_modules --exclude=bin --exclude=obj \
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e29">
+  <title>Triển khai game trên VPS · Cửu Khê Giới</title>
+  <style>
+    * { box-sizing: border-box }
+    :root { --ink:#183d33; --red:#89391f; --line:#cdbd99; --paper:#faf6eb; --serif:Georgia,"Times New Roman",serif }
+    body { margin:0; background:#f2eddf; color:#303c34; font:16px/1.6 system-ui,sans-serif }
+    main,header>div,footer { width:min(850px,91%); margin:auto }
+    header { background:linear-gradient(90deg,#102e29 10%,#102e29d9 57%,#102e2980),#123b32 url("../art/generated/intro/valley.png") center 46%/cover; color:#fff4d8; border-bottom:5px double #c7a269 }
+    header>div { padding:32px 0 28px }
+    .brand { font-size:12px; font-weight:700; letter-spacing:.17em; color:#f4cc88 }
+    h1,h2,h3 { font-family:var(--serif); line-height:1.18; text-wrap:balance }
+    h1 { font-size:clamp(32px,5vw,46px); margin:10px 0 6px }
+    h2 { font-size:clamp(22px,3vw,27px); color:var(--ink); margin:0 0 12px }
+    h3 { font-size:20px; color:var(--red); margin:20px 0 4px }
+    p { margin:7px 0 12px }
+    header p { margin:0; color:#e3e8dc }
+    main { padding-top:26px; overflow-wrap:anywhere }
+    a { color:#155f52; text-underline-offset:3px }
+    a:hover { color:var(--red) }
+    a,button,summary { touch-action:manipulation }
+    :focus-visible { outline:3px solid #cb782d; outline-offset:3px }
+    code,pre { font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace }
+    code { color:#5d381d; background:#8650220e; padding:1px 3px }
+    .start { background:var(--paper); padding:clamp(16px,3vw,28px); border:1px solid var(--line); box-shadow:0 6px 20px #3f2a0810 }
+    .step { color:var(--red); margin-right:10px; font-size:.86em; font-variant-numeric:lining-nums }
+    .choose { display:flex; flex-wrap:wrap; border-bottom:1px solid var(--line); margin-bottom:12px }
+    .choose[hidden] { display:none }
+    button { cursor:pointer; font:inherit; font-weight:650; border:0 }
+    .choose button { flex:1; background:none; color:#42564e; padding:10px 4px; min-height:44px; border-bottom:3px solid transparent }
+    .choose button[aria-pressed=true] { color:var(--red); border-color:var(--red); background:linear-gradient(transparent,#b884311a) }
+    .choose button:hover { background:#ba83301a }
+    .terminal { margin:12px 0; color:#fff1c9; background:#102c28; border:1px solid #365446; box-shadow:0 2px 4px #3320000c; min-width:0 }
+    .bar { padding:4px 7px 4px 16px; background:#1b3b34; display:flex; justify-content:space-between; align-items:center; gap:6px; color:#d2e2d5; font-size:13px }
+    .bar span { font-weight:600 }
+    .bar button { background:transparent; color:#ffdb96; border:1px solid #ad905b; padding:6px 11px; min-height:34px; flex:none }
+    .bar button:hover,.bar button:focus-visible { background:#36534a }
+    pre { padding:14px 16px; margin:0; white-space:pre-wrap; overflow-wrap:anywhere; tab-size:2 }
+    .terminal pre:only-child { border-left:3px solid #bd995b }
+    .note { border-left:3px solid #a34a29; color:#6d331d; padding:7px 12px; background:#f3e6cd; font-size:14px }
+    .verify { margin-top:20px; padding-top:18px; border-top:3px double var(--line) }
+    .links { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px }
+    .links a:first-child { background:var(--ink); color:#fff2c9; padding:9px 18px; text-decoration:none; font-weight:650 }
+    .links a:first-child:hover { background:#265649 }
+    .more { padding:26px 0 0 }
+    details { border-top:1px solid var(--line); scroll-margin-top:16px }
+    summary { list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 0; color:var(--ink); cursor:pointer; font-weight:650 }
+    summary::-webkit-details-marker { display:none }
+    summary::after { content:"+"; font:24px/1 var(--serif); color:var(--red) }
+    details[open] summary::after { content:"−" }
+    summary:hover,details[open] summary { color:var(--red) }
+    details[open] { padding-bottom:12px }
+    details p,li { font-size:15px }
+    ul { padding-left:21px }
+    li { margin:8px 0 }
+    footer { border-top:1px solid var(--line); padding:18px 0 34px; font-size:14px }
+    @media(max-width:580px){
+      header>div { padding:23px 0 }
+      main { padding-top:16px }
+      body { font-size:15px }
+      .choose button { font-size:13px; line-height:1.3; padding:9px 3px }
+      .bar { padding-left:10px }
+      .bar button { min-height:40px }
+      pre { font-size:13px; padding:12px }
+    }
+    @media print {
+      header,.terminal,.bar,.links a:first-child { background:white; color:black }
+      header p,.brand { color:#333 }
+      .bar button,.choose,footer { display:none }
+      .terminal { break-inside:avoid }
+      .start { box-shadow:none }
+    }
+  </style>
+</head>
+<body>
+<header><div>
+  <div class="brand">CỬU KHÊ GIỚI　·　VỤ MẠCH</div>
+  <h1>Đưa game lên ans-game.fun</h1>
+  <p>VPS đã có Docker Compose, Nginx và HTTPS. Script sẽ tự build web và máy chủ trong Docker.</p>
+</div></header>
+
+<main>
+  <section class="start" id="run">
+    <h2><span class="step">01</span>Chạy lệnh trên VPS</h2>
+    <p>Đăng nhập SSH vào VPS, chọn trường hợp của bạn rồi dán cả khối lệnh vào Terminal.</p>
+    <div class="choose" role="group" aria-label="Mã nguồn trên VPS" hidden>
+      <button type="button" aria-pressed="true" aria-controls="ready">Đã có mã</button>
+      <button type="button" aria-pressed="false" aria-controls="first">Tải lần đầu</button>
+      <button type="button" aria-pressed="false" aria-controls="update">Cập nhật Git</button>
+    </div>
+    <div id="ready" class="mode">
+      <p>Vào thư mục chứa <code>deploy.sh</code> trên VPS (ví dụ <code>cd ~/tutien</code>), rồi chạy lệnh sau.</p>
+      <div class="terminal" data-label="VPS · Thư mục game"><pre>sudo bash deploy.sh</pre></div>
+    </div>
+    <div id="first" class="mode">
+      <p>Dùng khi VPS chưa có thư mục <code>~/tutien</code>. Git sẽ tải nhánh <code>main</code> từ GitHub.</p>
+      <div class="terminal" data-label="VPS · Tải và triển khai"><pre>git clone --depth 1 --branch main https://github.com/tuanngv244/tutien.git ~/tutien &amp;&amp;
+cd ~/tutien &amp;&amp;
+sudo bash deploy.sh</pre></div>
+      <p>Nếu VPS chưa có quyền đọc kho GitHub, xem <a href="#copy">cách chép từ máy cá nhân</a>.</p>
+    </div>
+    <div id="update" class="mode">
+      <p>Dùng khi đã đưa bản mới lên GitHub và VPS đang dùng nhánh <code>main</code> trong <code>~/tutien</code>.</p>
+      <div class="terminal" data-label="VPS · Cập nhật và triển khai"><pre>cd ~/tutien &amp;&amp;
+git pull --ff-only origin main &amp;&amp;
+sudo bash deploy.sh</pre></div>
+      <p>Nếu Git báo xung đột, lệnh sẽ dừng trước khi triển khai. Kiểm tra thay đổi trên VPS bằng <code>git status</code>.</p>
+    </div>
+    <aside class="note"><strong>Chuyển từ DuckPilot lần đầu?</strong> <a href="#nginx">Kiểm tra dòng X-Real-IP trong Nginx</a> trước khi chạy để tránh lỗi 403. Khi bản mới chạy thử thành công, script sẽ dừng DuckPilot và chuyển tên miền sang game.</aside>
+
+    <div class="verify">
+      <h2><span class="step">02</span>Kiểm tra game</h2>
+      <p>Chờ dòng <strong>Game đã sẵn sàng tại https://ans-game.fun</strong>. Mở game, vào nhân vật và thử di chuyển khi thấy <strong>Đã kết nối</strong>.</p>
+      <div class="links">
+        <a href="https://ans-game.fun/" target="_blank" rel="noopener">Mở game ↗</a>
+        <a href="https://ans-game.fun/health" target="_blank" rel="noopener">Kiểm tra máy chủ ↗</a>
+        <a href="#admin">Cách vào trang quản trị</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="more" aria-label="Hướng dẫn bổ sung">
+    <details id="admin">
+      <summary>Đăng nhập CMS qua SSH</summary>
+      <p>Trên VPS, lấy mật khẩu của tài khoản <code>admin</code>. Giữ riêng mật khẩu này.</p>
+      <div class="terminal" data-label="VPS · Xem mật khẩu"><pre>sudo docker compose -f /opt/cuukhe-runtime/compose.yaml exec -T game cat /app/state/admin-password.txt</pre></div>
+      <p>Mở một Terminal mới trên máy cá nhân. Thay <code>user@VPS_IP</code> bằng địa chỉ SSH của bạn rồi giữ cửa sổ này mở.</p>
+      <div class="terminal" data-label="Máy cá nhân · Kết nối CMS"><pre>ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:5089:127.0.0.1:5089 user@VPS_IP</pre></div>
+      <p>Mở <a href="http://127.0.0.1:5089/admin/" target="_blank" rel="noopener">http://127.0.0.1:5089/admin/</a> để đăng tin và mở sự kiện. Dùng đúng địa chỉ này. Khi xong, đăng xuất và nhấn <code>Ctrl+C</code> trong cửa sổ SSH.</p>
+    </details>
+
+    <details id="errors">
+      <summary>Deploy lỗi hoặc game không kết nối</summary>
+      <p><strong>Container trả 200 nhưng tên miền báo 403?</strong> Xem <a href="#nginx">cách sửa Nginx</a>. Nếu script đã quay lại DuckPilot, lệnh dưới đây sẽ kiểm tra dịch vụ đang chạy, không thể hiện lỗi của lần deploy trước.</p>
+      <div class="terminal" data-label="VPS · Thư mục game"><pre>bash deploy.sh --diagnose</pre></div>
+      <p>Nếu thấy <code>ORIGIN_REJECTED</code>, kiểm tra Host, X-Real-IP và Origin. Nếu thấy yêu cầu xác minh trình duyệt, tra Ray ID trong sự kiện bảo mật Cloudflare. <a href="https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/detect-response/">Cách nhận diện trang xác minh</a>.</p>
+      <p>Xem trạng thái và 40 dòng log gần nhất nếu đã có file Compose.</p>
+      <div class="terminal" data-label="VPS · Kiểm tra dịch vụ"><pre>sudo docker ps --format 'table {{.Names}}\t{{.Ports}}'
+sudo docker compose -f /opt/cuukhe-runtime/compose.yaml ps
+sudo docker compose -f /opt/cuukhe-runtime/compose.yaml logs --tail=40 game
+curl -fsS https://ans-game.fun/health</pre></div>
+      <ul>
+        <li><strong>Thiếu tệp hoặc build lỗi.</strong> Kiểm tra thư mục mã nguồn có đủ <code>art/generated</code> và dung lượng đĩa với <code>df -h</code>. Nếu lần đầu build lỗi, xem lỗi ngay trong Terminal vì có thể chưa có file Compose.</li>
+        <li><strong>Cổng bị chiếm.</strong> Game dùng <code>127.0.0.1:5454</code> và CMS dùng <code>127.0.0.1:5089</code>. Xác định dịch vụ đang giữ cổng trước khi thay đổi.</li>
+        <li><strong>502, 403 hoặc liên tục kết nối lại.</strong> Xem <a href="#nginx">cấu hình Nginx</a>. Nếu chuyển dịch vụ thất bại, script sẽ thử mở lại dịch vụ trước đó. Kiểm tra log để xác nhận.</li>
+        <li><strong>CMS báo 404 trên tên miền.</strong> Mở bằng <a href="#admin">đường hầm SSH</a>.</li>
+      </ul>
+    </details>
+
+    <details id="check">
+      <summary>Chỉ kiểm tra cấu hình, chưa triển khai</summary>
+      <div class="terminal" data-label="VPS · Thư mục game"><pre>bash deploy.sh --check</pre></div>
+      <p>Lệnh kiểm tra các tệp cần thiết và cú pháp Compose. DNS, HTTPS và WebSocket được kiểm tra khi triển khai thật.</p>
+    </details>
+
+    <details id="copy">
+      <summary>Chép mã từ máy cá nhân nếu không dùng Git</summary>
+      <p>Chạy tại thư mục dự án trên máy cá nhân. Thay <code>user@VPS_IP</code> bằng địa chỉ SSH. Lệnh tạo thư mục mới trên VPS để tránh lẫn tệp cũ, bỏ qua <code>.local</code> và <code>.env</code>.</p>
+      <div class="terminal" data-label="Máy cá nhân · Gửi mã nguồn"><pre>tar --exclude=node_modules --exclude=bin --exclude=obj \
   --exclude=.local --exclude='.env*' --exclude=.git \
   -czf - deploy.sh package.json package-lock.json tsconfig.json \
   playwright.config.ts apps/game-server apps/web-game content packages \
-  art/manifest.json art/generated scripts/validate-content.mjs \
-  tests/browser docs/deploy.html | ssh user@VPS_IP 'tar -xzf - -C ~/tutien'</pre>
-<p>Với bản cập nhật có đổi tên hoặc bỏ tệp, chép vào thư mục nguồn mới, ví dụ <code>~/tutien-next</code>. Dữ liệu chạy được giữ riêng trong Docker.</p>
-</section>
-<section id="nginx"><small>03　CHỈ SỬA NẾU THIẾU</small><h2>Đối chiếu Nginx</h2>
-<p>Kiểm tra khối HTTPS có <code>server_name ans-game.fun</code> bằng <code>sudo nginx -T</code> trên VPS. Giữ nguyên chứng chỉ. Game cần Host, IP nguồn và <a href="https://nginx.org/en/docs/http/websocket.html">chuyển tiếp WebSocket</a>. Nếu cấu hình đã đủ, bỏ qua bước sửa. Nếu thiếu, sao lưu file cấu hình và cập nhật bên trong khối HTTPS hiện tại. Tránh khai báo hai lần cùng một location.</p>
-<pre>location / {
-    proxy_pass http://127.0.0.1:5454;
-    proxy_set_header Host $host;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-Proto $scheme;
-}
+  art/manifest.json art/generated scripts/validate-content.mjs tests/browser |
+ssh user@VPS_IP 'dir=$(mktemp -d "$HOME/tutien.XXXXXXXX") &amp;&amp; tar -xzf - -C "$dir" &amp;&amp; echo "cd $dir &amp;&amp; sudo bash deploy.sh"'</pre></div>
+      <p>Nếu gửi thành công, sao chép dòng <code>cd … &amp;&amp; sudo bash deploy.sh</code> vừa in ra và chạy trong phiên SSH trên VPS. Mỗi lần gửi tạo một thư mục riêng.</p>
+    </details>
 
-location /world/ {
+    <details id="nginx">
+      <summary>Sửa lỗi 403 khi chuyển từ DuckPilot · Nginx và WebSocket</summary>
+      <p>Trong tệp Nginx đang dùng cho <code>ans-game.fun</code>, tìm <code>location /</code> trỏ đến <code>127.0.0.1:5454</code>. Nếu đã có <code>proxy_set_header Host $host;</code> thì chỉ cần thêm dòng sau ngay dưới nó một lần.</p>
+      <div class="terminal" data-label="Nginx · Thêm vào tệp cấu hình"><pre>proxy_set_header X-Real-IP $remote_addr;</pre></div>
+      <p>Kiểm tra nội bộ của script tự gửi header này. Khi truy cập qua tên miền, Nginx phải đặt lại giá trị cho game. Nếu thiếu hoặc sai địa chỉ IP, game trả 403.</p>
+      <div class="terminal" data-label="VPS · Sau khi lưu tệp"><pre>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</pre></div>
+      <p>Khi Nginx nạp thành công, <a href="#run">chạy lại lệnh triển khai</a> từ thư mục game. Kiểm tra WebSocket không kèm vé sẽ nhận <code>401 INVALID_TICKET</code> đúng như dự kiến.</p>
+      <h3>Mẫu đối chiếu cho cấu hình một location</h3>
+      <p>Giữ chứng chỉ và khối <code>server</code> hiện tại. Không dán thêm một <code>location /</code> thứ hai.</p>
+      <div class="terminal" data-label="Nginx · Trong khối server HTTPS"><pre>location / {
     proxy_pass http://127.0.0.1:5454;
     proxy_http_version 1.1;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
+    proxy_cache_bypass $http_upgrade;
     proxy_read_timeout 90s;
-}</pre>
-<p>Kiểm tra các quy tắc cũ có bắt riêng <code>/v1/</code>, <code>/assets/</code> hay <code>/health</code> hay không. Các đường dẫn này cũng phải đến game. Tắt cache với HTML, API và WebSocket. Giữ CMS ở localhost. Sau khi sửa, chạy</p>
-<pre>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</pre>
-</section>
-<section id="run"><small>04　TRÊN VPS</small><h2>Chuyển dịch vụ</h2>
-<pre>cd ~/tutien
-bash deploy.sh --check
-sudo bash deploy.sh</pre>
-<p><code>--check</code> xác nhận tệp và cấu hình Compose. Lệnh tiếp theo build web và .NET 10 trong Docker, chạy thử trên cổng tạm với dữ liệu riêng, xác định chủ cổng 5454, rồi mới dừng container cũ. Game dùng dự án Compose <code>cuukhe</code>. Khi chuyển sẽ có một khoảng gián đoạn ngắn. Người chơi cần đăng nhập lại sau lần khởi động mới.</p>
-<p>Script kiểm tra game nội bộ, HTTPS và phản hồi khi mở WebSocket thiếu vé. Nếu lỗi sau lúc chuyển, script thử mở lại Duckpilot hoặc image game trước. Giữ bản ghi lỗi để kiểm tra. Khi thành công, mở <a href="https://ans-game.fun/">ans-game.fun</a> trong cửa sổ riêng, tạo nhân vật, chờ “Đã kết nối”, đi vài bước rồi tải lại để kiểm tra bản lưu.</p>
-<pre>curl -fsS https://ans-game.fun/health
-sudo docker compose -f /opt/cuukhe-runtime/compose.yaml ps
-sudo docker compose -f /opt/cuukhe-runtime/compose.yaml logs --tail=40 game</pre>
-</section>
-<section id="admin"><small>05　SỔ QUẢN THÀNH</small><h2>Quản trị qua đường hầm SSH</h2>
-<p>Trên máy cá nhân, giữ cửa sổ này mở trong lúc quản trị.</p>
-<pre>ssh -N -L 127.0.0.1:5089:127.0.0.1:5089 user@VPS_IP</pre>
-<p>Trong một phiên SSH khác trên VPS, đọc mật khẩu tự sinh. Tránh ghi mật khẩu vào tin nhắn hoặc ảnh chụp.</p>
-<pre>sudo docker compose -f /opt/cuukhe-runtime/compose.yaml exec -T game cat /app/state/admin-password.txt</pre>
-<p>Truy cập <a href="http://127.0.0.1:5089/admin/">http://127.0.0.1:5089/admin/</a> với tên <code>admin</code>. Dùng đúng địa chỉ này để khớp Host và Origin. Đường dẫn quản trị trên tên miền game trả về 404.</p>
-<ul><li><strong>Cáo thị</strong> cho phép đăng, thay và gỡ một dòng tin hệ thống.</li><li><strong>Sự kiện</strong> cho phép chọn quà, số lượng 1–99 và thời hạn 1–720 giờ. Xác nhận để mở ngay, tối đa sáu hội cùng lúc. Người chơi bấm dòng chạy hoặc phím L và chọn tham gia. Mỗi nhân vật, kể cả khách, nhận một lần. Theo dõi số lượt nhận hoặc kết thúc sớm tại Sổ phát thưởng.</li><li><strong>Nhật ký</strong> lưu hoạt động quản trị gần đây. Đăng xuất và đóng phiên SSH sau khi dùng.</li></ul>
-</section>
-<section id="data"><small>06　DỮ LIỆU</small><h2>Cập nhật và sao lưu</h2>
-<p>Chép bản mới và chạy lại bước 04. Bản lưu nằm ở <code>/app/state/game-state.json</code> trên <a href="https://docs.docker.com/engine/storage/volumes/">volume Docker</a> <code>cuukhe_world</code>. Mỗi lần cập nhật có cấu hình cũ, script sao chép file JSON nếu đã có và cấu hình vào <code>/opt/cuukhe-runtime/backups/&lt;giờ UTC&gt;/</code>. Hãy lưu bản sao được bảo vệ ở máy khác và kiểm tra dung lượng định kỳ.</p>
-<aside>Bản thử dùng một tiến trình ghi JSON. Chỉ chạy một bản game trên volume. Tránh dùng <code>down -v</code>, xóa volume hay dọn các container đã dừng khi còn cần quay lại Duckpilot. Mật khẩu CMS nằm trong cùng volume và cần sao lưu riêng với quyền truy cập hạn chế.</aside>
-<h3>Khôi phục bản lưu khi cần</h3>
-<p>Khôi phục sẽ thay thế dữ liệu hiện tại. Kiểm tra bản sao, dừng game và lưu dữ liệu hiện tại trước. Thay <code>THOI_DIEM</code> bằng thư mục sao lưu đã chọn.</p>
-<pre>sudo -i
-cd /opt/cuukhe-runtime
-umask 077
-save=backups/THOI_DIEM/game-state.json
-test -s "$save" &amp;&amp; python3 -m json.tool "$save" &gt;/dev/null</pre>
-<p>Chỉ tiếp tục nếu bước kiểm tra trên thành công và bản lưu đúng phiên bản.</p>
-<pre>docker compose stop game
-docker compose cp game:/app/state/game-state.json "./before-restore-$(date +%s).json"
-docker compose run --rm -T --no-deps --entrypoint sh game \
-  -ec 'cat &gt; state/recovery.tmp; test -s state/recovery.tmp; mv state/recovery.tmp state/game-state.json' &lt;"$save"
-docker compose up -d game
-exit</pre>
-</section>
-<section id="rollback"><small>07　DỰ PHÒNG</small><h2>Quay lại Duckpilot</h2>
-<p>Nếu trước đó script đã chuyển từ Duckpilot và container cũ vẫn còn, chạy lệnh sau ở thư mục mã nguồn. Lệnh dừng game, mở lại đúng container đã ghi nhận và kiểm tra <code>/api/health</code>. Dữ liệu hai ứng dụng vẫn tách riêng.</p>
-<pre>cd ~/tutien
-sudo bash deploy.sh --duckpilot</pre>
-<p>Nếu container cũ đã bị xóa, cần dùng bản sao và quy trình phục hồi riêng của Duckpilot. Tránh chạy đồng thời hai dịch vụ cùng giữ cổng 5454.</p></section>
-<section id="errors"><small>08　KHI CÓ LỖI</small><h2>Kiểm tra theo triệu chứng</h2>
-<ul><li><strong>502 hoặc sai trang</strong> — Kiểm tra container nào đang dùng cổng 5454 và khối HTTPS đã chọn. Xóa cache HTML cũ nếu dùng CDN.</li>
-<li><strong>403 khi đăng nhập</strong> — Kiểm tra Host, X-Real-IP và tên miền chính xác. Chuyển www về tên miền gốc nếu có.</li>
-<li><strong>Màn hình kết nối lại</strong> — Xem kết nối <code>/world/connect</code> trong công cụ trình duyệt. Sau khi có vé hợp lệ, phản hồi cần là 101. Kiểm tra Upgrade và Connection tại mọi proxy.</li>
-<li><strong>CMS không mở</strong> — Kiểm tra đường hầm SSH, cổng 5089 và đường dẫn /admin/ trên địa chỉ 127.0.0.1.</li>
-<li><strong>Lỗi build</strong> — Kiểm tra dung lượng đĩa, kết nối tới kho gói, phiên bản Compose và thư mục art/generated. Lỗi trước bước chuyển cổng giữ dịch vụ cũ đang chạy.</li></ul></section>
-</article></main><footer>Cửu Khê Giới · Vụ Mạch　/　Bản thử có lưu hành trình</footer></body></html>
+}</pre></div>
+      <p>Nếu tách riêng <code>/world/</code>, <code>/v1/</code>, <code>/assets/</code> hoặc <code>/health</code>, kiểm tra Host và X-Real-IP trong từng khối chuyển tiếp tới game. Xem <a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_set_header">quy tắc kế thừa header của Nginx</a>.</p>
+    </details>
+
+    <details id="data">
+      <summary>Dữ liệu người chơi và bản sao lưu</summary>
+      <p>Game lưu trong volume <code>cuukhe_world</code> tại <code>/app/state/game-state.json</code>. Tài khoản thử tạo trên máy cá nhân không tự chuyển lên VPS. Tránh xóa volume hoặc chạy <code>docker compose down -v</code>.</p>
+      <p>Khi đã có Compose cũ, script lưu cấu hình và bản lưu hiện có trong <code>/opt/cuukhe-runtime/backups/</code> theo giờ UTC. Mật khẩu CMS cần sao lưu riêng.</p>
+      <div class="terminal" data-label="VPS · Liệt kê bản sao"><pre>sudo ls -lt /opt/cuukhe-runtime/backups/</pre></div>
+      <h3>Khôi phục khi cần</h3>
+      <p class="note">Khôi phục sẽ ghi đè tiến trình hiện tại. Chọn đúng thư mục và kiểm tra phiên bản trước khi tiếp tục.</p>
+      <p>Chạy <code>sudo -i</code> để vào phiên root trên VPS. Thay <code>THOI_DIEM</code> bằng tên thư mục đã chọn. Khối lệnh kiểm tra JSON và lưu một bản hiện tại trước khi thay thế.</p>
+      <div class="terminal" data-label="VPS · Phiên root"><pre>(
+  set -e
+  cd /opt/cuukhe-runtime
+  umask 077
+  save=backups/THOI_DIEM/game-state.json
+  test -s "$save"
+  python3 -m json.tool "$save" &gt;/dev/null
+  docker compose stop game
+  trap 'docker compose up -d game' EXIT
+  docker compose cp game:/app/state/game-state.json "./before-restore-$(date +%s).json"
+  docker compose run --rm -T --no-deps --entrypoint sh game \
+    -ec 'cat &gt; state/recovery.tmp; test -s state/recovery.tmp; mv state/recovery.tmp state/game-state.json' &lt;"$save"
+)</pre></div>
+      <p>Kiểm tra lại <a href="https://ans-game.fun/health">/health</a> và nhân vật, rồi gõ <code>exit</code> để thoát phiên root.</p>
+    </details>
+
+    <details id="rollback">
+      <summary>Dừng game và mở lại Duckpilot</summary>
+      <p>Chỉ dùng khi cần trả cổng 5454 cho Duckpilot và container cũ vẫn còn. Lệnh sử dụng mã container mà script đã ghi lại khi chuyển dịch vụ.</p>
+      <div class="terminal" data-label="VPS · Thư mục game"><pre>sudo bash deploy.sh --duckpilot</pre></div>
+      <p>Lệnh này chuyển về Duckpilot. Dữ liệu game vẫn nằm trong volume riêng.</p>
+    </details>
+  </section>
+</main>
+<footer>Cửu Khê Giới · <a href="../deploy.sh">Xem deploy.sh</a>　·　<a href="#run">Về lệnh triển khai ↑</a></footer>
+<script>
+  const chooser = document.querySelector(".choose");
+  const choices = chooser.querySelectorAll("button");
+  function selectMode(button) {
+    for (const choice of choices) {
+      choice.setAttribute("aria-pressed", String(choice === button));
+      document.getElementById(choice.getAttribute("aria-controls")).hidden = choice !== button;
+    }
+  }
+  chooser.hidden = false;
+  for (const button of choices) button.onclick = () => selectMode(button);
+  selectMode(choices[0]);
+
+  function revealSection() {
+    const section = document.getElementById(location.hash.slice(1));
+    if (section instanceof HTMLDetailsElement) {
+      section.open = true;
+      section.scrollIntoView({block:"start"});
+    }
+  }
+  window.addEventListener("hashchange", revealSection);
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", () => {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target instanceof HTMLDetailsElement) target.open = true;
+    });
+  });
+  revealSection();
+
+  for (const block of document.querySelectorAll(".terminal")) {
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const label = document.createElement("span");
+    label.textContent = block.dataset.label;
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.textContent = "Sao chép";
+    copy.setAttribute("aria-live", "polite");
+    const pre = block.querySelector("pre");
+    let reset;
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        copy.textContent = "Đã chép ✓";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copy.textContent = "Nhấn Ctrl/Cmd + C";
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => copy.textContent = "Sao chép", 2400);
+    };
+    bar.append(label, copy);
+    block.prepend(bar);
+  }
+</script>
+</body>
+</html>

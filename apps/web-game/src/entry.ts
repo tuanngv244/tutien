@@ -17,7 +17,7 @@ export const entryMarkup = `
     <div class="gate-box">
       <form id="account-form" hidden>
         <div class="gate-modes"><button type="button" id="login-mode" aria-pressed="true">Đăng nhập</button><button type="button" id="register-mode" aria-pressed="false">Đăng ký</button></div>
-        <input aria-label="Tài khoản" name="username" placeholder="Tài khoản" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" title="3–24 chữ cái không dấu, số hoặc _">
+        <input aria-label="Tài khoản" name="username" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="Tài khoản" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" title="3–24 chữ cái không dấu, số hoặc _">
         <input aria-label="Mật khẩu" name="password" type="password" placeholder="Mật khẩu" required minlength="8" maxlength="128" autocomplete="current-password">
         <input aria-label="Nhập lại mật khẩu" name="repeat" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" disabled hidden>
         <button id="account-submit" class="lacquer">Đăng nhập</button>

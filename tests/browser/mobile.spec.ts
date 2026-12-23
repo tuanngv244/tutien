@@ -67,7 +67,14 @@ test("Điện thoại · xoay, đi, né đỡ, nhận nhiệm vụ và mở thư
       "evade-touch",
       "block-touch",
       "art-slot1",
+      "art-slot2",
+      "art-slot3",
       "art-slot4",
+      "charm1",
+      "charm2",
+      "charm3",
+      "armed",
+      "fold-quest",
       "blood",
       "vigor",
     ]) {
@@ -156,5 +163,163 @@ test.describe("Khung thử trên máy tính", () => {
       path: "test-results/phone-preview.png",
       animations: "disabled",
     });
+  });
+});
+
+test.describe("Màn hình mật độ cao", () => {
+  test.use({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 3 });
+  test("Kích thước tranh, bàn phím, thu gọn và phóng bản đồ quanh nhân vật", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const field = async (selector: string) => {
+      const input = page.locator(selector);
+      await input.tap();
+      await expect(input).toBeFocused();
+      await expect(input).toHaveCSS("font-size", "16px");
+      await page.evaluate(() => {
+        const view = visualViewport!;
+        Object.defineProperty(view, "height", {
+          value: 164,
+          configurable: true,
+        });
+        Object.defineProperty(view, "offsetTop", {
+          value: 36,
+          configurable: true,
+        });
+        view.dispatchEvent(new Event("resize"));
+      });
+      await expect(page.locator("html")).toHaveClass(/keyboard-open/);
+      await expect
+        .poll(() =>
+          input.evaluate((el) => {
+            const r = el.getBoundingClientRect();
+            return r.top >= 36 && r.bottom <= 200;
+          }),
+        )
+        .toBeTruthy();
+      await expect(input).toBeFocused();
+      await page.screenshot({
+        path:
+          "test-results/phone-input-" +
+          selector.replace(/[^a-z]/g, "") +
+          ".png",
+        scale: "css",
+      });
+      await page.evaluate(() => {
+        const view = visualViewport!;
+        Reflect.deleteProperty(view, "height");
+        Reflect.deleteProperty(view, "offsetTop");
+        view.dispatchEvent(new Event("resize"));
+      });
+      await expect(page.locator("html")).not.toHaveClass(/keyboard-open/);
+      await input.blur();
+    };
+    await field("[name=password]");
+    await page.locator("#open-game").tap();
+    await field("#character-name");
+    await page
+      .locator("#character-name")
+      .fill("Sơn " + String(Date.now()).slice(-6));
+    await page.locator("#review-button").tap();
+    await page.locator("#enter-button").tap();
+    await expect(page.locator("#network-status")).toHaveText("Đã kết nối");
+    const canvas = page.locator("#world canvas");
+    await expect
+      .poll(() =>
+        canvas.evaluate((c: HTMLCanvasElement) => [
+          c.width,
+          c.height,
+          c.clientWidth,
+          c.clientHeight,
+        ]),
+      )
+      .toEqual([1688, 780, 844, 390]);
+    await expect.poll(() => page.workers().length).toBeGreaterThan(0);
+    await page.locator("#fold-quest").tap();
+    await expect(page.locator("#quest-panel")).toBeHidden();
+    await page.screenshot({ path: "test-results/phone-retina.png" });
+    // Tap the contact's painted position, measured in CSS pixels at 3x DPR.
+    await page.touchscreen.tap(338, 78);
+    await expect(page.locator("#interact")).toContainText("Lương Tế An");
+    await page.locator("#fold-quest").tap();
+    await expect(page.locator("#quest-panel")).toBeVisible();
+    await page.locator("#mobile-map").tap();
+    await page
+      .locator(".province img")
+      .first()
+      .evaluate((e: HTMLImageElement) => e.decode());
+    await page.screenshot({
+      animations: "disabled",
+      path: "test-results/phone-world-map.png",
+      scale: "css",
+    });
+    await page.locator("#local-tab").tap();
+    await page.locator("#map-zoom").tap();
+    await expect(page.locator(".local-pin.you")).toBeInViewport();
+    await expect(
+      page
+        .locator(".map-window")
+        .evaluate((e) => e.scrollWidth > 2 * e.clientWidth),
+    ).resolves.toBeTruthy();
+    await page.screenshot({
+      path: "test-results/phone-near.png",
+      scale: "css",
+    });
+    await page.locator("#drawer [data-close]").tap();
+    await page.locator("#menu-toggle").tap();
+    await page.locator("#library-button").tap();
+    await field("#lookup");
+    await page.locator("#drawer [data-close]").tap();
+    await page.locator("#community-button").tap();
+    await field("#letter");
+    await page.locator("#drawer [data-close]").tap();
+    await page.setViewportSize({ width: 568, height: 320 });
+    await expect
+      .poll(() =>
+        canvas.evaluate((c: HTMLCanvasElement) => [c.width, c.height]),
+      )
+      .toEqual([1136, 640]);
+    await page.locator("#mobile-map").tap();
+    await page
+      .locator(".province img")
+      .first()
+      .evaluate((e: HTMLImageElement) => e.decode());
+    const labels = await page
+      .locator(".map-pin span")
+      .evaluateAll((items) =>
+        items.map((item) => item.getBoundingClientRect().toJSON()),
+      );
+    for (const [i, box] of labels.entries()) {
+      for (const other of labels.slice(i + 1))
+        expect(
+          box.right <= other.left ||
+            box.left >= other.right ||
+            box.bottom <= other.top ||
+            box.top >= other.bottom,
+        ).toBeTruthy();
+    }
+    await page.screenshot({
+      animations: "disabled",
+      path: "test-results/phone-world-small.png",
+      scale: "css",
+    });
+    await page.locator("#drawer [data-close]").tap();
+    await page.locator("#transit").tap();
+    await expect(page.locator("#approach")).toBeInViewport({ ratio: 1 });
+    await expect
+      .poll(() =>
+        page.locator("#approach").evaluate((button) => {
+          const rect = button.getBoundingClientRect();
+          const bounds = (selector: string) =>
+            document.querySelector(selector)!.getBoundingClientRect();
+          return (
+            rect.left >= bounds("#drawer-title").right &&
+            rect.right <= bounds("#drawer [data-close]").left &&
+            rect.bottom <= bounds(".route-layout").top
+          );
+        }),
+      )
+      .toBeTruthy();
   });
 });

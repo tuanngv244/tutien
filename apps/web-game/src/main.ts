@@ -28,6 +28,7 @@ import "./palace.css";
 import "./journey.css";
 import "./realm.css";
 import { mountMobile } from "./mobile";
+import { fieldTasks, illustrate, investigation } from "./field-book";
 import { showModel, originFace } from "./wardrobe";
 import { entryMarkup, mountEntry, type Account } from "./entry";
 import { profile } from "./gallery";
@@ -119,7 +120,7 @@ app.innerHTML = `
       <form id="create-form">
         <fieldset id="origin-options" class="origin-options"><legend class="sr-only">Chọn xuất thân</legend></fieldset>
         <div id="origin-detail" class="origin-detail"></div>
-        <div class="identity-fields"><label for="character-name">Tên nhân vật</label><input id="character-name" name="name" autocomplete="off" maxlength="20" placeholder="Tên ngươi là gì?" required minlength="2" aria-describedby="name-help create-error"/><span id="name-help" class="field-help">2–14 ký tự</span>
+        <div class="identity-fields"><label for="character-name">Tên nhân vật</label><input id="character-name" name="name" enterkeyhint="done" autocomplete="off" maxlength="20" placeholder="Tên ngươi là gì?" required minlength="2" aria-describedby="name-help create-error"/><span id="name-help" class="field-help">2–14 ký tự</span>
         <fieldset class="body-options"><legend>Thân thể</legend><label><input type="radio" name="body" value="male" checked/> Nam</label><label><input type="radio" name="body" value="female"/> Nữ</label></fieldset></div>
         <p id="create-error" class="inline-error" role="alert"></p>
         <button type="submit" id="review-button" class="primary-button">Xem nhân vật <span aria-hidden="true">→</span></button>
@@ -201,7 +202,7 @@ const combat = mountCombat(byId("hud"), (action, index) => {
       await command(action, target);
   });
 });
-function toast(message: string) {
+function toast(message: string, duration = 5200) {
   const modal = document.querySelector("dialog[open]");
   const element = byId("toast");
   (modal ?? app).append(element);
@@ -210,7 +211,7 @@ function toast(message: string) {
   clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => {
     element.hidden = true;
-  }, 5200);
+  }, duration);
 }
 function lockWorld() {
   if (!scene) return;
@@ -263,7 +264,7 @@ async function bootstrap() {
         prompt.style.top =
           Math.min(innerHeight - (innerHeight < 500 ? 127 : 168), anchor.y) +
           "px";
-      } else if (!current) {
+      } else if (!current && nearby) {
         prompt.classList.remove("anchored");
         prompt.style.removeProperty("left");
         prompt.style.removeProperty("top");
@@ -271,11 +272,12 @@ async function bootstrap() {
       nearby = current;
       const door = byId<HTMLButtonElement>("hall-door");
       const hall = scene.frontier.hall;
-      door.hidden =
+      const hidden =
         !hall &&
         !(
           current?.action === "post" && character?.journey.region === "thamlang"
         );
+      if (door.hidden !== hidden) door.hidden = hidden;
       if (!door.hidden) {
         const label = hall
           ? "Ra phố"
@@ -296,6 +298,7 @@ async function bootstrap() {
         byId("interact-label").textContent =
           current.action === "warden" ||
           current.action === "story" ||
+          current.action === "decipher" ||
           current.action === "post" ||
           current.action === "shop" ||
           current.action === "engage" ||
@@ -492,7 +495,7 @@ function startGame(snapshot: CharacterSnapshot) {
   if (pending)
     toast("Có một hành động chưa xác nhận. Mở sổ tay để thử lại cùng yêu cầu.");
 }
-function applySnapshot(snapshot: CharacterSnapshot) {
+function applySnapshot(snapshot: CharacterSnapshot, tick?: number) {
   if (
     character &&
     character.id === snapshot.id &&
@@ -521,7 +524,7 @@ function applySnapshot(snapshot: CharacterSnapshot) {
         ? "Đột phá tại bồ đoàn"
         : "Đủ sức đột phá · Về quê";
   character = snapshot;
-  scene.setSnapshot(snapshot);
+  scene.setSnapshot(snapshot, tick);
   const outdoors = scene.frontier.region;
   ambience(snapshot, selected.lens);
   app.classList.toggle("outside", !!outdoors);
@@ -640,6 +643,7 @@ function updateMap(x: number, y: number) {
       character,
       travelPanel,
       missions,
+      quickStory,
       () => void command("travel", "thamlang:6"),
     );
     return;
@@ -777,7 +781,7 @@ async function connect() {
               toast(next.journey.notice);
             }
             const sale = next.tradeRevision > character.tradeRevision;
-            applySnapshot(next);
+            applySnapshot(next, message.serverTick);
             if (sale) {
               const notice = "Đã nhận tiền hoặc hàng ký gửi.";
               if (document.querySelector("#drawer[open] #trade-status"))
@@ -790,19 +794,21 @@ async function connect() {
             character.encounter = next.encounter;
             character.hp = next.hp;
             character.mana = next.mana;
-            scene.setPosition(next.x, next.y);
+            scene.setPosition(next.x, next.y, message.serverTick);
             combat.render(character);
             fieldHud(
               scene,
               character,
               travelPanel,
               missions,
+              quickStory,
               () => void command("travel", "thamlang:6"),
             );
           }
           return;
         }
-        scene.setPosition(message.x, message.y);
+        const moved = character.x !== message.x || character.y !== message.y;
+        scene.setPosition(message.x, message.y, message.serverTick);
         if (character) {
           character.x = message.x;
           character.y = message.y;
@@ -846,7 +852,7 @@ async function connect() {
             }
           }
         }
-        updateMap(message.x, message.y);
+        if (moved) updateMap(message.x, message.y);
       }
     };
     ws.onclose = () => {
@@ -870,8 +876,10 @@ async function connect() {
   }
 }
 byId("reconnect-button").addEventListener("click", () => void connect());
-setInterval(() => {
+let lastMove = -Infinity;
+function sendMove() {
   if (!connected || socket?.readyState !== WebSocket.OPEN || !scene) return;
+  lastMove = performance.now();
   const movement = scene.locked ? { x: 0, y: 0 } : scene.movement();
   socket.send(
     JSON.stringify({
@@ -881,7 +889,11 @@ setInterval(() => {
       dy: movement.y,
     }),
   );
-}, 70);
+}
+// Coalesce pointer events and keep the heartbeat below the server input limit.
+setInterval(() => {
+  if (performance.now() - lastMove >= 75) sendMove();
+}, 40);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     scene?.stop();
@@ -927,12 +939,16 @@ async function command(action: string, targetId?: string) {
     else if (
       result.message &&
       !(
+        action === "decipher" &&
+        document.querySelector("#drawer[open] .investigation")
+      ) &&
+      !(
         action.startsWith("town.") &&
         document.querySelector("#drawer[open] #town")
       ) &&
       !document.querySelector("#drawer[open] #trade-status")
     )
-      toast(result.message);
+      toast(result.message, action === "travel" ? 1500 : undefined);
     return result.message;
   } catch (error) {
     if (
@@ -946,7 +962,11 @@ async function command(action: string, targetId?: string) {
     const reason =
       error instanceof Error ? error.message : "Hành động chưa được xác nhận.";
     cue("error");
-    toast(reason);
+    if (
+      action !== "decipher" ||
+      !document.querySelector("#drawer[open] .investigation")
+    )
+      toast(reason);
     return reason;
   } finally {
     busy = false;
@@ -981,6 +1001,7 @@ function interact() {
   else if (nearby.action === "warden") town.open("warden");
   else if (nearby.action === "shop") market();
   else if (nearby.action === "story" && character?.story) storyPage();
+  else if (nearby.action === "decipher") inspectClue();
   else if (nearby.action === "contact") openContact();
   else if (nearby.action === "courier") openCourier();
   else void command(nearby.action, nearby.id);
@@ -997,27 +1018,40 @@ function openWorkshop(index: number) {
     },
   );
 }
+function inspectClue() {
+  const step = character?.story;
+  if (!step?.clue) return;
+  investigation(
+    drawer,
+    step,
+    content,
+    scene,
+    async (answer) => {
+      const message = await command("decipher", step.index + ":" + answer);
+      const now = character?.story;
+      return {
+        finding: now?.index === step.index ? now.finding : undefined,
+        error: message,
+      };
+    },
+    () => {
+      closeDialog("drawer");
+      if (character?.story?.index === step.index) scene.goToPost(step.target);
+    },
+  );
+}
 function storyPage() {
   if (!character?.story) return;
   const step = character.story;
   drawer(
     step.title,
-    "CẤP " + character.level + " · " + step.questId.slice(0, 5),
-    `<article class="story-page"><div class="story-ink scene-${character.level}">${step.region ? `<span>${esc(step.area)} · ${esc(step.station)}</span>` : ""}</div>
-      <section><h3>${esc(step.action)}</h3><p>${esc(step.text)}</p>
+    "CẤP " + character.level + " · " + (step.area || step.questId.slice(0, 5)),
+    `<article class="story-page ${step.region ? "field-page" : ""}"><div class="story-ink field-art scene-${character.level}">${step.region ? `<span>${esc(step.area)} · ${esc(step.station)}</span>` : ""}</div>
+      <section><h3>${step.region ? (step.options.length > 1 ? "Ngươi chọn cách nào?" : "Chuyện ở " + esc(step.station)) : esc(step.action)}</h3><p>${esc(step.text)}</p><div class="${step.region ? "field-actions" : ""}">
       ${step.options.map((t, i) => `<button class="primary-button" data-story="${i}">${esc(t)}</button>`).join("")}
-      <small>Hoàn thành nhiệm vụ · ${step.reward} đồng</small></section></article>`,
+      </div><small>${step.index === 0 ? "Hãy mang mẫu về để nhận công." : "Phần công · " + step.reward + " đồng"}</small>${step.next ? `<small class="next-stop">Tiếp theo · ${esc(step.next)}</small>` : ""}</section></article>`,
   );
-  if (step.region) {
-    const area = content.regions[step.region];
-    const ink = byId("drawer").querySelector<HTMLElement>(".story-ink")!;
-    ink.style.backgroundImage = "url(" + terrain[step.region] + ")";
-    ink.style.backgroundSize = "215% auto";
-    const pos = (value: number) =>
-      Math.min(100, Math.max(0, ((value * 2.15 - 0.5) * 100) / 1.15)) + "%";
-    ink.style.backgroundPosition =
-      pos(step.target.x / area.width) + " " + pos(step.target.y / area.height);
-  }
+  if (step.region) illustrate(step, content);
   byId("drawer")
     .querySelectorAll<HTMLButtonElement>("[data-story]")
     .forEach((b) => {
@@ -1151,7 +1185,7 @@ function journal() {
   drawer(
     "Sổ tay hành trình",
     "ĐIỀU ĐÃ THẤY, VIỆC ĐÃ LÀM",
-    `<section class="journal-section"><span class="section-label">${character.level >= 6 ? "VỤ MẠCH · CẤP " + character.level : "MỘT BÁT NƯỚC ĐẮNG"}</span><h3>${character.quest.state === "COMPLETED" ? (character.story?.title ?? "Bát nước của ngày về") : esc(selected.objective)}</h3><p>${character.quest.state === "AVAILABLE" ? `Chưa nhận việc. Hãy hỏi ${esc(selected.contactName)}.` : character.quest.state === "COMPLETED" ? (character.story ? esc([character.story.area, character.story.station, character.story.action].filter(Boolean).join(" · ")) : "Đã hoàn tất chính tuyến cấp 60.") : `${character.quest.collected.length}/3 điểm đã kiểm tra.`}</p></section>${
+    `<section class="journal-section"><span class="section-label">${character.level >= 6 ? "VỤ MẠCH · CẤP " + character.level : "MỘT BÁT NƯỚC ĐẮNG"}</span><h3>${character.quest.state === "COMPLETED" ? (character.story?.title ?? "Bát nước của ngày về") : esc(selected.objective)}</h3><p>${character.quest.state === "AVAILABLE" ? `Chưa nhận việc. Hãy hỏi ${esc(selected.contactName)}.` : character.quest.state === "COMPLETED" ? (character.story ? esc([character.story.area, character.story.station, character.story.clue?.name ?? character.story.action].filter(Boolean).join(" · ")) : "Đã hoàn tất chính tuyến cấp 60.") : `${character.quest.collected.length}/3 điểm đã kiểm tra.`}</p></section>${
       character.capabilities.includes("UI_CAP_EVIDENCE")
         ? `<section class="journal-section"><span class="section-label">QUAN SÁT CÁ NHÂN</span>${[
             ...knowledge,
@@ -1211,6 +1245,12 @@ function map(local = false) {
     );
 }
 function missions() {
+  followStory(false);
+}
+function quickStory() {
+  followStory(true);
+}
+function followStory(quick: boolean) {
   if (!character) return;
   const s = character,
     step = s.story,
@@ -1281,6 +1321,54 @@ function missions() {
       }
     } else title = "Đi tới " + step.station + " để luyện chiêu";
   }
+  if (step?.region) {
+    // A quick tap can walk or open a page. Require a labelled tap before
+    // entering a PvP area, taking a contract or delivering anything.
+    let other: { label: string; run: () => void } | undefined;
+    if (local && step.clue) {
+      const close = distance(step.clue.point, s) <= 98;
+      if (step.task === "hunt") other = { label: title, run: go };
+      title = close ? "Xem dấu vết" : "Tới " + step.clue.name;
+      go = close ? inspectClue : () => scene.goToClue();
+    }
+    if (
+      quick &&
+      local &&
+      (step.count >= step.need ||
+        step.clue ||
+        step.task === "hunt" ||
+        step.task === "elite")
+    ) {
+      go();
+      return;
+    }
+    if (
+      local &&
+      near &&
+      !other &&
+      !s.journey.job &&
+      distance(s, step.target) > 850 &&
+      (step.clue || step.count >= step.need)
+    ) {
+      other = {
+        label: "Truyền tống tới " + step.station,
+        run: () => void command("travel", step.region + ":" + step.post),
+      };
+    }
+    const perform = (fn: () => void) => () => {
+      closeDialog("drawer");
+      fn();
+    };
+    fieldTasks(
+      drawer,
+      step,
+      content,
+      title,
+      perform(go),
+      other ? { label: other.label, run: perform(other.run) } : undefined,
+    );
+    return;
+  }
   tasks(
     drawer,
     character,
@@ -1318,8 +1406,8 @@ function help() {
       "Điều khiển cảm ứng",
       "CÁCH CHƠI",
       `<section class="task-page">
-    <h3>Đi lại và nhận việc</h3><p>Kéo cần bên trái hoặc chạm đất để đi. Chạm Nhiệm vụ rồi chọn Đi tới mục tiêu. Khi đã đến gần, chạm nút bên người hoặc vật để tương tác.</p>
-    <h3>Chiến đấu</h3><p>Chạm mục tiêu trên bản đồ. Bên phải có đòn đánh lớn, sở trường, Né và Đỡ. Bốn ô tròn là công pháp. Bên dưới là ba bảo vật và vũ khí. Chạm ô trống để chọn chiêu. Hai bình bên trái cụm chiêu hồi máu và nội năng.</p>
+    <h3>Đi lại và nhận việc</h3><p>Kéo cần bên trái hoặc chạm đất để đi. Chạm Nhiệm vụ rồi chọn Đi tới mục tiêu. Chạm mũi tên bên Truyền âm để thu gọn hoặc mở lại bảng theo dõi. Khi đã đến gần, chạm nút bên người hoặc vật để tương tác.</p>
+    <h3>Chiến đấu</h3><p>Chạm mục tiêu trên bản đồ. Bên phải có đòn đánh lớn, sở trường, Né và Đỡ. Bốn ô tròn là công pháp. Bên dưới là ba bảo vật và vũ khí. Chạm ô trống để chọn chiêu. Hai bình cạnh cần di chuyển hồi máu và nội năng.</p>
     <h3>Hành trang</h3><p>Chạm chân dung để xem chỉ số, đổi trang bị hoặc cưỡi thú. Nút bốn ô ở góc trên mở túi đồ, thư viện, chợ và thiết lập. Nút bản đồ và trạm cho phép đổi vùng.</p><a class="leave-world" href="/">Về màn đầu</a></section>`,
     );
     return;
@@ -1403,9 +1491,19 @@ document.addEventListener("keydown", (event) => {
 });
 const stick = byId("touch-stick");
 let stickPointer: number | null = null;
+let stickBounds: DOMRect;
+let stickFrame = 0;
+function flushStick() {
+  if (stickFrame) return;
+  stickFrame = requestAnimationFrame(() => {
+    stickFrame = 0;
+    if (performance.now() - lastMove >= 42) sendMove();
+    else flushStick();
+  });
+}
 function moveStick(event: PointerEvent) {
   if (event.pointerId !== stickPointer) return;
-  const rect = stick.getBoundingClientRect();
+  const rect = stickBounds;
   const radius = rect.width * 0.32;
   let x = (event.clientX - rect.left - rect.width / 2) / radius,
     y = (event.clientY - rect.top - rect.height / 2) / radius;
@@ -1414,6 +1512,7 @@ function moveStick(event: PointerEvent) {
   x /= len;
   y /= len;
   scene.setTouch(x, y);
+  flushStick();
   stick.firstElementChild!.setAttribute(
     "style",
     `transform:translate(${x * radius * 0.82}px,${y * radius * 0.82}px)`,
@@ -1421,12 +1520,14 @@ function moveStick(event: PointerEvent) {
 }
 stick.addEventListener("pointerdown", (event) => {
   if (stickPointer !== null || scene?.locked) return;
+  stickBounds = stick.getBoundingClientRect();
   stickPointer = event.pointerId;
   stick.setPointerCapture(event.pointerId);
   moveStick(event);
 });
 stick.addEventListener("pointermove", moveStick);
 function releaseStick() {
+  if (stickPointer !== null) flushStick();
   stickPointer = null;
   scene?.setTouch(0, 0);
   stick.firstElementChild!.removeAttribute("style");

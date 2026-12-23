@@ -42,10 +42,11 @@ test("Bốn giai thoại có chân dung và cảnh riêng ở cả hai giới", 
   await page.setViewportSize({ width: 844, height: 390 });
   await page.screenshot({ path: "test-results/story-mobile.png" });
 });
-test("Cấp 1–8 · chọn đường ở trạm Bắc, qua Khe Cạn đến Tham Lang Thành", async ({
+test("Cấp 1–9 · qua Khe Cạn và Tham Lang, điều tra ở Bến Lê và Guồng Nước", async ({
   page,
+  browser,
 }) => {
-  test.setTimeout(105000);
+  test.setTimeout(150000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const el = (id: string) => page.locator("#" + id);
@@ -199,5 +200,75 @@ test("Cấp 1–8 · chọn đường ở trạm Bắc, qua Khe Cạn đến Tha
   await expect(el("preview-realm")).toContainText(
     "Cấp 8 · Phàm nhân · Trung kỳ",
   );
+  // Continue the same saved character on a touch device. Take the investigation
+  // route without consuming mana or requiring a kill from another player.
+  const phone = await browser.newPage({
+    storageState: await page.context().storageState(),
+    viewport: { width: 844, height: 390 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2,
+  });
+  phone.on("pageerror", (e) => errors.push(e.message));
+  try {
+    const tap = async (selector: string) => phone.locator(selector).tap();
+    const snap = async (name: string) => {
+      await phone.waitForTimeout(360);
+      await phone.screenshot({
+        path: "test-results/trail-" + name + ".png",
+        scale: "css",
+        animations: "disabled",
+      });
+    };
+    const resume = async () => {
+      await phone.goto("/");
+      await tap("#open-game");
+      await phone.locator("#saved-characters button").first().tap();
+      await tap("#resume-button");
+      await expect(phone.locator("#network-status")).toHaveText("Đã kết nối");
+    };
+    await resume();
+    await tap("#mobile-tasks");
+    await expect(phone.locator(".field-mission")).toContainText("Bà Lê");
+    await snap("letter");
+    await tap("#travel-goal");
+    await expect(phone.locator("#story-next")).toHaveText("Tìm dấu");
+    await snap("bank");
+    await tap("#story-next");
+    await expect(phone.locator("#interact")).toContainText("Mái rạ");
+    await snap("evidence");
+    await tap("#interact");
+    await snap("clue");
+    await tap('[data-piece="0"]');
+    await tap("#clue-check");
+    await expect(phone.locator("#clue-feedback")).toContainText("Chưa khớp");
+    await tap('[data-piece="1"]');
+    await tap("#clue-check");
+    await expect(phone.locator("#clue-return")).toBeVisible();
+    await snap("solved");
+    await tap("#clue-return");
+    await expect(phone.locator("#story-next")).toHaveText("Giao việc");
+    await tap("#story-next");
+    await expect(phone.locator("[data-story]")).toHaveCount(2);
+    await snap("decision");
+    await tap('[data-story="1"]');
+    await expect(phone.locator(".story-link")).toContainText("Cánh guồng");
+    await resume();
+    await tap(".story-link");
+    await expect(phone.locator(".field-mission")).toContainText("lũ trẻ");
+    await tap("#travel-goal");
+    await expect(phone.locator("#interact")).toContainText("Trục guồng", {
+      timeout: 15000,
+    });
+    await tap("#interact");
+    await phone.setViewportSize({ width: 568, height: 320 });
+    await expect(phone.locator("#clue-check")).toBeInViewport({ ratio: 1 });
+    for (const n of [1, 2, 0]) await tap('[data-piece="' + n + '"]');
+    await snap("wheel");
+    await tap("#clue-check");
+    await expect(phone.locator("#clue-return")).toBeVisible();
+  } finally {
+    await phone.close();
+  }
   expect(errors).toEqual([]);
 });

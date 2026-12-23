@@ -35,17 +35,23 @@ test("Âm thanh mở sau tương tác, phát nhạc và hiệu ứng, tôn trọ
           { x: 10, y: 18 },
         );
         const voiced = { notes, wind };
+        for (let i = 0; i < 8; i++) {
+          combatSound("thunder", false, i);
+          cue("step");
+          cue("beast");
+        }
+        const crowd = { notes, wind };
         preferences.muted = true;
         mixSound();
         cue("quest");
         cue("dodge");
-        return { before, voiced, after: { notes, wind } };
+        return { before, voiced, crowd, after: { notes, wind } };
       },
     });
   });
   await page.getByRole("button").click();
   await page.waitForTimeout(600);
-  const { before, voiced, after } = await page.evaluate(() =>
+  const { before, voiced, crowd, after } = await page.evaluate(() =>
     (
       window as typeof window & {
         bank: () => Record<string, { notes: number; wind: number }>;
@@ -56,5 +62,6 @@ test("Âm thanh mở sau tương tác, phát nhạc và hiệu ứng, tôn trọ
   expect(before.wind).toBeGreaterThan(0);
   expect(voiced.notes - before.notes).toBeGreaterThanOrEqual(3);
   expect(voiced.wind - before.wind).toBeGreaterThanOrEqual(3);
+  expect(crowd).toEqual(voiced);
   expect(after).toEqual(voiced);
 });

@@ -147,6 +147,9 @@ public sealed partial class GameStore
                 message=Manage(character,request);
                 character.TradeRequests.Add(request.RequestId,fingerprint);
             }
+            else if(request.Action=="decipher"){
+                message=Decipher(character,request.TargetId??"");
+            }
             else if(request.Action=="story"){
                 message=AdvanceStory(character,request.TargetId??"");
             }

@@ -69,7 +69,7 @@ export function atlas(
   const mark = (point: { x: number; y: number }, type: string, title: string) =>
     `<i class="local-pin ${type}" style="left:${px(point.x)}%;top:${py(point.y)}%" title="${title}"></i>`;
   const available = visibleCart(s) && !s.encounter.metCourier;
-  const near = `<div class="province local-view"><img src="${landscapes[o.lens]}" alt="${o.location}"/><img src="${east[o.lens]}" alt="${world.vendor.shop}"/>${mark(world.vendor, "trader", world.vendor.shop)}
+  const near = `<div class="map-window"><div class="province local-view"><img src="${landscapes[o.lens]}" alt="${o.location}"/><img src="${east[o.lens]}" alt="${world.vendor.shop}"/>${mark(world.vendor, "trader", world.vendor.shop)}
     ${mark(world.contact, "guide", o.contactName)}${mark(world.warden, "guide", "Tùng chân nhân")}
     ${s.story && !s.story.region ? mark(s.story.target, "goal", s.story.action) : ""}
     ${
@@ -82,7 +82,7 @@ export function atlas(
     }
     ${available ? mark(world.cart, "cart", "Xe lương") : ""}
     ${mark(s, "you", "Vị trí của ngươi")}
-    </div><div class="map-key"><span class="trader">${world.vendor.shop}</span><span class="you">Vị trí của ngươi</span><span class="guide">${o.contactName}</span>${s.story && !s.story.region ? `<span class="goal">${s.story.action}</span>` : s.quest.state === "ACTIVE" ? `<span class="goal">${o.targetName}</span>` : ""}${available ? '<span class="cart">Xe lương</span>' : ""}</div>`;
+    </div></div><div class="map-key"><button class="phone-only" id="map-zoom" aria-pressed="false">Phóng to</button><span class="trader">${world.vendor.shop}</span><span class="you">Vị trí của ngươi</span><span class="guide">${o.contactName}</span>${s.story && !s.story.region ? `<span class="goal">${s.story.action}</span>` : s.quest.state === "ACTIVE" ? `<span class="goal">${o.targetName}</span>` : ""}${available ? '<span class="cart">Xe lương</span>' : ""}</div>`;
   open(
     local ? o.location : "Thanh Khê Phủ",
     "CỬU KHÊ GIỚI · ĐỊA ĐỒ",
@@ -95,7 +95,21 @@ export function atlas(
   el("drawer").classList.add("atlas");
   el("world-tab").onclick = () => atlas(open, s, o, world, false, visitCity);
   el("local-tab").onclick = () => atlas(open, s, o, world, true, visitCity);
-  if (local) return;
+  if (local) {
+    const zoom = el("map-zoom");
+    const map = el("drawer").querySelector<HTMLElement>(".map-window")!;
+    zoom.onclick = () => {
+      const enlarged = map.classList.toggle("enlarged");
+      zoom.setAttribute("aria-pressed", String(enlarged));
+      zoom.textContent = enlarged ? "Thu nhỏ" : "Phóng to";
+      map.scrollTo({
+        left: (map.scrollWidth * s.x) / world.width - map.clientWidth / 2,
+        top: (map.scrollHeight * s.y) / world.height - map.clientHeight / 2,
+        behavior: "instant",
+      });
+    };
+    return;
+  }
   el("visit-city").onclick = visitCity;
   function select(place: (typeof destinations)[number]) {
     const [id, name, , , info] = place;
@@ -197,15 +211,13 @@ export function tasks(
     `<li class="${ok ? "checked" : ""}">${what}</li>`;
   open(
     "Nhiệm vụ",
-    done && (step?.region || finished)
-      ? "VỤ MẠCH · CẤP " + s.level + " / 60"
-      : "CHƯƠNG MỞ · NƯỚC CÓ VỊ",
+    finished ? "VỤ MẠCH · CẤP " + s.level + " / 60" : "CHƯƠNG MỞ · NƯỚC CÓ VỊ",
     `<section class="task-page">
-    ${step?.region || finished ? `<div class="chapter-progress"><strong>${finished ? "Đã khép hành trình" : "Đã qua Khe Cạn · " + step?.questId}</strong><progress max="60" value="${finished ? 60 : step?.index}"></progress></div>` : `<div class="chapters">${chapters.map((title, i) => `<div class="${finished || i + 1 < s.level ? "passed" : i + 1 === s.level ? "current" : ""}"><small>Cấp ${i + 1}${finished || i + 1 < s.level ? " ✓" : ""}</small>${title}</div>`).join("")}</div>`}
+    ${finished ? `<div class="chapter-progress"><strong>Đã khép hành trình</strong><progress max="60" value="60"></progress></div>` : `<div class="chapters">${chapters.map((title, i) => `<div class="${finished || i + 1 < s.level ? "passed" : i + 1 === s.level ? "current" : ""}"><small>Cấp ${i + 1}${finished || i + 1 < s.level ? " ✓" : ""}</small>${title}</div>`).join("")}</div>`}
     ${
       done
         ? step
-          ? `<h3>${step.title}</h3>${step.region ? `<p>${step.area} · ${step.station}</p><p>${step.text}</p>` : ""}<p><strong>${step.action}</strong></p><p>${step.index === 0 ? "Mang mẫu về cho " + o.contactName + ". " : ""}Phần công · ${step.reward} đồng</p>`
+          ? `<h3>${step.title}</h3><p><strong>${step.action}</strong></p><p>${step.index === 0 ? "Mang mẫu về cho " + o.contactName + ". " : ""}Phần công · ${step.reward} đồng</p>`
           : "<h3>Bát nước của ngày về · Cấp 60</h3><p>Chọn trạm truyền tống để nhận lệnh săn, vận tiêu hoặc cướp tiêu. Xem lại các lựa chọn trong Sổ tay.</p>"
         : `<h3>Một bát nước đắng</h3>
     <ol>${line(q.state !== "AVAILABLE", "Nhận việc từ " + o.contactName)}${line(q.collected.length === 3, o.objective + " · " + q.collected.length + "/3")}${line(done, "Trở về giao việc")}</ol>

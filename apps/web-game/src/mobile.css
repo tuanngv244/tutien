@@ -2,14 +2,25 @@
   display: none;
 }
 .touch-game {
-  --left-safe: max(9px, env(safe-area-inset-left));
-  --right-safe: max(9px, env(safe-area-inset-right));
-  --top-safe: max(6px, env(safe-area-inset-top));
-  --bottom-safe: max(9px, env(safe-area-inset-bottom));
-  --slot: clamp(38px, min(5.2vw, 10.7dvh), 54px);
-  --map-width: clamp(86px, 12vw, 136px);
+  --left-safe: max(10px, env(safe-area-inset-left));
+  --right-safe: max(10px, env(safe-area-inset-right));
+  --top-safe: max(8px, env(safe-area-inset-top));
+  --bottom-safe: max(12px, env(safe-area-inset-bottom));
+  --slot: clamp(40px, min(5.65vw, 11.5dvh), 56px);
+  --stick: clamp(86px, 25dvh, 120px);
+  --map-width: clamp(86px, 14vw, 136px);
+  --portrait: clamp(196px, 27vw, 235px);
+  --tools: calc(var(--right-safe) + var(--map-width) + 7px);
+  --task-top: calc(var(--top-safe) + 70px);
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+.touch-game.hide-minimap {
+  --map-width: 0px;
+}
+.touch-game.hide-minimap #hud .right-rail {
+  display: none;
 }
 .touch-game body,
 .touch-game #app {
@@ -20,13 +31,11 @@
 .touch-game #app button {
   touch-action: manipulation;
 }
-.touch-game #app :is(input[type="text"], input:not([type]), select) {
-  font-size: 16px;
-}
 .touch-game #hud kbd,
 .touch-game .masthead kbd,
 .touch-game #walk-hint,
-.touch-game .build-note {
+.touch-game .build-note,
+.touch-game #hud :is(.game-menu, .game-tools, .location-title) {
   display: none;
 }
 .touch-game .phone-only {
@@ -37,18 +46,90 @@
 .touch-game #touch-stick {
   touch-action: none;
 }
-.touch-game #hud .game-menu,
-.touch-game #hud .game-tools {
-  display: none;
+.touch-game .playing .world-wash {
+  background: linear-gradient(
+    #061a194d,
+    transparent 21%,
+    transparent 76%,
+    #09191169
+  );
 }
 .touch-game #hud .character-panel {
-  transform-origin: top left;
-  transform: scale(0.69);
+  transform: none;
   top: var(--top-safe);
   left: var(--left-safe);
+  width: var(--portrait);
+  height: 61px;
+  gap: 8px;
+  padding: 0 12px 0 2px;
 }
-.touch-game #hud .location-title {
+.touch-game #hud .character-panel:before {
+  inset: -4px -9px -5px -3px;
+}
+.touch-game #hud .character-panel .character-glyph {
+  display: block;
+  width: 51px;
+  height: 51px;
+  border-width: 3px;
+  box-shadow:
+    0 0 0 3px #b0874e,
+    0 3px 7px #120c07;
+}
+.touch-game #profile-button > div {
+  flex: 1;
+  min-width: 0;
+}
+.touch-game #profile-button strong {
+  display: block;
+  font: 600 14px/16px var(--brush);
+  padding-right: 44px;
+}
+.touch-game #hud #profile-button > div > span {
+  display: block;
+  font:
+    500 10px/13px "Be Vietnam Pro",
+    sans-serif;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: #f1dfbb;
+}
+.touch-game #profile-button :is(#player-origin, #player-realm + i) {
   display: none;
+}
+.touch-game #hud .character-panel .health-track {
+  height: 11px;
+  margin-top: 3px;
+  width: 100%;
+  box-shadow: 0 0 0 1px #ae8c52;
+}
+.touch-game #hud .health-track small {
+  font:
+    600 10px/11px "Be Vietnam Pro",
+    sans-serif;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 2px #000;
+  font-variant-numeric: tabular-nums;
+}
+.touch-game #hud #profile-button .wealth {
+  inset: 4px 11px auto auto;
+  height: 14px;
+  background: none;
+  border: none;
+  padding: 0;
+  gap: 3px;
+  font-size: 0;
+  clip-path: none;
+}
+.touch-game #profile-button .wealth .coin {
+  width: 13px;
+  height: 13px;
+}
+.touch-game #profile-button #copper {
+  font-size: 11px;
+  max-width: 39px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .touch-game #hud .right-rail {
   display: block;
@@ -60,83 +141,176 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.7;
-  min-height: 50px;
+  aspect-ratio: 1.55;
+  min-height: 56px;
+  padding: 3px 3px 17px;
+  background: #10251ff0;
+  border: 3px double #dbb678;
 }
 .touch-game #hud .minimap svg {
-  height: 100%;
-  width: 100%;
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 19px);
 }
-.touch-game #minimap-label {
-  font-size: 11px;
-  line-height: 1.2;
+.touch-game #hud .minimap #minimap-label {
+  bottom: 1px;
+  font: 600 clamp(10px, 1.32vw, 12px)/15px var(--brush);
+  padding: 0 1px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.touch-game #hud :is(#menu-toggle, #mobile-map, #transit, #mobile-tasks) {
+.touch-game #hud #map-player {
+  r: 7px;
+  fill: #fff3b3;
+  stroke: #491508;
+  stroke-width: 3px;
+}
+.touch-game
+  #hud
+  :is(#menu-toggle, #mobile-map, #transit, #mobile-tasks, #fold-quest),
+.touch-game #app #hud #community-button {
   position: absolute;
   top: var(--top-safe);
-  width: 39px;
-  height: 39px;
+  width: 44px;
+  height: 44px;
   min-height: 0;
   padding: 0;
   place-content: center;
   align-items: center;
-  background: linear-gradient(#304e40f7, #0b211eee);
+  background: linear-gradient(#304e40f7, #0b211ef5);
   border: 3px double #c9a86a;
   box-shadow: 0 2px 5px #1815098c;
   border-radius: 50%;
   color: #ffebbd;
 }
 .touch-game #hud #menu-toggle {
-  right: calc(var(--right-safe) + var(--map-width) + 8px);
-  grid-template-columns: 10px 10px;
+  right: var(--tools);
+  grid-template-columns: 9px 9px;
   gap: 3px;
   z-index: 19;
 }
 .touch-game #menu-toggle i {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   background: #fbe4a5;
   box-shadow: inset 0 0 0 1px #ac8142;
 }
 .touch-game #menu-toggle[aria-expanded="true"] {
   transform: rotate(45deg);
+  background: #752e1e;
 }
 .touch-game #hud #mobile-map {
-  right: calc(var(--right-safe) + var(--map-width) + 52px);
+  right: calc(var(--tools) + 49px);
 }
 .touch-game #mobile-map i,
 .touch-game #hud #transit i {
-  width: 30px;
-  height: 30px;
+  width: 33px;
+  height: 33px;
   margin: 0;
 }
 .touch-game #hud #transit {
-  right: calc(var(--right-safe) + var(--map-width) + 96px);
+  right: calc(var(--tools) + 98px);
   font-size: 0;
   gap: 0;
-  padding: 0;
   justify-content: center;
 }
-.touch-game #hud #mobile-tasks {
-  top: calc(var(--top-safe) + 76px);
+/* A stationary seal opens the full board. Keep the sky above the player clear. */
+.touch-game #app #hud #imperial-post:not([hidden]) {
+  right: calc(var(--tools) + 148px);
+  left: auto;
+  top: var(--top-safe);
+  height: 42px;
+  width: auto;
+  margin: 0;
+  border: 3px double #d6ab64;
+  background: linear-gradient(#944529, #612516);
+}
+.touch-game #app #imperial-post b {
+  display: flex;
+  background: none;
+  border: 0;
+  padding: 0 10px;
+  font: 600 14px/36px var(--brush);
+}
+.touch-game #imperial-post div {
+  display: none;
+}
+.touch-game #hud .letters-hud {
+  display: contents;
+}
+.touch-game #app #hud #community-button,
+.touch-game #hud #mobile-tasks,
+.touch-game #hud #fold-quest {
+  top: var(--task-top);
   left: var(--left-safe);
-  width: 94px;
-  height: 34px;
-  min-height: 0;
-  font: 600 15px var(--brush);
+  width: calc((var(--portrait) - 45px) / 2);
+  height: 40px;
+  font: 600 14px/1.1 var(--brush);
   border-radius: 2px;
+  border-width: 1px;
+  filter: none;
+}
+.touch-game #app #hud #community-button {
+  left: calc(var(--left-safe) + (var(--portrait) - 45px) / 2 + 3px);
+}
+.touch-game #hud #community-button .ore-art {
+  display: none;
+}
+.touch-game #hud #fold-quest {
+  left: calc(var(--left-safe) + var(--portrait) - 39px);
+  width: 39px;
+}
+.touch-game #fold-quest:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: translateY(2px) rotate(-45deg);
+}
+.touch-game #fold-quest[aria-expanded="false"]:before {
+  transform: translateY(-2px) rotate(135deg);
+}
+.touch-game.hide-tracker #hud #fold-quest,
+.touch-game #hud.folded #quest-panel,
+.touch-game
+  #app.in-duel
+  #hud
+  :is(#fold-quest, .letters-hud, #imperial-post:not([hidden])) {
+  display: none;
+}
+.touch-game #app #hud .letters-hud :is(#hall-door, #trial-alert) {
+  position: absolute;
+  right: var(--right-safe);
+  top: calc(var(--top-safe) + max(56px, var(--map-width) / 1.55) + 6px);
+  height: auto;
+  min-height: 42px;
+  max-width: 29vw;
+  padding-inline: 14px;
+}
+.touch-game #app #hud #hall-door:not([hidden]) ~ #trial-alert {
+  margin-top: 46px;
 }
 .touch-game #hud .quest-panel {
-  top: calc(var(--top-safe) + 111px);
+  top: calc(var(--task-top) + 43px);
   left: var(--left-safe);
-  width: clamp(140px, 20vw, 204px);
-  max-height: calc(100dvh - 230px - var(--bottom-safe));
+  width: var(--portrait);
+  max-width: none;
+  max-height: calc(
+    100dvh - var(--task-top) - 63px - var(--stick) - var(--bottom-safe)
+  );
   overflow: auto;
-  padding: 6px 9px;
+  overscroll-behavior: contain;
+  padding: 7px 10px;
+  background: linear-gradient(100deg, #102623f2, #10231fda 78%, #10231f73);
   pointer-events: auto;
+  scrollbar-width: thin;
 }
 .touch-game #hud .quest-panel h2 {
-  font-size: 14px;
+  font-size: 15px;
   margin: 0;
 }
 .touch-game #hud .quest-panel :is(.section-label, .quest-rule, small) {
@@ -148,76 +322,104 @@
   margin: 3px 0;
 }
 .touch-game #hud .quest-panel button {
-  min-height: 32px;
+  min-height: 38px;
+  width: 100%;
+}
+.touch-game #hud .quest-panel .objective-progress {
+  margin: 4px 0 0;
 }
 .touch-game #hud #field-aim {
-  top: calc(54px + var(--top-safe));
-  font-size: 13px;
-  width: min(45vw, 380px);
-  padding: 4px 9px;
+  top: var(--top-safe);
+  font:
+    500 12px/1.45 "Be Vietnam Pro",
+    sans-serif;
+  width: max-content;
+  max-width: calc(
+    100vw - var(--portrait) - var(--left-safe) - var(--tools) - 163px
+  );
+  left: calc(var(--portrait) + var(--left-safe) + 14px);
+  right: calc(var(--tools) + 149px);
+  transform: none;
+  margin: auto;
+  padding: 5px 9px;
   text-align: center;
+  text-wrap: balance;
+}
+.touch-game #hud #field-aim::after {
+  content: "";
+  position: absolute;
+  inset: auto auto 0 0;
+  width: var(--boss-health, 0%);
+  height: 3px;
+  background: #e0623d;
+}
+@media (max-width: 760px) {
+  .touch-game #app #hud #field-aim > small {
+    display: none;
+  }
+}
+.touch-game
+  #app
+  #hud:has(#field-aim:not([hidden]))
+  #imperial-post:not([hidden]) {
+  display: none;
+}
+.touch-game #hud #field-aim > small {
+  display: block;
+  font-size: 11px;
+  color: #f5d89f;
 }
 .touch-game #hud.tools-open .game-menu {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  top: calc(var(--top-safe) + 54px);
+  top: calc(var(--top-safe) + 51px);
   bottom: auto;
   right: var(--right-safe);
-  width: 274px;
-  padding: 10px 10px 62px;
-  gap: 3px;
+  width: min(335px, 56vw);
+  padding: 10px;
+  gap: 0;
   border: 4px double #be9d5e;
-  background: linear-gradient(150deg, #294237, #0d1c18 92%);
+  background:
+    linear-gradient(145deg, #233e34fa, #0d1c18fa),
+    var(--valley) center/cover;
   box-shadow: 0 8px 20px #0b120ed9;
   z-index: 17;
   pointer-events: auto;
+  max-height: calc(100dvh - var(--top-safe) - var(--bottom-safe) - 55px);
+  overflow: auto;
 }
 .touch-game #hud.tools-open .game-menu button {
-  font-size: 13px;
+  font: 600 14px/1.2 var(--brush);
   min-width: 0;
-  min-height: 58px;
-  gap: 2px;
-  line-height: 1.2;
+  height: clamp(65px, 21dvh, 89px);
+  gap: 4px;
   display: grid;
   padding: 1px;
+  border-bottom: 1px solid #d5b57940;
+}
+.touch-game #hud.tools-open .game-menu button:nth-last-child(-n + 3) {
+  border-bottom: 0;
 }
 .touch-game #hud.tools-open .game-menu button i {
   width: 38px;
   height: 38px;
-}
-.touch-game #hud.tools-open .game-tools {
-  display: flex;
-  top: calc(var(--top-safe) + 194px);
-  right: calc(14px + var(--right-safe));
-  gap: 8px;
-  z-index: 18;
-}
-.touch-game #hud .game-tools button {
-  width: 45px;
-  height: 45px;
-}
-.touch-game #hud .game-menu #screen-mode {
-  position: absolute;
-  left: 12px;
-  bottom: 10px;
-  min-height: 45px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
 }
 .touch-game #hud .game-menu #screen-mode i {
   font: 30px Georgia;
   display: grid;
   place-items: center;
 }
+.touch-game #hud .game-menu #screen-mode span {
+  font-size: 12px;
+}
 .touch-game #hud #touch-stick {
   display: flex;
-  left: calc(12px + var(--left-safe));
-  bottom: calc(var(--bottom-safe) + 7px);
-  width: clamp(82px, 23.8dvh, 120px);
+  left: calc(10px + var(--left-safe));
+  bottom: calc(var(--bottom-safe) + 5px);
+  width: var(--stick);
   height: auto;
   aspect-ratio: 1;
-  border: 3px double #dfc6848f;
+  border: 3px double #dfc684af;
   box-shadow: inset 0 0 14px #111b17bb;
   background: radial-gradient(
     circle,
@@ -234,11 +436,15 @@
   border: 3px double #dbbc76;
   box-shadow: 0 3px 6px #0c1413bb;
 }
+.touch-game #touch-stick:active {
+  border-color: #f7d890;
+  background-color: #12362dae;
+}
 .touch-game #hud .skills {
   display: grid;
   grid-template-columns: repeat(4, var(--slot));
   grid-auto-rows: var(--slot);
-  gap: 5px;
+  gap: 6px;
   left: auto;
   bottom: var(--bottom-safe);
   right: calc(var(--right-safe) + 3.25 * var(--slot));
@@ -304,7 +510,7 @@
   display: flex;
   right: var(--right-safe);
   bottom: calc(var(--bottom-safe) + 1.68 * var(--slot));
-  gap: 7px;
+  gap: 9px;
 }
 .touch-game #maneuvers button {
   border-radius: 50%;
@@ -324,9 +530,11 @@
 }
 .touch-game #hud .skills .flasks {
   display: flex;
-  left: auto;
-  right: calc(100% + 12px);
-  bottom: 0;
+  position: fixed;
+  flex-direction: column;
+  left: calc(var(--left-safe) + var(--stick) + 24px);
+  right: auto;
+  bottom: var(--bottom-safe);
   top: auto;
   padding: 3px;
   gap: 3px;
@@ -429,7 +637,7 @@
   .gallery
   .find-items
   :is(input:not([type="checkbox"]), select) {
-  font-size: 14px;
+  font-size: 16px;
   padding: 6px;
 }
 .touch-game #app .gallery #lookup {
@@ -496,9 +704,6 @@
 .touch-game #app:has(.tools-open) #toast {
   visibility: hidden;
 }
-.touch-game #app #hud .wealth {
-  left: 142px;
-}
 .touch-game #app .drawer .chapters .current small {
   color: #fff1d0;
 }
@@ -537,11 +742,6 @@
 @media (max-width: 840px) {
   .touch-game #hud .skills #skill-tip.has-effects {
     display: none;
-  }
-}
-@media (max-height: 355px), (max-width: 700px) {
-  .touch-game #app #hud .wealth {
-    left: 164px;
   }
 }
 .touch-game #maneuvers button:disabled {
@@ -590,21 +790,6 @@
   }
 }
 @media (max-height: 355px), (max-width: 700px) {
-  .touch-game #hud .character-panel {
-    transform: scale(0.61);
-  }
-  .touch-game #hud #mobile-tasks {
-    top: calc(65px + var(--top-safe));
-    height: 32px;
-  }
-  .touch-game #hud .quest-panel {
-    top: calc(99px + var(--top-safe));
-    max-height: calc(100dvh - 228px - var(--bottom-safe));
-  }
-  .touch-game #hud .skills .flasks {
-    flex-direction: column;
-    right: calc(100% + 6px);
-  }
   .touch-game #app #creator .origin-panel {
     width: 81%;
   }
@@ -623,10 +808,6 @@
 }
 
 /* Keep the controls clear of display cutouts and the home indicator. */
-.touch-game {
-  --slot: clamp(40px, min(5.65vw, 11.5dvh), 56px);
-  -webkit-text-size-adjust: 100%;
-}
 .touch-game #app :is(button, canvas, .hud) {
   -webkit-touch-callout: none;
   user-select: none;
@@ -647,12 +828,6 @@
 }
 .touch-game #app #drawer #town .composer form button {
   min-height: 40px;
-}
-.touch-game #hud .skills {
-  gap: 6px;
-}
-.touch-game #hud #maneuvers {
-  gap: 9px;
 }
 .touch-game #app .drawer #town .correspondence nav button {
   min-height: 35px;
@@ -693,14 +868,6 @@
   line-height: 1.15;
 }
 @media (max-width: 700px), (max-height: 355px) {
-  .touch-game #app #hud .letters-hud {
-    top: calc(var(--top-safe) + 65px);
-  }
-  .touch-game #app #hud .letters-hud button {
-    min-height: 32px;
-    height: 32px;
-    padding-inline: 7px;
-  }
   .touch-game #app #drawer.gallery .stalls {
     gap: 3px;
   }
@@ -739,12 +906,6 @@
   }
 }
 @media (max-width: 610px) {
-  .touch-game #hud #imperial-post:not([hidden]) {
-    --portrait-space: 213px;
-  }
-  .touch-game #app #hud .character-panel {
-    transform: scale(0.59);
-  }
   .touch-game #app #drawer.gallery .stalls small {
     font-size: 10px;
   }
@@ -802,4 +963,313 @@
   + .ledger
   .letters {
   height: max(0px, calc(var(--view-height) - 115px));
+}
+
+.touch-game #hud .skills button[data-entry=""] .skill-art {
+  border: 1px solid #d4b575aa;
+  background: #122720b8;
+  box-shadow:
+    inset 0 0 0 3px #17271eda,
+    inset 0 0 0 4px #c3975544;
+}
+.touch-game #hud .skills [data-entry=""] .empty-gem {
+  color: #f3d69a;
+  font-size: 19px;
+}
+.touch-game #hud .skills button:active .skill-art {
+  border-color: #fff1ba;
+}
+.touch-game
+  #app
+  #drawer
+  :is(.folio-tabs, .trade-tabs, .map-tabs, #town > .ledger > nav)
+  button {
+  min-height: 39px;
+}
+.touch-game #app #drawer .dialog-close,
+.touch-game #app #dialogue .dialog-close {
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+}
+@media (max-width: 660px) {
+  .touch-game #app #imperial-post b {
+    padding: 0 5px;
+    font-size: 13px;
+  }
+  .touch-game #hud .skills .flasks {
+    left: calc(var(--left-safe) + var(--stick) + 17px);
+  }
+}
+
+.touch-game
+  #app
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    textarea,
+    select
+  ) {
+  font-size: 16px !important;
+  scroll-margin-block: 10px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.touch-game #app :is(input, textarea, select):focus-visible {
+  outline: 2px solid #a06431;
+  outline-offset: 2px;
+}
+.touch-game #app :is(#creator, #welcome) input:focus {
+  outline: 2px solid #f3d492;
+  outline-offset: 2px;
+}
+.touch-game.keyboard-open #app :is(#welcome, #creator) {
+  inset: var(--view-top) 0 auto;
+  height: var(--view-height);
+  overflow: auto;
+  align-items: safe center;
+  padding-block: 10px;
+  background: #0a211eee;
+}
+.touch-game.keyboard-open
+  #app
+  :is(
+    .masthead,
+    #welcome h1,
+    #welcome .game-title > p,
+    #creator .mountain-model,
+    #creator .origin-detail,
+    #creator .origin-options,
+    #creator h1,
+    #creator .entry-back
+  ) {
+  display: none;
+}
+.touch-game.keyboard-open #app #welcome .game-title,
+.touch-game.keyboard-open #app #creator .origin-panel {
+  margin: auto;
+  padding: 0;
+  width: min(100%, 400px);
+}
+.touch-game.keyboard-open #app #creator #create-form {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 8px;
+}
+.touch-game.keyboard-open
+  #app
+  #creator
+  #create-form
+  > :is(.identity-fields, #review-button, .inline-error) {
+  grid-column: 1;
+  grid-row: auto;
+}
+
+/* Keep the pins in the same painted coordinate space while panning. */
+.touch-game #app #drawer.atlas {
+  padding: 15px 24px 18px;
+  width: min(910px, calc(100vw - var(--left-safe) - var(--right-safe)));
+}
+.touch-game #drawer.atlas #drawer-kicker {
+  display: none;
+}
+.touch-game #app #drawer.atlas header {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.touch-game #app #drawer.atlas .map-tabs {
+  position: absolute;
+  margin: 0;
+  inset: 15px 86px auto auto;
+  width: clamp(174px, 29vw, 240px);
+}
+.touch-game #drawer.atlas .map-window {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: calc(100dvh - 146px);
+  border: 1px solid #70512f;
+  box-shadow: 0 0 0 2px #c6ab74;
+  scrollbar-width: thin;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.touch-game #drawer.atlas .map-window .local-view {
+  width: 100%;
+  border: none;
+  box-shadow: none;
+}
+.touch-game #drawer.atlas .map-window.enlarged .local-view {
+  width: 230%;
+}
+.touch-game #drawer.atlas .map-key {
+  margin: 8px 0 0;
+  gap: 7px 16px;
+  font-size: 12px;
+}
+.touch-game #drawer.atlas #map-zoom {
+  place-items: center;
+  padding: 6px 14px;
+  font: 600 15px var(--brush);
+  background: #17362c;
+  color: #fff0c7;
+  border: 3px double #c6ab74;
+}
+.touch-game #drawer.atlas #drawer-content:has(.place-info) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31%;
+  grid-template-rows: 1fr auto;
+  gap: 6px 16px;
+}
+.touch-game #drawer.atlas #drawer-content > .province {
+  grid-row: span 2;
+  width: 100%;
+  margin: auto;
+}
+.touch-game #drawer.atlas .place-info {
+  flex-direction: column;
+  gap: 6px;
+  align-items: start;
+  margin: 0;
+}
+.touch-game #drawer.atlas .place-info h3 {
+  font: 600 17px/1.3 var(--brush);
+}
+.touch-game #drawer.atlas .place-info p {
+  display: block;
+  font-size: 13px;
+}
+.touch-game #drawer.atlas #visit-city {
+  display: grid;
+  padding: 9px;
+  font-size: 14px;
+  gap: 6px;
+  text-align: left;
+  margin: 0;
+}
+.touch-game #drawer.atlas .map-pin span {
+  font-size: 13px;
+  padding: 5px;
+}
+.touch-game #app #hud #community-button,
+.touch-game #hud #mobile-tasks {
+  white-space: nowrap;
+}
+.touch-game #app.in-duel #hud .enemy-status {
+  left: auto;
+  right: var(--right-safe);
+  transform: none;
+}
+.touch-game #hud .skills #skill-tip.has-effects {
+  max-width: 22vw;
+  left: 39%;
+  top: auto;
+  bottom: var(--bottom-safe);
+}
+@media (max-width: 700px) {
+  .touch-game #app #hud #community-button,
+  .touch-game #hud #mobile-tasks {
+    font-size: 12px;
+  }
+  .touch-game #app #drawer.atlas .map-tabs {
+    right: 78px;
+    width: 159px;
+  }
+  .touch-game #drawer.atlas .map-pin[data-place="courtyard"] span {
+    position: relative;
+    right: 9px;
+  }
+  .touch-game #drawer.atlas .map-pin span {
+    font-size: 11px;
+    padding: 4px;
+  }
+  .touch-game #drawer.atlas .place-info p {
+    display: none;
+  }
+  .touch-game #drawer.atlas #drawer-title {
+    font-size: 16px;
+  }
+  .touch-game #drawer.atlas #drawer-content:has(.place-info) {
+    gap: 6px 10px;
+  }
+  .touch-game #drawer.atlas .place-info h3 {
+    font-size: 14px;
+  }
+}
+
+.touch-game.keyboard-open #app #welcome .gate-box {
+  margin-block: 0;
+  padding-block: 6px;
+}
+.touch-game.keyboard-open #app #welcome .gate-modes,
+.touch-game.keyboard-open
+  #app
+  #welcome
+  #account-form:not([hidden])
+  ~ #open-game,
+.touch-game.keyboard-open #app #creator .body-options,
+.touch-game.keyboard-open #app #drawer.gallery:has(#lookup:focus) .folio-tabs {
+  display: none;
+}
+.touch-game.keyboard-open #app #creator .identity-fields {
+  padding-block: 2px;
+}
+.touch-game.keyboard-open #app #drawer.gallery:has(#lookup:focus) {
+  padding-block: 8px;
+}
+.touch-game.keyboard-open #app #drawer.gallery:has(#lookup:focus) header {
+  display: none;
+}
+
+.touch-game #app #drawer.routes .road-map {
+  align-self: start;
+}
+.touch-game #app #drawer.routes .route-actions {
+  padding: 6px 0;
+}
+.touch-game #app #drawer.routes .route-actions:has(#approach) {
+  position: absolute;
+  top: 12px;
+  right: 84px;
+  padding: 0;
+  border: none;
+}
+.touch-game #app #drawer.routes:has(#approach) header {
+  padding-right: 260px;
+}
+@media (max-width: 700px) {
+  .touch-game #app #drawer.routes:has(#approach) header > div {
+    padding-left: 14px;
+  }
+  .touch-game #app #drawer.routes:has(#approach) #drawer-kicker {
+    letter-spacing: 0;
+  }
+  .touch-game #app #drawer.routes:has(#approach) #drawer-title {
+    font-size: 16px;
+  }
+}
+.touch-game #app #drawer.routes .route-actions:empty {
+  display: none;
+}
+.touch-game #app #drawer.routes .route-actions button {
+  min-height: 40px;
+}
+@media (max-width: 640px) {
+  .touch-game #hud #field-aim {
+    font-size: 11px;
+    padding: 3px 4px;
+  }
+  .touch-game #app #drawer.atlas header > div {
+    padding-left: 8px;
+    max-width: 210px;
+  }
+  .touch-game #app #drawer.atlas #drawer-title {
+    font-size: 16px;
+  }
+  .touch-game #app #drawer.atlas .map-tabs button {
+    font-size: 12px;
+  }
+}
+
+#app.in-duel #hud #imperial-post:not([hidden]) {
+  display: none;
 }

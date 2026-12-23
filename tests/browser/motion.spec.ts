@@ -76,3 +76,25 @@ test("Cúi hái thuốc hạ bàn tay, hai chân đứng vững, kết thúc tr�
   expect(lowest).toBeLessThan(15);
   expect(Math.abs(pose.head.z - idle.head.z)).toBeLessThan(3);
 });
+
+test("Quái chỉ tiếp đất sau xác nhận, ngắt đòn và giảm chuyển động đều đứng vững", async () => {
+  const { beastPose } = await import("../../apps/web-game/src/beast-motion");
+  for (const style of ["pounce", "bite", "drain", "slam"] as const) {
+    const pose = (time: number, age = Infinity, reduce = false) =>
+      beastPose(style, time, age, 80, reduce);
+    expect(pose(320).offset).toBeLessThan(0);
+    expect(pose(100).lift).toBeGreaterThan(0);
+    expect(pose(1).offset).toBeCloseTo(pose(0, 0).offset, 1);
+    expect(pose(0, 0).lift).toBe(0);
+    expect(pose(0, 75).compression).toBeGreaterThan(0);
+    expect(pose(0, 600).offset).toBe(0);
+    expect(pose(0).extended).toBeFalsy();
+    expect(pose(0).offset).toBe(0);
+    expect(pose(100, Infinity, true)).toMatchObject({
+      lift: 0,
+      offset: 0,
+      lean: 0,
+      compression: 0,
+    });
+  }
+});

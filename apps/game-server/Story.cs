@@ -1,7 +1,8 @@
 namespace CuuKhe;
 
 public record StoryStep(int Index, string QuestId, string Title, string Action,
-    Point Target, string Text, string[] Options, int Reward,string Region="", int Post=-1, string Task="visit", int Count=0,int Need=0,string Area="",string Station="");
+    Point Target, string Text, string[] Options, int Reward,string Region="", int Post=-1, string Task="visit", int Count=0,int Need=0,string Area="",string Station="",
+    string Lead="", FieldClue? Clue=null, string Finding="", string Next="");
 
 public sealed partial class GameStore
 {
@@ -50,7 +51,10 @@ public sealed partial class GameStore
         RequireDistance(c,step.Target);
         if(step.Count<step.Need)throw new GameException("OBJECTIVE","Chưa hoàn thành yêu cầu. "+step.Action);
         if(step.Index>=5){
-            string detailText=step.Text+(step.Options.Length>1?" "+step.Options[choice]:"");
+            if (Promises.ContainsKey(c.Level)) c.TrailChoices[c.Level] = choice;
+            string detailText = (step.Finding == "" ? "" : step.Finding + " ") + step.Text
+                + (step.Options.Length > 1 ? " " + step.Options[choice] + "." : "");
+            c.TrailFinding = "";
             c.Observe(new("K_STORY_"+step.Index,"OBSERVED",step.Title,detailText,step.QuestId+" · "+step.Station,clock.GetUtcNow()));
             c.TrailCount=0;
             c.StoryStep++;

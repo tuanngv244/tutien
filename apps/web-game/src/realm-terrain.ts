@@ -1,5 +1,5 @@
 import type Phaser from "phaser";
-import type { Point, Region } from "../../../packages/protocol";
+import type { Point, Region, FieldClue } from "../../../packages/protocol";
 import { GroundDetail } from "./terrain-detail";
 import { reduced } from "./preferences";
 
@@ -20,6 +20,8 @@ export class Wilds {
   private textures: string[] = [];
   private detail?: GroundDetail;
   private closed = false;
+  private evidence?: Phaser.GameObjects.Image;
+  private caption?: Phaser.GameObjects.Text;
   private base: Phaser.GameObjects.Image;
   constructor(
     private scene: Phaser.Scene,
@@ -79,8 +81,60 @@ export class Wilds {
     time: number,
     g: Phaser.GameObjects.Graphics,
     fx: Phaser.GameObjects.Graphics,
+    clue?: FieldClue | null,
   ) {
     this.detail?.update();
+    if (clue) {
+      const { x, y } = clue.point;
+      if (!this.caption)
+        this.caption = this.scene.add
+          .text(0, 0, "", {
+            fontFamily: "Georgia, serif",
+            fontSize: "17px",
+            fontStyle: "bold",
+            resolution: 2,
+            color: "#ffeaad",
+            stroke: "#23170e",
+            strokeThickness: 4,
+          })
+          .setOrigin(0.5, 1)
+          .setDepth(6500);
+      if (!this.evidence && this.scene.textures.exists("wild-props"))
+        this.evidence = this.scene.add
+          .image(x, y, "wild-props", clue.frame)
+          .setOrigin(0.5, 0.9)
+          .setDisplaySize(126, 126);
+      if (
+        this.caption.x !== x ||
+        this.caption.y !== y - 112 ||
+        this.caption.text !== "◆ " + clue.name
+      )
+        this.caption.setPosition(x, y - 112).setText("◆ " + clue.name);
+      // The nearby interaction already names the object. Keep the second
+      // label clear of both the top controls and the player's silhouette.
+      const showCaption = Math.hypot(p.x - x, p.y - y) > 100;
+      if (this.caption.visible !== showCaption)
+        this.caption.setVisible(showCaption);
+      if (
+        this.evidence &&
+        (!this.evidence.visible ||
+          this.evidence.depth !== y ||
+          this.evidence.x !== x)
+      ) {
+        this.evidence
+          .setFrame(clue.frame)
+          .setPosition(x, y + 6)
+          .setDepth(y)
+          .setVisible(true);
+      }
+      g.fillStyle(0x26160c, 0.28)
+        .fillEllipse(x, y, 96, 24)
+        .lineStyle(2, 0xffdb7b, 0.95)
+        .strokeEllipse(x, y, 118, 35);
+    } else if (this.caption?.visible || this.evidence?.visible) {
+      this.caption?.setVisible(false);
+      this.evidence?.setVisible(false);
+    }
     const art = this.region.art,
       view = this.scene.cameras.main.worldView;
     for (const [i, obj] of this.objects.entries()) {
@@ -116,6 +170,8 @@ export class Wilds {
     this.closed = true;
     this.detail?.destroy();
     for (const o of this.objects) o.destroy();
+    this.evidence?.destroy();
+    this.caption?.destroy();
     this.base.destroy();
     for (const id of this.textures) this.scene.textures.remove(id);
   }

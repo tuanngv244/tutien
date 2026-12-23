@@ -67,10 +67,19 @@ try {
   await send("/health", 200);
   await send("/v1/bootstrap", 200, { Origin: origin });
   await send("/health", 403, { Host: "wrong.example.com" });
+  // An empty list omits the header, as in the previous DuckPilot proxy.
+  await send("/health", 403, { "X-Real-IP": [] });
   await send("/health", 403, { "X-Real-IP": "invalid" });
   await send("/v1/bootstrap", 403, { Origin: "https://wrong.example.com" });
   await send("/world/connect", 403);
   await send("/world/connect", 400, { Origin: origin });
+  await send("/world/connect", 401, {
+    Origin: origin,
+    Connection: "Upgrade",
+    Upgrade: "websocket",
+    "Sec-WebSocket-Version": "13",
+    "Sec-WebSocket-Key": "dGhlIHNhbXBsZSBub25jZQ==",
+  });
   await send("/admin", 404);
   const api = url;
   url = "http://127.0.0.1:5089";

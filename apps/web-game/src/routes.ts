@@ -43,11 +43,20 @@ export function guide(scene: CreekScene, s: CharacterSnapshot, mode: string) {
   } else scene.goToPost(view.nearestPost(s));
 }
 
+let lastPins = "";
+function updatePins(markup: string) {
+  const pins = el("field-pins");
+  if (lastPins === markup && pins.hasChildNodes()) return;
+  lastPins = markup;
+  pins.innerHTML = markup;
+}
+
 export function fieldHud(
   scene: CreekScene,
   s: CharacterSnapshot,
   open: () => void,
   missions: () => void,
+  quickStory: () => void,
   bounty: () => void,
 ) {
   const view = scene.frontier,
@@ -75,7 +84,7 @@ export function fieldHud(
   if (panel.dataset.regionKey !== key) {
     panel.dataset.regionKey = key;
     if (r.peaceful) {
-      panel.innerHTML = `<button id="open-orders"><span class="section-label">NGOẠI VỰC · CẤM PK</span><h2>${j.region === "sanmon" ? s.sectName : (view.hall?.name ?? r.name)}</h2></button><p>${j.region === "dongphu" ? "Đến bồ đoàn, nhấn E để đột phá." : j.region === "sanmon" ? "Đến từng điện để tu học và góp sức." : view.hall ? "Tới gần chủ quầy để trò chuyện. Chọn Ra phố để rời nhà." : j.region === "thamlang" ? "Đến gần chủ quầy, chọn Vào nhà hoặc nhấn Y." : "Chọn người giữ quầy để giao dịch."}</p><button class="trail" id="follow-order">Xem các khu →</button>`;
+      panel.innerHTML = `<button id="open-orders"><span class="section-label">NGOẠI VỰC · CẤM PK</span><h2>${j.region === "sanmon" ? s.sectName : (view.hall?.name ?? r.name)}</h2></button><p>${j.region === "dongphu" ? "Đến bồ đoàn để đột phá." : j.region === "sanmon" ? "Đến từng điện để tu học và góp sức." : view.hall ? "Tới gần chủ quầy để trò chuyện. Chọn Ra phố để rời nhà." : j.region === "thamlang" ? "Đến gần chủ quầy rồi chọn nút vào nhà." : "Chọn người giữ quầy để giao dịch."}</p><button class="trail" id="follow-order">Xem các khu →</button>`;
       el("open-orders").onclick = open;
     } else {
       panel.innerHTML = `<button id="open-orders"><span class="section-label">VÙNG CHUNG · PVP</span><h2>${jobs[j.job]}</h2></button>
@@ -101,21 +110,50 @@ export function fieldHud(
       panel.append(chase);
     }
     if (s.story?.region) {
-      const b = document.createElement("button");
-      b.className = "trail story-link";
-      b.textContent =
-        "◆ " +
-        s.story.title +
-        " · " +
-        (s.story.region === j.region ? "" : s.story.area + " · ") +
-        s.story.action;
+      const step = s.story;
+      const row = document.createElement("div");
+      row.className = "field-track";
+      row.innerHTML =
+        '<button class="trail story-link"><b></b><span></span></button><button id="story-next"></button>';
+      const b = row.querySelector("button")!;
+      b.querySelector("b")!.textContent = step.title;
+      b.querySelector("span")!.textContent =
+        step.region !== j.region
+          ? step.area
+          : step.count > 0
+            ? step.action
+            : (step.clue?.name ?? step.action);
       b.onclick = missions;
-      panel.prepend(b);
+      const next = row.querySelector<HTMLButtonElement>("#story-next")!;
+      next.onclick = quickStory;
+      panel.prepend(row);
     }
   }
   el("follow-order").onclick = r.peaceful ? open : () => guide(scene, s, j.job);
+  if (s.story?.region) {
+    const step = s.story;
+    const target = step.clue?.point ?? step.target;
+    const here = step.region === j.region;
+    const ready = step.count >= step.need;
+    const near = distance(target, s) <= 98;
+    const label = !here
+      ? "Lộ trình"
+      : step.clue
+        ? near
+          ? "Xem dấu"
+          : "Tìm dấu"
+        : ready
+          ? near
+            ? "Giao việc"
+            : "Về trạm"
+          : step.task === "hunt" || step.task === "elite"
+            ? "Theo dấu"
+            : "Xem việc";
+    const next = el("story-next");
+    if (next.textContent !== label) next.textContent = label;
+  }
   const target = view.target(s);
-  el("field-aim").hidden = !target;
+  if (el("field-aim").hidden !== !target) el("field-aim").hidden = !target;
   if (target) {
     const aim = el("field-aim");
     const d = distance(target, s) - (target.id === "boss" ? 47 : 0);
@@ -132,8 +170,8 @@ export function fieldHud(
     ]
       .filter(Boolean)
       .join(" · ");
-    aim.dataset.ready = String(ready);
-    aim.textContent =
+    if (aim.dataset.ready !== String(ready)) aim.dataset.ready = String(ready);
+    const description =
       ("body" in target
         ? target.name
         : target.id === "boss"
@@ -144,44 +182,63 @@ export function fieldHud(
       " · " +
       target.hp +
       " HP · " +
-      (d <= 148 ? "Trong tầm" : (usable?.name ?? "Ngoài tầm")) +
-      " · Công " +
+      (d <= 148 ? "Trong tầm" : (usable?.name ?? "Ngoài tầm"));
+    const stats =
+      "Công " +
       target.stats.attack +
       " · Thủ " +
       target.stats.defense +
       " · Chiêu +" +
       target.stats.skill +
       (status ? " · " + status : "");
+    if (aim.textContent !== description + " " + stats) {
+      if (target.id === "boss" && "max" in target)
+        aim.style.setProperty(
+          "--boss-health",
+          (100 * target.hp) / target.max + "%",
+        );
+      else aim.style.removeProperty("--boss-health");
+      const detail = document.createElement("small");
+      detail.textContent = stats;
+      aim.replaceChildren(description + " ", detail);
+    }
   }
   const svg = el("minimap-art").parentElement!;
-  svg.setAttribute("viewBox", "0 0 220 140");
+  if (svg.getAttribute("viewBox") !== "0 0 220 140")
+    svg.setAttribute("viewBox", "0 0 220 140");
+
   if (view.hall) {
     const center = view.hall;
     const x = (p: Point) => ((p.x - center.x + 600) * 220) / 1200;
     const y = (p: Point) => ((p.y - center.y + 366) * 140) / 800;
     el("map-player").setAttribute("cx", String(x(s)));
     el("map-player").setAttribute("cy", String(y(s)));
-    el("field-pins").innerHTML = [center, ...(view.field?.players ?? [])]
-      .map(
-        (p) =>
-          `<circle cx="${x(p)}" cy="${y(p)}" r="4" fill="${p === center ? "#72fff0" : "#e390db"}" stroke="#281408"/>`,
-      )
-      .join("");
+    updatePins(
+      [center, ...(view.field?.players ?? [])]
+        .map(
+          (p) =>
+            `<circle cx="${x(p)}" cy="${y(p)}" r="4" fill="${p === center ? "#72fff0" : "#e390db"}" stroke="#281408"/>`,
+        )
+        .join(""),
+    );
     return;
   }
   el("map-player").setAttribute("cx", String((s.x * 220) / r.width));
   el("map-player").setAttribute("cy", String((s.y * 140) / r.height));
   const marker = (p: Point, color: string, size: number) =>
     `<circle cx="${(p.x * 220) / r.width}" cy="${(p.y * 140) / r.height}" r="${size}" fill="${color}" stroke="#231809" stroke-width="1"/>`;
-  el("field-pins").innerHTML =
+  updatePins(
     r.posts
       .map((p, i) => marker(p, j.destination === i ? "#ffe453" : "#72fff0", 4))
       .join("") +
-    (s.story?.region === j.region ? marker(s.story.target, "#ffcf49", 6) : "") +
-    (boss ? marker(boss, "#ff5137", 5) : "") +
-    (view.field?.players
-      .map((p) => marker(p, p.job === "escort" ? "#ffa733" : "#e390db", 3))
-      .join("") ?? "");
+      (s.story?.region === j.region
+        ? marker(s.story.clue?.point ?? s.story.target, "#ffcf49", 6)
+        : "") +
+      (boss ? marker(boss, "#ff5137", 5) : "") +
+      (view.field?.players
+        .map((p) => marker(p, p.job === "escort" ? "#ffa733" : "#e390db", 3))
+        .join("") ?? ""),
+  );
 }
 
 export function routeBook(
@@ -215,6 +272,10 @@ export function routeBook(
       .join("");
     const location = local
       ? pin(view.hall ?? s, "mine", "", "Vị trí của ngươi")
+      : "";
+    const evidence = s.story?.region === key ? s.story.clue : null;
+    const cluePin = evidence
+      ? pin(evidence.point, "evidence", "◆", evidence.name)
       : "";
     const dots =
       field?.mobs
@@ -263,7 +324,7 @@ export function routeBook(
       `
       <div class="route-layout">
         <nav>${tabs}</nav>
-        <div class="road-map" data-area="${key}"><img src="${terrain[key]}" alt="${r.name}"/>${dots}${pins}${den}${people}${location}</div>
+        <div class="road-map" data-area="${key}"><img src="${terrain[key]}" alt="${r.name}"/>${dots}${pins}${den}${people}${location}${cluePin}</div>
       </div>
       <p class="road-caption">${r.description} ${local && !r.peaceful ? "Chấm vàng là ngươi, chấm đỏ là thú. Bấm tên trạm để đi bộ. Dùng các nút bên dưới để truyền tống." : ""}</p>
       <div class="route-actions">${!near && !direct ? '<button id="approach">Đi tới trạm gần nhất</button>' : key === "dongphu" ? "Bấm tên bồ đoàn trên bản đồ để đi bộ." : canJump ? r.posts.map((p, i) => `<button data-jump="${key}:${i}" ${local && near && p === post ? "disabled" : ""}>${p.name}</button>`).join("") : `<span>${job === "escort" ? "Đang áp tiêu · chỉ đi bộ" : "Hãy kết thúc việc trước khi rời vùng."}</span>`}${current && (near || view.region?.peaceful) && !job ? '<button data-jump="home">Về quê</button>' : ""}</div>
@@ -273,7 +334,7 @@ export function routeBook(
           ? '<p class="danger-note">Rời động trước khi đột phá sẽ cần xin mở cửa lại.</p>'
           : r.peaceful
             ? '<p class="danger-note">Truyền tống thẳng tới khu đã chọn. Chọn người giữ quầy để giao dịch.</p>'
-            : `<p class="danger-note">PvP tự do, kể cả ở trạm và khi săn thú. Chọn người hoặc quái rồi nhấn Z để đánh thường, 1–4 để dùng công pháp.</p>
+            : `<p class="danger-note">PvP tự do, kể cả ở trạm và khi săn thú. Chọn người hoặc quái rồi ${document.documentElement.classList.contains("touch-game") ? "chạm nút đánh hoặc một ô công pháp" : "nhấn Z để đánh thường, 1–4 để dùng công pháp"}.</p>
       <p><b>${r.boss}</b> · ${field?.slayer ? "Đã bị hạ bởi <span id='slayer'></span>. " : ""}Mỗi ngày lúc 00 giờ Việt Nam. Đòn kết liễu nhận 1 Yêu đan, 2 linh thạch và 1 vật liệu hiếm. Trợ chiến nhận 1 đồng.</p>`
       }`,
     );

@@ -47,6 +47,11 @@ let beat = 0,
   next = 0,
   zone = "gate",
   battleUntil = 0,
+  nextRemote = 0,
+  nextWarning = 0,
+  nextUi = 0,
+  nextChime = 0,
+  ducked = false,
   timer = 0;
 const last = new Map<Cue, number>();
 const score = [0, 2, 4, 7, 9, 12, 14, 16, 19];
@@ -73,7 +78,9 @@ export function mixSound() {
   if (!ctx) return;
   for (const id of ["music", "sfx", "ambient"] as const)
     buses[id].gain.setTargetAtTime(
-      preferences.muted ? 0 : preferences[id] / 100,
+      preferences.muted
+        ? 0
+        : (preferences[id] / 100) * (id === "sfx" ? 0.8 : ducked ? 0.4 : 0.88),
       ctx.currentTime,
       0.025,
     );
@@ -132,6 +139,10 @@ function pluck(bus: Bus, time: number, f: number, amp: number) {
 }
 function sequence() {
   if (!ctx || ctx.state !== "running" || document.hidden) return;
+  if (ducked && ctx.currentTime >= battleUntil) {
+    ducked = false;
+    mixSound();
+  }
   if (next < ctx.currentTime) next = ctx.currentTime + 0.02;
   while (next < ctx.currentTime + 0.3) {
     const fighting = next < battleUntil,
@@ -139,15 +150,15 @@ function sequence() {
     const phrase =
       phrases[(Math.floor(beat / 16) + Math.floor(root)) % phrases.length];
     const note = phrase[beat % 16];
-    if (note >= 0) {
+    if (note >= 0 && !fighting) {
       const pitch = root * 2 ** (score[note] / 12);
       pluck("music", next, pitch, 0.13);
-      if (beat % 32 >= 16 && !fighting) {
+      if (beat % 32 >= 16 && beat % 4 === 0) {
         tone("music", next, pitch * 2, pitch * 1.997, 1.2, 0.04, "sine", 0.12);
         tone("music", next, 2300, 750, 0.6, 0.022, "noise", 0.11);
       }
     }
-    if (beat % 4 === 0) {
+    if (beat % 4 === 0 && !fighting) {
       pluck("music", next, root * (beat % 16 === 8 ? 0.75 : 0.5), 0.12);
       const river = ["herbs", "cascade", "outskirts", "courtyard"].includes(
         zone,
@@ -158,7 +169,7 @@ function sequence() {
         river ? 1800 : 310,
         river ? 1050 : 650,
         4,
-        river ? 0.073 : 0.11,
+        river ? 0.046 : 0.065,
         "noise",
         0.8,
       );
@@ -170,10 +181,10 @@ function sequence() {
         for (let j = 0; j < 3; j++)
           tone("ambient", next + j * 0.2, 1600 + j * 210, 3100, 0.14, 0.034);
     }
-    if (fighting && beat % 2 === 0)
-      tone("music", next, 137, 44, 0.36, 0.17, "triangle");
+    if (fighting && beat % 4 === 0)
+      tone("music", next, root * 0.5, root * 0.5, 1.8, 0.11, "sine", 0.12);
     beat++;
-    next += fighting ? 0.23 : 0.36;
+    next += 0.44;
   }
 }
 async function unlock() {
@@ -219,14 +230,13 @@ export function initSound() {
         e.target instanceof Element
           ? e.target.closest("button,[role=button],label,select")
           : null;
-      if (b && !b.matches(":disabled"))
-        cue(
-          b.matches("[data-close]")
-            ? "close"
-            : b.matches("[data-tab],[data-entry]")
-              ? "paper"
-              : "click",
-        );
+      // Opening a panel and casting already have their own sounds.
+      if (!b || b.matches(":disabled") || b.closest(".skills,#maneuvers"))
+        return;
+      if (b.matches("[data-close]")) cue("close");
+      else if (b.matches("[data-tab],[data-entry],[data-region]")) cue("paper");
+      else if (b.matches("#menu-toggle,#fold-quest,.gate-modes button"))
+        cue("click");
     },
     true,
   );
@@ -252,17 +262,28 @@ export function cue(id: Cue, pitch = 1, volume = 1) {
   )
     return;
   const t = ctx.currentTime;
+  if (id === "click" || id === "open" || id === "close" || id === "paper") {
+    if (t < nextUi) return;
+    nextUi = t + 0.14;
+  }
+  if (id === "beast" || id === "boss") {
+    if (t < nextWarning) return;
+    nextWarning = t + 0.75;
+  }
   if (
-    t - (last.get(id) ?? -10) <
-    (id === "step"
-      ? 0.205
-      : id === "beast"
-        ? 0.65
-        : id === "boss"
-          ? 1.6
-          : 0.055)
+    id === "step" &&
+    (t < battleUntil || document.querySelector("dialog[open]"))
   )
     return;
+  const spacing =
+    id === "step"
+      ? 0.22
+      : id === "hurt"
+        ? 0.32
+        : id === "kill" || id === "error"
+          ? 0.55
+          : 0.14;
+  if (t - (last.get(id) ?? -10) < spacing) return;
   last.set(id, t);
   const n = (
     f: number,
@@ -274,29 +295,31 @@ export function cue(id: Cue, pitch = 1, volume = 1) {
   ) => tone("sfx", t + delay, f * pitch, to * pitch, d, v * volume, type);
   const rustle = (f: number, to: number, d: number, v: number) =>
     n(f, to, d, v, "noise");
-  const chime = (base: number, intervals: number[]) =>
-    intervals.forEach((i, k) =>
-      pluck("sfx", t + k * 0.106, base * pitch * 2 ** (i / 12), 0.15 * volume),
-    );
+  const chime = (base: number, intervals: number[]) => {
+    if (t < nextChime && id !== "defeat" && id !== "realm") return;
+    nextChime = t + 0.48;
+    intervals.forEach((i, k) => {
+      const hz = base * pitch * 2 ** (i / 12);
+      tone("sfx", t + k * 0.115, hz * 1.003, hz, 0.72, 0.1 * volume);
+    });
+  };
   switch (id) {
     case "click":
-      n(910, 560, 0.075, 0.12, "triangle");
-      n(1820, 1040, 0.048, 0.046);
+      n(570, 340, 0.085, 0.07, "triangle");
       break;
     case "paper":
     case "close":
-      rustle(2700, 530, 0.16, 0.16);
+      rustle(1700, 530, 0.19, 0.09);
       break;
     case "open":
-      rustle(470, 2100, 0.22, 0.17);
-      chime(523, [0]);
+      rustle(470, 1550, 0.21, 0.09);
       break;
     case "coin":
       chime(1174, [0, 7]);
       break;
     case "step":
-      rustle(zone === "dunes" ? 3300 : 1080, 230, 0.14, 0.14);
-      n(123, 54, 0.085, 0.063);
+      rustle(zone === "dunes" ? 1700 : 890, 230, 0.14, 0.066);
+      n(136, 78, 0.1, 0.036);
       break;
     case "gather":
       rustle(940, 2900, 0.36, 0.14);
@@ -356,8 +379,8 @@ export function cue(id: Cue, pitch = 1, volume = 1) {
       break;
     case "beast":
     case "boss":
-      n(id === "boss" ? 86 : 156, 42, 0.62, 0.23, "sawtooth");
-      rustle(530, 150, 0.58, 0.43);
+      n(id === "boss" ? 103 : 162, 61, 0.48, 0.145, "triangle");
+      rustle(530, 150, 0.48, 0.23);
       break;
     case "hurt":
       rustle(630, 137, 0.29, 0.42);
@@ -398,6 +421,7 @@ export function commandSound(action: string) {
     promote: "realm",
     claim: "quest",
     story: "quest",
+    decipher: "paper",
     deliver: "quest",
     learn: "equip",
     equip: "equip",
@@ -460,8 +484,26 @@ export function castCue(
   }
 }
 export function combatSound(id: Cue, local: boolean, variant = 0) {
-  if (ctx && local) battleUntil = ctx.currentTime + 4;
-  cue(id, 1 + (variant % 7) * 0.047, local ? 1 : 0.36);
+  if (!ctx || document.hidden || preferences.muted || !preferences.sfx) return;
+  const t = ctx.currentTime;
+  if (!local) {
+    if (
+      t < nextRemote ||
+      t < battleUntil ||
+      document.querySelector("dialog[open]")
+    )
+      return;
+    nextRemote = t + 0.65;
+    // A distant strike should never mask the player's own attack.
+    tone("sfx", t, 620, 180, 0.23, 0.065, "noise");
+    return;
+  }
+  battleUntil = t + 1.65;
+  if (!ducked) {
+    ducked = true;
+    mixSound();
+  }
+  cue(id, 1 + (variant % 5) * 0.017, 0.86);
 }
 export function ambience(s: CharacterSnapshot, lens: string) {
   const key = s.journey.region || lens;
@@ -473,17 +515,28 @@ export function ambience(s: CharacterSnapshot, lens: string) {
 }
 const beasts = new Map<string, number>();
 export function wildlife(f: Field, s: CharacterSnapshot) {
+  let nearest = Infinity,
+    warning: Field["mobs"][number] | undefined;
   const live = new Set<string>();
   for (const b of f.mobs) {
-    if (Math.hypot(s.x - b.x, s.y - b.y) > 550) continue;
+    const d = Math.hypot(s.x - b.x, s.y - b.y);
+    if (d > 310) continue;
     live.add(b.id);
-    if (b.windup > 0 && !beasts.get(b.id))
-      cue(b.id === "boss" ? "boss" : "beast", 1 + b.kind * 0.06);
+    if (b.windup > 0 && !beasts.get(b.id) && d < nearest) {
+      nearest = d;
+      warning = b;
+    }
     beasts.set(b.id, b.windup);
   }
-  for (const key of beasts.keys())
-    if (!live.has(key)) {
-      if (!f.mobs.some((m) => m.id === key)) cue("kill");
-      beasts.delete(key);
-    }
+  if (warning)
+    cue(
+      warning.id === "boss" ? "boss" : "beast",
+      1 + warning.kind * 0.045,
+      1 - nearest / 400,
+    );
+  for (const key of beasts.keys()) {
+    if (live.has(key)) continue;
+    if (!f.mobs.some((m) => m.id === key)) cue("kill", 1, 0.45);
+    beasts.delete(key);
+  }
 }

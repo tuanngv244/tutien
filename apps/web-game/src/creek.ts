@@ -1,3 +1,4 @@
+import { beastPose } from "./beast-motion";
 import { Techniques } from "./techniques";
 import Phaser from "phaser";
 import type {
@@ -224,6 +225,7 @@ export class Roadside {
   private wagon: Phaser.GameObjects.Container;
   private lastImpact = -1000;
   private previous = 0;
+  private countdownAt = 0;
   private lastStrike = -1000;
   private specialAt = -1000;
   private usingTalent = false;
@@ -323,6 +325,8 @@ export class Roadside {
       }
     }
     if (!active && !e.response && !e.deflect && !e.readTracks) {
+      this.previous = 0;
+      this.lastImpact = -1000;
       this.recovering = false;
       this.usingTalent = false;
       return;
@@ -332,32 +336,39 @@ export class Roadside {
       this.lastStrike = now;
     this.lastCast = e.castNumber;
     this.recovering = strike;
-    if (active && e.nextHit > this.previous && e.nextHit <= 48 && e.impact)
+    if (e.nextHit !== this.previous) this.countdownAt = now;
+    if (
+      active &&
+      this.previous > 0 &&
+      this.previous <= 18 &&
+      e.nextHit >= 33 &&
+      e.impact
+    )
       this.lastImpact = now;
     this.previous = e.nextHit;
     const since = now - this.lastImpact,
       slash = now - this.lastStrike;
     const charging = active && e.nextHit <= 18;
-    // Launch over the last three 50 ms ticks. The bite reaches the player
-    // on impact and the hind legs settle back over the following 310 ms.
-    const launch = charging ? Math.max(0, 1 - e.nextHit / 4) : 0;
-    const leap = reduced.matches
-      ? 0
-      : since < 310
-        ? (1 - since / 310) ** 2
-        : launch * launch;
-    const rx = p.x + side * (78 - 41 * leap),
+    const remaining = charging
+      ? Math.max(1, e.nextHit * 50 - (now - this.countdownAt))
+      : 0;
+    const attack = beastPose(
+      "bite",
+      remaining,
+      since,
+      e.impact === "blocked" && !charging ? 35 : 44,
+      reduced.matches,
+    );
+    const rx = p.x + side * (78 - attack.offset),
       ry = p.y + 4;
     const hit =
       slash > this.techniques.firstContact &&
       slash < this.techniques.firstContact + 235;
     const pose = hit
       ? 5
-      : since < 310
-        ? since < 140
-          ? 3
-          : 4
-        : launch > 0.45
+      : since < 150
+        ? 4
+        : attack.extended
           ? 3
           : charging
             ? 2
@@ -368,9 +379,28 @@ export class Roadside {
       this.rat
         .setFrame(pose)
         .setFlipX(side < 0)
-        .setPosition(rx, ry - Math.sin(leap * Math.PI) * 11)
+        .setDisplaySize(103, 103 * (1 - attack.compression))
+        .setRotation(-side * attack.lean)
+        .setPosition(rx, ry - attack.lift)
         .setDepth(ry);
-      this.shadow.setPosition(rx, ry).setDepth(ry - 1);
+      this.shadow
+        .setPosition(rx, ry)
+        .setDepth(ry - 1)
+        .setScale(1 - attack.lift / 52)
+        .setAlpha(0.41 - attack.lift / 65);
+      if (since < 180 && e.impact === "hit") {
+        const u = reduced.matches ? 0 : since / 180;
+        for (let n = -2; n <= 2; n++) {
+          const a = n * 0.55,
+            d = 8 + u * 23;
+          g.lineStyle(2, 0xffca82, 1 - since / 180).lineBetween(
+            p.x + side * 8 + side * Math.cos(a) * d,
+            p.y - 28 + Math.sin(a) * d,
+            p.x + side * 8 + side * Math.cos(a) * (d + 8),
+            p.y - 28 + Math.sin(a) * (d + 8),
+          );
+        }
+      }
       hero.motion.face({ x: side * 78, y: 4 });
     }
     hero.stance = strike

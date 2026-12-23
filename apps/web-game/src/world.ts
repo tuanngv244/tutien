@@ -1,3 +1,4 @@
+import { GroundDetail } from "./terrain-detail";
 import { cue } from "./sound";
 import { entries } from "./collection";
 import { Frontier, preloadFrontier, distance } from "./frontier";
@@ -23,6 +24,7 @@ import type {
 export interface Nearby {
   id: string;
   action:
+    | "decipher"
     | "story"
     | "post"
     | "warden"
@@ -57,13 +59,18 @@ export class CreekScene extends Phaser.Scene {
   private shopLabel!: Phaser.GameObjects.Text;
   private shopWaveAt = 0;
   private extension!: Phaser.Textures.CanvasTexture;
+  private detail?: GroundDetail;
   private floor!: Phaser.GameObjects.Image;
   private eave!: Phaser.GameObjects.Image;
   private banks!: CreekBanks;
   private roadside!: Roadside;
   private passers: Pedestrian[] = [];
-  private from: Point = { x: 0, y: 0 };
-  private blendMs = 100;
+  private sampleAge = 0;
+  private sampleTick?: number;
+  private velocity = { x: 0, y: 0 };
+  private stepDistance = 0;
+  private density = 1;
+  private mobile = false;
   private speaking = false;
   private nextGesture = 0;
   private closeToNpc = false;
@@ -117,6 +124,7 @@ export class CreekScene extends Phaser.Scene {
       .text(0, 0, "", {
         fontFamily: "Georgia, serif",
         fontSize: "17px",
+        resolution: 2,
         color: "#ffe2a0",
         stroke: "#231708",
         strokeThickness: 4,
@@ -189,6 +197,7 @@ export class CreekScene extends Phaser.Scene {
       .text(world.contact.x, world.contact.y - 112, this.origin.contactName, {
         fontFamily: "Georgia, serif",
         fontSize: "17px",
+        resolution: 2,
         color: "#fff0c3",
         stroke: "#20190e",
         strokeThickness: 4,
@@ -203,6 +212,7 @@ export class CreekScene extends Phaser.Scene {
       .text(0, 0, "", {
         fontFamily: "Georgia, serif",
         fontSize: "17px",
+        resolution: 2,
         color: "#ffe6a3",
         stroke: "#21170f",
         strokeThickness: 4,
@@ -228,6 +238,16 @@ export class CreekScene extends Phaser.Scene {
         }) < 67
       ) {
         this.goToPost(this.frontier.warden);
+        return;
+      }
+      const clue = this.localClue();
+      if (
+        clue &&
+        Math.abs(clue.point.x - click.x) < 65 &&
+        click.y > clue.point.y - 140 &&
+        click.y < clue.point.y + 30
+      ) {
+        this.goToClue();
         return;
       }
       const hall = this.frontier.hall;
@@ -372,7 +392,7 @@ export class CreekScene extends Phaser.Scene {
       this.contactLabel.setText(origin.contactName);
     }
   }
-  setSnapshot(snapshot: CharacterSnapshot) {
+  setSnapshot(snapshot: CharacterSnapshot, tick?: number) {
     const changed =
       this.snapshot?.journey.region !== snapshot.journey.region ||
       this.snapshot?.journey.room !== snapshot.journey.room;
@@ -404,6 +424,8 @@ export class CreekScene extends Phaser.Scene {
     this.hero.ride = snapshot.journey.room ? "" : snapshot.practice.ride;
     if (changed) {
       this.stop();
+      this.detail?.destroy();
+      this.detail = undefined;
       if (!this.frontier)
         this.homeObjects = this.children.list.filter(
           (o) => o !== this.player && o !== this.marker,
@@ -418,22 +440,34 @@ export class CreekScene extends Phaser.Scene {
         this.zone.warden,
         snapshot.journey.room,
       );
+      if (
+        !snapshot.journey.region &&
+        document.documentElement.classList.contains("touch-game")
+      ) {
+        this.detail = new GroundDetail(
+          this,
+          {
+            width: this.zone.width,
+            height: this.zone.height,
+            art: 0,
+            peaceful: false,
+            home: true,
+          },
+          this.origin.lens,
+          this.extension.getContext().canvas,
+        );
+      }
       this.hero.stance = undefined;
       this.marker.clear();
     }
-    this.setPosition(snapshot.x, snapshot.y);
-    if (changed && this.activePlayer) {
+    if (changed || !this.activePlayer) {
+      this.remote = { x: snapshot.x, y: snapshot.y };
+      this.sampleTick = tick;
+      this.velocity = { x: 0, y: 0 };
       this.hero.snap(snapshot);
-      this.from = { ...this.remote };
-      this.blendMs = 100;
-      this.resizeCamera();
-    }
-    if (!this.activePlayer) {
-      this.hero.snap(snapshot);
-      this.from = { ...this.remote };
       this.activePlayer = true;
       this.resizeCamera();
-    }
+    } else this.setPosition(snapshot.x, snapshot.y, tick);
     for (const [id, node] of this.targets) {
       node.setVisible(
         !snapshot.quest.collected.includes(id) || this.origin.lens !== "herbs",
@@ -448,15 +482,57 @@ export class CreekScene extends Phaser.Scene {
       snapshot.knowledge.some((k) => k.id === "K_VUSALT_OBSERVED") ? 0.45 : 1,
     );
   }
-  setPosition(x: number, y: number) {
-    if (x === this.remote.x && y === this.remote.y) return;
+  setPosition(x: number, y: number, tick?: number) {
+    // Simulation ticks are 50 ms. Never infer speed from packet arrival times.
+    if (tick == null && x === this.remote.x && y === this.remote.y) return;
+    const elapsed =
+      tick != null && this.sampleTick != null
+        ? (tick - this.sampleTick) * 50
+        : 100;
+    const dx = x - this.remote.x,
+      dy = y - this.remote.y;
+    this.sampleTick = tick;
     this.remote = { x, y };
-    if (!this.activePlayer) return;
-    this.from = { x: this.player.x, y: this.player.y };
-    this.blendMs = 0;
-    if (Math.hypot(x - this.player.x, y - this.player.y) > 85) {
-      this.hero.snap(this.remote);
-      this.blendMs = 100;
+    this.sampleAge = 0;
+    const snap = distance(this.player, this.remote) > 95;
+    this.velocity =
+      !snap && elapsed > 0 && elapsed <= 200
+        ? { x: dx / elapsed, y: dy / elapsed }
+        : { x: 0, y: 0 };
+    if (snap) this.hero.snap(this.remote);
+  }
+
+  private followPosition(delta: number) {
+    this.sampleAge += delta;
+    const p = this.player,
+      v = this.velocity;
+    // Continue a confirmed stride through a late packet, at most one extra
+    // server tick. Never extend a stop, a turn, or a stride through a wall.
+    const along = v.x * this.direction.x + v.y * this.direction.y;
+    const lead = along > 0 ? Math.min(50, this.sampleAge - 65) : 0;
+    let x = this.remote.x + v.x * lead,
+      y = this.remote.y + v.y * lead;
+    if (
+      lead > 0 &&
+      (x < 45 ||
+        y < 45 ||
+        x > this.land.width - 45 ||
+        y > this.land.height - 45 ||
+        this.blocked(x, y, 14))
+    ) {
+      ({ x, y } = this.remote);
+    }
+    const f = 1 - Math.exp(-delta / 36);
+    const dx = x - p.x,
+      dy = y - p.y;
+    const blend = Math.abs(dx) + Math.abs(dy) < 0.12 ? 1 : f;
+    p.x += dx * blend;
+    p.y += dy * blend;
+    const moved = Math.hypot(dx, dy) * blend;
+    if (moved > 0.1 && moved < 26) this.stepDistance += moved;
+    if (this.stepDistance >= 52) {
+      this.stepDistance %= 52;
+      cue("step");
     }
   }
   navigate(point: Point) {
@@ -464,6 +540,18 @@ export class CreekScene extends Phaser.Scene {
     if (!this.frontier.selected) this.trackedPoint = undefined;
     this.lastProgress = undefined;
     this.waypoints = this.pathTo(point);
+  }
+  private localClue() {
+    const step = this.snapshot?.story;
+    return step?.region && step.region === this.snapshot?.journey.region
+      ? step.clue
+      : null;
+  }
+  goToClue() {
+    const clue = this.localClue();
+    if (!clue) return;
+    this.frontier.selected = "";
+    this.navigate({ x: clue.point.x - 46, y: clue.point.y + 39 });
   }
   goToPost(point: Point) {
     this.frontier.selected = "";
@@ -506,6 +594,7 @@ export class CreekScene extends Phaser.Scene {
   setTouch(x: number, y: number) {
     this.touch = { x, y };
     if (x || y) this.waypoints = [];
+    this.direction = this.touch;
   }
   movement(): Point {
     return this.direction;
@@ -551,6 +640,9 @@ export class CreekScene extends Phaser.Scene {
   }
   resizeCamera() {
     const camera = this.cameras.main;
+    this.density = this.scale.width / Math.max(1, this.game.canvas.clientWidth);
+    const width = this.scale.width / this.density;
+    this.mobile = document.documentElement.classList.contains("touch-game");
     if (this.activePlayer) {
       const hall = this.frontier.hall;
       if (hall) {
@@ -559,7 +651,7 @@ export class CreekScene extends Phaser.Scene {
           Math.max(this.scale.width / 1200, this.scale.height / 800),
         );
         camera.centerOn(this.player.x, this.player.y);
-        camera.startFollow(this.player, true, 0.14, 0.14);
+        camera.startFollow(this.player, false, 0.14, 0.14);
         return;
       }
       camera.setBounds(0, 0, this.land.width, this.land.height);
@@ -567,14 +659,14 @@ export class CreekScene extends Phaser.Scene {
         Math.max(
           this.scale.width / this.land.width,
           this.scale.height / this.land.height,
-          ((this.scale.width < 950 ? 0.75 : 1) * preferences.zoom) / 100,
+          (this.density * (width < 950 ? 0.75 : 1) * preferences.zoom) / 100,
         ),
       );
       camera.centerOn(this.player.x, this.player.y);
-      camera.startFollow(this.player, true, 0.12, 0.12);
+      camera.startFollow(this.player, false, 0.12, 0.12);
     } else {
       camera.stopFollow();
-      camera.setZoom(Math.max(0.55, this.scale.width / 2300));
+      camera.setZoom(Math.max(0.55 * this.density, this.scale.width / 2300));
       camera.centerOn(900, 650);
     }
   }
@@ -652,18 +744,34 @@ export class CreekScene extends Phaser.Scene {
     const length = Math.max(1, Math.hypot(dx, dy));
     this.direction = { x: dx / length, y: dy / length };
     if (this.activePlayer) {
-      // 10 Hz server positions, interpolated on the same clock as the feet.
-      this.blendMs = Math.min(100, this.blendMs + delta);
-      const blend = this.blendMs / 100;
-      const px = this.player.x,
-        py = this.player.y;
-      this.player.x = Phaser.Math.Linear(this.from.x, this.remote.x, blend);
-      this.player.y = Phaser.Math.Linear(this.from.y, this.remote.y, blend);
-      const moved = Math.hypot(px - this.player.x, py - this.player.y);
-      if (moved > 0.12 && moved < 26) cue("step");
+      this.followPosition(delta);
+      const follow = 1 - Math.exp(-delta / 108);
+      const camera = this.cameras.main;
+      camera.setLerp(follow, follow);
+      // Leave room above a nearby boss for its antlers and windup. Keep the
+      // hero above the bottom controls on the shortest landscape screens.
+      if (
+        this.mobile &&
+        this.frontier.region &&
+        !this.frontier.region.peaceful
+      ) {
+        const boss = this.frontier.field?.mobs.find((m) => m.id === "boss");
+        const weight = boss
+          ? Phaser.Math.Clamp((365 - distance(boss, this.remote)) / 125, 0, 1)
+          : 0;
+        const lift = Math.min(82, (camera.height * 0.155) / camera.zoom);
+        camera.setFollowOffset(0, weight * lift);
+      }
       if (this.snapshot)
-        this.frontier.update(this.snapshot, this.hero, time, delta);
+        this.frontier.update(
+          this.snapshot,
+          this.hero,
+          time,
+          delta,
+          this.mobile,
+        );
       if (!this.frontier.region) {
+        this.detail?.update();
         this.banks.update(time);
         if (this.snapshot)
           this.roadside.update(this.snapshot, this.hero, time, delta);
@@ -675,32 +783,37 @@ export class CreekScene extends Phaser.Scene {
       let anchor: Point | undefined;
       if (nearby && !this.locked) {
         const target =
-          nearby.action === "story"
-            ? this.snapshot!.story!.target
-            : nearby.action === "warden"
-              ? this.frontier.warden
-              : nearby.action === "post"
-                ? this.frontier.nearestPost(this.remote)
-                : nearby.action === "shop"
-                  ? this.zone.vendor
-                  : nearby.action === "engage" || nearby.action === "courier"
-                    ? this.zone.cart
-                    : nearby.action === "contact"
-                      ? this.zone.contact
-                      : nearby.action === "inspect"
-                        ? this.zone.clue
-                        : this.zone.targets.find((t) => t.id === nearby.id)!;
+          nearby.action === "decipher"
+            ? this.localClue()!.point
+            : nearby.action === "story"
+              ? this.snapshot!.story!.target
+              : nearby.action === "warden"
+                ? this.frontier.warden
+                : nearby.action === "post"
+                  ? this.frontier.nearestPost(this.remote)
+                  : nearby.action === "shop"
+                    ? this.zone.vendor
+                    : nearby.action === "engage" || nearby.action === "courier"
+                      ? this.zone.cart
+                      : nearby.action === "contact"
+                        ? this.zone.contact
+                        : nearby.action === "inspect"
+                          ? this.zone.clue
+                          : this.zone.targets.find((t) => t.id === nearby.id)!;
         const cam = this.cameras.main;
         anchor = {
-          x: Math.round((target.x - cam.worldView.x) * cam.zoom),
+          x: Math.round(
+            ((target.x - cam.worldView.x) * cam.zoom) / this.density,
+          ),
           // The approach point at a station is south of its keeper.
           // Keep the interaction below both sets of feet, even during a cast.
           y: Math.round(
-            ((nearby.action === "post"
+            (((nearby.action === "post" || nearby.action === "decipher"
               ? Math.max(target.y, this.player.y)
               : target.y) -
               cam.worldView.y) *
-              cam.zoom,
+              cam.zoom) /
+              this.density,
           ),
         };
         this.marker
@@ -796,6 +909,14 @@ export class CreekScene extends Phaser.Scene {
       return null;
     const { x, y } = this.remote;
     const post = this.frontier.nearestPost(this.remote);
+    const clue = this.localClue();
+    if (clue && distance(this.remote, clue.point) <= 98)
+      return {
+        id: "clue" + this.snapshot.story!.index,
+        action: "decipher",
+        name: "Xem " + clue.name,
+        distance: distance(this.remote, clue.point),
+      };
     const d = distance(this.remote, post);
     if (d <= 98)
       return {
@@ -907,6 +1028,23 @@ export class CreekScene extends Phaser.Scene {
       this.blocked(target.x, target.y, margin)
     )
       return [];
+    // Most taps are a clear, short segment. Avoid searching the world grid.
+    const segments = Math.ceil(distance(this.remote, target) / 8);
+    let direct = true;
+    for (let i = 1; i < segments; i++) {
+      const t = i / segments;
+      if (
+        this.blocked(
+          Phaser.Math.Linear(this.remote.x, target.x, t),
+          Phaser.Math.Linear(this.remote.y, target.y, t),
+          margin,
+        )
+      ) {
+        direct = false;
+        break;
+      }
+    }
+    if (direct) return [target];
     const step = 24,
       start = {
         x: Math.round(this.remote.x / step),
@@ -1028,6 +1166,16 @@ export class CreekScene extends Phaser.Scene {
 export async function createWorld(parent: HTMLElement, content: Content) {
   await loadArtwork();
   const scene = new CreekScene(content);
+  // Keep CSS layout and input in logical pixels. Cap the backing buffer
+  // independently so a 3x phone does not pay for nine full-screen passes.
+  const size = () => {
+    const w = parent.clientWidth,
+      h = parent.clientHeight;
+    const ratio = document.documentElement.classList.contains("touch-game")
+      ? Math.max(1, Math.min(devicePixelRatio, 2, Math.sqrt(1450000 / (w * h))))
+      : 1;
+    return { width: Math.round(w * ratio), height: Math.round(h * ratio) };
+  };
   const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent,
@@ -1035,13 +1183,24 @@ export async function createWorld(parent: HTMLElement, content: Content) {
     backgroundColor: "#536254",
     scene: [scene],
     scale: {
-      mode: Phaser.Scale.RESIZE,
-      width: parent.clientWidth,
-      height: parent.clientHeight,
+      mode: Phaser.Scale.NONE,
+      ...size(),
     },
     render: { roundPixels: false, powerPreference: "low-power" },
     input: { activePointers: 3 },
     audio: { noAudio: true },
   });
+  const observer = new ResizeObserver(() => {
+    const { width, height } = size();
+    if (
+      width &&
+      height &&
+      (width !== game.scale.width || height !== game.scale.height)
+    )
+      game.scale.resize(width, height);
+    else game.scale.refresh();
+  });
+  observer.observe(parent);
+  game.events.once(Phaser.Core.Events.DESTROY, () => observer.disconnect());
   return { game, scene };
 }

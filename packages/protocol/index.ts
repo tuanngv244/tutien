@@ -70,7 +70,20 @@ export interface Attributes {
   skill: number;
   recovery: number;
 }
+export interface FieldClue {
+  point: Point;
+  name: string;
+  frame: number;
+  prompt: string;
+  pieces: string[];
+  take: number;
+  ordered: boolean;
+}
 export interface StoryStep {
+  lead: string;
+  clue: FieldClue | null;
+  finding: string;
+  next: string;
   region: string;
   area: string;
   post: number;

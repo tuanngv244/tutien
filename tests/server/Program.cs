@@ -407,6 +407,96 @@ try
         }
     }
     Console.WriteLine("Passed four origins, three routes, story through level 60, five activity types, range, retry and reload");
+    {
+        var file=Path.Combine(directory.FullName,"notes.json");
+        var h=players[0];
+        var seed=JsonSerializer.Deserialize<SaveState>(File.ReadAllText(path),GameJson.Options)!;
+        var hero=seed.Characters[h.CharacterId];
+        hero.QuestState="COMPLETED";
+        hero.Encounter=new();
+        GameStore Start(int level){
+            hero.StoryStep=level-1;
+            hero.TrailCount=0;
+            hero.TrailFinding="";
+            hero.Journey=new();
+            File.WriteAllText(file,JsonSerializer.Serialize(seed,GameJson.Options));
+            return new GameStore(content,file);
+        }
+        GameStore Load()=>new(content,file);
+        StoryStep Read(GameStore g)=>g.Read(h.CharacterId,h.Token).Story!;
+        CommandResult Send(GameStore g, CommandRequest req)=>g.Execute(h.CharacterId,h.Token,req);
+        void PlaceHero(StoryStep step, Point point, int count=0){
+            hero.Journey=new(step.Region);
+            hero.X=point.X;hero.Y=point.Y;hero.TrailCount=count;
+            File.WriteAllText(file,JsonSerializer.Serialize(seed,GameJson.Options));
+        }
+        var solutions=new Dictionary<int,string>{
+            [8]="1",[9]="102",[11]="210",[16]="31",[21]="2",[24]="30",[27]="201",[31]="1",
+            [33]="210",[38]="2",[40]="10",[41]="1",[45]="201",[51]="20",[57]="2",[58]="120"
+        };
+        var visited=new HashSet<string>();
+        for(var level=6;level<=60;level++){
+            var gameAtHome=Start(level);
+            var step=Read(gameAtHome);
+            Check(step.Lead.Length>0 && (step.Next.Length==0)==(level==60),"story introduction or next stop");
+            Check((step.Clue!=null)==solutions.ContainsKey(level),"missing investigation "+level);
+            if(step.Clue is not { } clue)continue;
+            visited.Add(step.Region);
+            var attempt=new CommandRequest(Id(),"decipher",step.Index+":"+solutions[level]);
+            Reject("WRONG_REGION",()=>Send(gameAtHome,attempt));
+            PlaceHero(step,step.Target);
+            Reject("OUT_OF_RANGE",()=>Send(Load(),attempt));
+            PlaceHero(step,clue.Point);
+            var g=Load();
+            Reject("QUEST_STATE",()=>Send(g,new(Id(),"decipher","-1:0")));
+            Reject("CLUE_MISS",()=>Send(g,new(Id(),"decipher",step.Index+":"+(solutions[level]=="1"?"0":"1"))));
+            if(clue.Ordered)Reject("CLUE_MISS",()=>Send(g,new(Id(),"decipher",step.Index+":"+new string(solutions[level].Reverse().ToArray()))));
+            Check(Read(g).Count==0,"incorrect solution changed progress");
+            var result=Send(g,attempt);
+            var saved=Read(Load());
+            Check(saved.Count==step.Need && saved.Clue==null && saved.Finding==result.Message,"lost solution "+level);
+            Check(result.Snapshot.Copper==hero.Copper && result.Snapshot.Practice.Hunts==hero.Practice.Hunts && result.Snapshot.Mana==hero.Mana,"unexpected reward or combat credit");
+            Check(Send(g,attempt).Snapshot.Version==result.Snapshot.Version,"replayed solution");
+            Reject("QUEST_STATE",()=>Send(g,attempt with { RequestId=Id() }));
+            var copy=JsonSerializer.Deserialize<SaveState>(File.ReadAllText(file),GameJson.Options)!;
+            copy.Characters[h.CharacterId].X=step.Target.X;copy.Characters[h.CharacterId].Y=step.Target.Y;
+            File.WriteAllText(file,JsonSerializer.Serialize(copy,GameJson.Options));
+            var done=Send(Load(),new(Id(),"story",step.Index+":0")).Snapshot;
+            Check(done.Copper==hero.Copper+step.Reward && done.Story!.Finding=="" && done.Knowledge.Any(k=>k.Detail.Contains(saved.Finding)),"lost finding at hand-in");
+        }
+        Check(visited.Count==5,"not all five maps");
+        foreach(var (level,later) in new[]{(8,36),(10,47),(15,38),(20,42),(26,45)}){
+            var leads=new HashSet<string>();var replies=new HashSet<string>();var locations=new HashSet<Point>();
+            for(int answer=0;answer<2;answer++){
+                var step=Read(Start(level));
+                PlaceHero(step,step.Target,step.Need);
+                var req=new CommandRequest(Id(),"story",step.Index+":"+answer);
+                var g=Load();
+                var done=Send(g,req).Snapshot;
+                Check(Send(g,req).Snapshot.Copper==hero.Copper+step.Reward,"duplicate promise reward");
+                var after=Read(Load());
+                leads.Add(after.Lead);
+                var at=after.Clue!.Point;
+                locations.Add(at);
+                var map=content.Regions[after.Region];
+                Check(!map.Obstacles.Any(r=>at.X>r.X-80&&at.X<r.X+r.Width+80&&at.Y>r.Y-80&&at.Y<r.Y+r.Height+80),"clue blocked");
+                var state=JsonSerializer.Deserialize<SaveState>(File.ReadAllText(file),GameJson.Options)!;
+                var player=state.Characters[h.CharacterId];
+                player.Journey=new(after.Region);player.X=at.X;player.Y=at.Y;
+                File.WriteAllText(file,JsonSerializer.Serialize(state,GameJson.Options));
+                var solution=answer==0 ? solutions[level+1] : level switch {
+                    8=>"120",10=>"021",15=>"03",20=>"0",26=>"120",_=>throw new InvalidOperationException()
+                };
+                if(answer==1)Reject("CLUE_MISS",()=>Send(Load(),new(Id(),"decipher",after.Index+":"+solutions[level+1])));
+                Check(Send(Load(),new(Id(),"decipher",after.Index+":"+solution)).Snapshot.Story!.Finding.Length>0,"follow-up puzzle");
+                player.StoryStep=later-1;
+                File.WriteAllText(file,JsonSerializer.Serialize(state,GameJson.Options));
+                replies.Add(Read(Load()).Lead);
+            }
+            Check(leads.Count==2 && locations.Count==2 && replies.Count==2,"promise lost "+level);
+        }
+        Console.WriteLine("Passed 16 investigations, all regions, five choices, later callbacks, reload and retries");
+    }
     Console.WriteLine("Passed NPC stock, player escrow, barter, concurrent purchase and persistence");
 
     Check(content.Gallery.Catalog.Length==255 && content.Gallery.Catalog.Count(t=>t.Seal)==7,"gallery");

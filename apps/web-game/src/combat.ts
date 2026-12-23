@@ -101,6 +101,7 @@ export function mountCombat(
     ],
   ] as const;
   const enemy = document.getElementById("enemy-life")!;
+  let rendered = "";
   let currentLens: keyof typeof talents = "herbs";
   const talent = document.getElementById("talent")!;
   const tip = document.getElementById("skill-tip")!;
@@ -136,6 +137,21 @@ export function mountCombat(
     render(s: CharacterSnapshot) {
       const e = s.encounter,
         active = e.state === "ACTIVE";
+      // Compact movement snapshots normally leave all combat UI unchanged.
+      const key = [
+        s.id,
+        s.version,
+        currentLens,
+        s.hp,
+        s.mana,
+        s.maxHp,
+        s.maxMana,
+        s.inventory.blood,
+        s.inventory.vigor,
+        JSON.stringify(e),
+      ].join("|");
+      if (key === rendered) return;
+      rendered = key;
       document.getElementById("app")!.classList.toggle("in-duel", active);
       container.hidden = !active;
       buttons[8].title = "Đánh thường · " + s.stats.attack + " sát thương";

@@ -69,6 +69,8 @@ public sealed class CharacterState
     public string QuestState { get; set; } = "AVAILABLE";
     public int StoryStep {get;set;}
     public int TrailCount {get;set;}
+    public Dictionary<int,int> TrailChoices {get;set;} = [];
+    public string TrailFinding {get;set;} = "";
     public string RavineRoute {get;set;}="";
     [System.Text.Json.Serialization.JsonIgnore]
     public int Level => QuestState!="COMPLETED"?1:StoryStep switch { <2=>2, <3=>3, <4=>4, _=>Math.Min(60,StoryStep+1) };

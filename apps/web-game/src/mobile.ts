@@ -39,6 +39,14 @@ export function mountMobile(
   const hud = el("hud");
   const menu = hud.querySelector<HTMLElement>(".game-menu")!;
   menu.id = "game-menu";
+  const tools = hud.querySelector<HTMLElement>(".game-tools")!;
+  const utilities = [el("settings"), el("guide")];
+  for (const button of utilities) {
+    const label = document.createElement("span");
+    label.className = "phone-only";
+    label.textContent = button.getAttribute("aria-label");
+    button.append(label);
+  }
   menu.insertAdjacentHTML(
     "beforeend",
     '<button id="screen-mode" class="phone-only"><i>⛶</i><span>Toàn màn hình</span></button>',
@@ -49,6 +57,7 @@ export function mountMobile(
     <button class="phone-only" id="menu-toggle" aria-expanded="false" aria-controls="game-menu" aria-label="Chức năng"><i></i><i></i><i></i><i></i></button>
     <button class="phone-only" id="mobile-map" aria-label="Bản đồ thế giới"><i class="menu-art menu3"></i></button>
     <button class="phone-only" id="mobile-tasks">Nhiệm vụ</button>
+    <button class="phone-only" id="fold-quest" aria-controls="quest-panel" aria-expanded="true" aria-label="Thu gọn nhiệm vụ"></button>
     <div class="phone-only" id="maneuvers"><button id="evade-touch">Né</button><button id="block-touch">Đỡ</button></div>
   `,
   );
@@ -79,6 +88,8 @@ export function mountMobile(
     root.classList.toggle("touch-game", active);
     root.classList.toggle("tall-phone", portrait);
     if (changed) {
+      if (active) el("screen-mode").before(...utilities);
+      else tools.append(...utilities);
       stop();
       setMenu(false);
     }
@@ -132,6 +143,15 @@ export function mountMobile(
     },
     true,
   );
+  const fold = el("fold-quest");
+  fold.onclick = () => {
+    const folded = hud.classList.toggle("folded");
+    fold.setAttribute("aria-expanded", String(!folded));
+    fold.setAttribute(
+      "aria-label",
+      folded ? "Hiện nhiệm vụ" : "Thu gọn nhiệm vụ",
+    );
+  };
   el("mobile-map").onclick = () => el("small-map").click();
   el("mobile-tasks").onclick = () => el("tasks-button").click();
   el("evade-touch").onclick = () => act(" ");
@@ -143,19 +163,37 @@ export function mountMobile(
       frame = 0;
       layout();
       const view = window.visualViewport;
-      const editing = document.activeElement instanceof HTMLInputElement;
+      const field = document.activeElement;
+      const editing =
+        field instanceof HTMLElement &&
+        field.matches(
+          "textarea,input:not([type=checkbox],[type=radio],[type=range],[type=button]),[contenteditable=true]",
+        );
       const raised =
         !!view &&
         isPhone() &&
         editing &&
-        view.scale === 1 &&
-        innerHeight - view.height > 70;
+        view.scale <= 1.01 &&
+        innerHeight - view.height > 60;
       root.classList.toggle("keyboard-open", raised);
       if (raised) {
         root.style.setProperty("--view-top", view.offsetTop + "px");
         root.style.setProperty("--view-height", view.height + "px");
-        if (document.activeElement?.id !== "letter")
-          document.activeElement?.scrollIntoView({ block: "nearest" });
+        // Scroll the panel only if its field is covered. Re-centering the
+        // document on every visualViewport event fights the mobile keyboard.
+        const bounds = field.getBoundingClientRect();
+        if (
+          bounds.top < view.offsetTop ||
+          bounds.bottom > view.offsetTop + view.height
+        )
+          field.scrollIntoView({
+            block: "nearest",
+            inline: "nearest",
+            behavior: "instant",
+          });
+      } else {
+        root.style.removeProperty("--view-top");
+        root.style.removeProperty("--view-height");
       }
     });
   }

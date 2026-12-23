@@ -1,3 +1,4 @@
+import { beastPose } from "./beast-motion";
 import { Wilds } from "./realm-terrain";
 import sanmon from "../../../art/generated/society/sect.png";
 import dongphu from "../../../art/generated/society/cave.png";
@@ -482,7 +483,7 @@ export class Frontier {
       if (!all.some((e) => e.id === id)) this.remove(id, m);
     for (const e of all) {
       const m = this.models.get(e.id) ?? this.create(e);
-      if (e.hp < m.life && !reduced.matches) {
+      if (m.sprite.visible && e.hp < m.life && !reduced.matches) {
         const hit = this.title("−" + (m.life - e.hp), 0xffb083).setPosition(
           m.label.x + Math.max(m.label.width * 0.5, 42) + 20,
           m.label.y,
@@ -602,27 +603,26 @@ export class Frontier {
     }
     const age = time - (m.contact ?? -Infinity);
     const preparing = e.windup > 0;
-    const progress = preparing
-      ? 1 - (e.windup - Math.min(1, (time - m.tickStart!) / 100)) / total
+    const remaining = preparing
+      ? Math.max(1, e.windup * 100 - (time - m.tickStart!))
       : 0;
-    const target = (preparing || age < 450) && e.aimAt ? e.aimAt : player;
+    const progress = preparing ? 1 - remaining / (total * 100) : 0;
+    const target = (preparing || age < 550) && e.aimAt ? e.aimAt : player;
     if (Math.abs(target.x - x) > 2 || Math.abs(target.y - y) > 2)
       m.direction = Math.atan2(target.y - y, target.x - x);
     const theta = m.direction ?? 0,
       dx = Math.cos(theta),
       dy = Math.sin(theta);
-    const spring = preparing ? Math.max(0, (progress - 0.72) / 0.28) : 0;
-    const impact = age < (slam ? 230 : 165);
     const motion = !reduced.matches;
-    const follow = age < 430 ? Math.pow(1 - age / 430, 2) : spring * spring;
-    const advance = motion
-      ? Math.min(reach * 0.48, distance(target, e) * 0.58) *
-          (slam ? 0.52 : 1) *
-          follow -
-        12 * Math.sin(progress * Math.PI)
-      : 0;
-    const lift = motion ? (slam ? 22 : 14) * Math.sin(spring * Math.PI) : 0;
-    const lunge = impact || spring > 0.66;
+    const width = boss ? 232 : k ? 105 + k * 17 : 98;
+    const pose = beastPose(
+      slam ? "slam" : k === 3 ? "drain" : k === 1 ? "pounce" : "bite",
+      remaining,
+      age,
+      Math.max(0, distance(target, e) - width * 0.32),
+      !motion,
+    );
+    const lunge = pose.extended;
     const attackArt = k
       ? lunge
         ? "pounce"
@@ -637,33 +637,30 @@ export class Frontier {
     const frame =
       art +
       5 * (k ? k - 1 : boss ? (preparing && !lunge ? 1 : 2) : lunge ? 1 : 0);
-    const width = boss ? 232 : k ? 105 + k * 17 : 98;
     const sprite = m.sprite;
     if (sprite.texture.key !== attackArt || sprite.frame.name !== String(frame))
-      sprite
-        .setTexture(attackArt, String(frame))
-        .setDisplaySize(width, width * 0.88);
-    const crouch =
-      motion && preparing && !lunge ? Math.sin(progress * Math.PI) * 0.09 : 0;
+      sprite.setTexture(attackArt, String(frame));
+    const footX = x + dx * pose.offset,
+      footY = y + dy * pose.offset;
+    const height = width * 0.88 * (1 - pose.compression);
+    // Keep the logical position at the creature's server location. The shadow
+    // follows the feet across the ground and shrinks with their height.
     sprite
-      .setDepth(y)
+      .setDisplaySize(width, height)
+      .setDepth(footY)
       .setFlipX(k ? dx > 0 : dx < 0)
       .setOrigin(
-        0.5 - (dx * advance) / width,
-        0.91 + (lift - dy * advance) / (width * 0.88) - crouch,
+        0.5 - (dx * pose.offset) / width,
+        0.91 + (pose.lift - dy * pose.offset) / height,
       )
-      .setRotation(
-        motion
-          ? Math.cos(theta) *
-              (0.1 * Math.sin(progress * Math.PI) - follow * 0.13)
-          : 0,
-      );
+      .setRotation(dx * pose.lean);
     const g = this.ground;
-    g.fillStyle(0x100e0b, 0.37).fillEllipse(
-      x,
-      y,
-      boss ? 190 : 83,
-      boss ? 52 : 23,
+    const shade = 1 - pose.lift / 82;
+    g.fillStyle(0x100e0b, 0.37 * shade).fillEllipse(
+      footX,
+      footY,
+      width * 0.8 * shade,
+      width * 0.22 * shade,
     );
     if (k)
       m.label.setText(
@@ -677,18 +674,39 @@ export class Frontier {
         .fillCircle(x, y, reach)
         .lineStyle(2, 0xffbb82, 0.9)
         .strokeCircle(x, y, reach);
-      if (motion)
-        g.lineStyle(3, 0xff763a, 0.9).strokeCircle(x, y, reach * progress);
+      if (motion) {
+        g.lineStyle(3, 0xffc373, 0.95)
+          .beginPath()
+          .arc(
+            x,
+            y,
+            reach,
+            theta - progress * Math.PI,
+            theta + progress * Math.PI,
+          )
+          .strokePath();
+        if (!slam) {
+          const d = reach * 0.87;
+          g.fillStyle(0xffd18b, 0.65).fillTriangle(
+            x + dx * d,
+            y + dy * d,
+            x + dx * (d - 16) - dy * 7,
+            y + dy * (d - 16) + dx * 7,
+            x + dx * (d - 16) + dy * 7,
+            y + dy * (d - 16) - dx * 7,
+          );
+        }
+      }
     }
     if (age >= 360) return;
     const u = motion ? age / 360 : 0,
-      alpha = 1 - u;
+      alpha = 1 - age / 360;
     const color = slam ? 0xffc362 : k === 3 ? 0xec7078 : 0xfff1c3;
     if (slam) {
       g.lineStyle(4 * alpha, color, alpha).strokeCircle(
         x,
         y,
-        reach * (0.7 + 0.3 * u),
+        reach * (0.18 + 0.82 * Math.sqrt(u)),
       );
       if (motion)
         for (let n = 0; n < 14; n++) {
@@ -701,20 +719,52 @@ export class Frontier {
             4,
           );
         }
-    } else {
-      const cx = x + dx * reach * 0.67,
-        cy = y + dy * reach * 0.67 - 26;
+    } else if (k === 3) {
+      // Blood threads coil back toward the caster from the committed aim.
       for (let i = -1; i <= 1; i++) {
-        const a = theta + 0.68 * u;
+        this.bars.lineStyle(2, color, alpha).beginPath();
+        for (let n = 0; n <= 10; n++) {
+          const f = Math.min(1, u + n * 0.05);
+          const curl = i * 18 * Math.sin(f * Math.PI);
+          const px = target.x + (footX - target.x) * f - dy * curl;
+          const py =
+            target.y +
+            (footY - target.y) * f +
+            dx * curl -
+            32 -
+            17 * Math.sin(f * Math.PI);
+          if (!n) this.bars.moveTo(px, py);
+          else this.bars.lineTo(px, py);
+        }
+        this.bars.strokePath();
+      }
+    } else {
+      const d = Math.min(distance(e, target), reach);
+      const cx = x + dx * d,
+        cy = y + dy * d - 28;
+      for (let i = -1; i <= 1; i++) {
+        const a = theta + i * 0.22;
+        const length = (1 - u) * (i === 0 ? 31 : 22);
         this.bars
-          .lineStyle(alpha * 3, color, alpha)
-          .beginPath()
-          .arc(cx - dy * i * 9, cy + dx * i * 9, 28, a - 1.2, a + 0.6)
-          .strokePath();
+          .fillStyle(color, alpha)
+          .fillTriangle(
+            cx + dx * length,
+            cy + dy * length,
+            cx - Math.cos(a) * length - dy * 2,
+            cy - Math.sin(a) * length + dx * 2,
+            cx - Math.cos(a) * length + dy * 2,
+            cy - Math.sin(a) * length - dx * 2,
+          );
       }
     }
   }
-  update(s: CharacterSnapshot, hero: Actor, time: number, delta: number) {
+  update(
+    s: CharacterSnapshot,
+    hero: Actor,
+    time: number,
+    delta: number,
+    mobile: boolean,
+  ) {
     const p = hero.image,
       g = this.ground.clear(),
       b = this.bars.clear(),
@@ -778,7 +828,13 @@ export class Frontier {
     });
     if (!this.region) return;
     for (const walker of this.walkers) walker.update(delta);
-    this.wilds?.update(p, t, g, b);
+    this.wilds?.update(
+      p,
+      t,
+      g,
+      b,
+      s.story?.region === this.key ? s.story.clue : null,
+    );
     this.details?.update();
     this.weather(t);
     const target = this.target(p);
@@ -802,7 +858,26 @@ export class Frontier {
     hero.grip = this.effects!.grip;
     hero.draw(delta);
     this.drawCart(this.cart!, s.journey.job === "escort", p);
-    const visible = this.entities;
+    // Labels test against each other, so exclude distant monsters before
+    // placing them. Keep the full entity list for navigation and minimap.
+    const view = this.scene.cameras.main.worldView;
+    const visible = this.entities.filter((e) => {
+      if ("body" in e) return true;
+      const m = this.models.get(e.id)!;
+      const near =
+        e.x >= view.left - 260 &&
+        e.x <= view.right + 260 &&
+        e.y >= view.top - 260 &&
+        e.y <= view.bottom + 310;
+      if (near !== m.sprite.visible) {
+        m.sprite.setVisible(near).setPosition(e.x, e.y);
+        m.label.setVisible(near);
+        m.windup = undefined;
+        m.contact = undefined;
+      }
+      if (!near) m.strikeTick = e.strikeTick;
+      return near;
+    });
     // Keep the name, skill warning and health bar together. Reserve the
     // characters' silhouettes before placing labels, even during melee.
     const occupied = [
@@ -871,6 +946,18 @@ export class Frontier {
       } else {
         this.animateBeast(m, e, x, y, time, p);
       }
+      if (target?.id === e.id)
+        g.lineStyle(2.6, 0xffda83, 0.93).strokeEllipse(
+          x,
+          y,
+          boss ? 212 : 104,
+          boss ? 72 : 39,
+        );
+      // A selected boss already has its name and health on the phone HUD.
+      if (boss) {
+        label.setVisible(!mobile || target?.id !== e.id);
+        if (!label.visible) continue;
+      }
       const width = boss ? 154 : 82;
       const r = Math.max(label.width, width) * 0.5 + 5;
       let left = x,
@@ -914,13 +1001,6 @@ export class Frontier {
         (width * e.hp) / (peer ? e.maxHp : e.max),
         5,
       );
-      if (target?.id === e.id)
-        g.lineStyle(2.6, 0xffda83, 0.93).strokeEllipse(
-          x,
-          y,
-          boss ? 212 : 104,
-          boss ? 72 : 39,
-        );
     }
   }
 }

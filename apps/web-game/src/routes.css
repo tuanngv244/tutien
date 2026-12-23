@@ -44,6 +44,9 @@
   background: #4d2018e0;
   pointer-events: none;
 }
+html:not(.touch-game) #field-aim > small::before {
+  content: "· ";
+}
 #field-aim[data-ready="false"] {
   background: #1f2928ef;
   color: #e0d9c2;

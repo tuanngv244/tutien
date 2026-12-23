@@ -28,12 +28,14 @@ Mở [khung điện thoại trên máy tính](http://127.0.0.1:5173/mobile.html)
 Trang chính nhận diện màn hình cảm ứng. Khi bấm **Vào game**, trình duyệt sẽ được yêu cầu mở toàn màn hình và khóa hướng ngang. Nếu trình duyệt từ chối, hãy mở khóa xoay của thiết bị và xoay ngang bằng tay. Game giữ màn đang xem qua lần xoay.
 
 - Kéo cần trái hoặc chạm đất để đi. Chạm **Nhiệm vụ → Đi tới mục tiêu**, sau đó chạm nút cạnh NPC.
-- Góc dưới phải có đòn đánh lớn, sở trường, **Né**, **Đỡ** và tám ô chiêu. Hai bình hồi phục nằm bên trái cụm chiêu. Xem máu và nội năng cạnh chân dung.
-- Nút bốn ô bên cạnh bản đồ nhỏ mở chợ, thư viện, túi đồ, sổ tay và thiết lập. Chạm chân dung để xem hồ sơ. [Xem giao diện](docs/art/chapter/phone-852.png).
+- Góc dưới phải có đòn đánh lớn, sở trường, **Né**, **Đỡ** và tám ô chiêu. Hai bình hồi phục nằm cạnh cần di chuyển. Xem máu và nội năng cạnh chân dung.
+- Mũi tên cạnh **Truyền âm** thu gọn bảng theo dõi. Chạm lại để xem tiến độ. Nhấn dấu son trên đầu màn hình để xem cáo thị và lịch đại yêu.
+- Chạm bản đồ nhỏ ở quê, chọn **Phóng to** để xem gần vị trí nhân vật. Kéo tranh để xem hai bờ và chọn **Thu nhỏ** để xem toàn vùng.
+- Nút bốn ô bên cạnh bản đồ nhỏ mở chợ, thư viện, túi đồ, sổ tay và thiết lập. Chạm chân dung để xem hồ sơ. [Xem bố cục và ảnh chụp khi chơi](docs/mobile-ui.md).
 
 ## Sổ quản thành
 
-**Cáo thị** đăng một dòng tin hệ thống. **Sự kiện** mở hội phát quà ngay, đặt số lượng và thời hạn, kiểm tra số lượt nhận và kết thúc sớm. Trong game bấm **L** hoặc chạm dòng tin ở đầu màn hình. Mỗi nhân vật nhận một lần trong thời hạn. Với nhân vật khách, giới hạn được tính theo nhân vật nên cần cân nhắc giá trị quà nếu mở thử công khai.
+**Cáo thị** đăng một dòng tin hệ thống. **Sự kiện** mở hội phát quà ngay, đặt số lượng và thời hạn, kiểm tra số lượt nhận và kết thúc sớm. Trong game bấm **L** hoặc chạm dấu son trên điện thoại. Mỗi nhân vật nhận một lần trong thời hạn. Với nhân vật khách, giới hạn được tính theo nhân vật nên cần cân nhắc giá trị quà nếu mở thử công khai.
 
 Trên máy chạy game, mở [trang quản trị](http://127.0.0.1:5173/admin). Tên đăng nhập là `admin`. Máy chủ tạo mật khẩu ngẫu nhiên ở lần chạy đầu, lưu riêng trong `.local/admin-password.txt`. Có thể đặt `GAME_ADMIN_PASSWORD` từ 16 ký tự trước khi chạy máy chủ để thay mật khẩu mặc định. Khi khởi động lại, các phiên quản trị cũ hết hiệu lực. Mật khẩu và dữ liệu lưu thử không đưa vào kho mã.
 
@@ -107,9 +109,10 @@ Từ quê nhà, nhấn **Q → Đi tới mục tiêu**. Nhấn **E** hoặc ch�
 
 Nhấn **J** để xem lại chứng cứ và lựa chọn. Xe lương bên cầu là việc phụ. Sau Khe Cạn, mở **Q** hoặc chạm **Nhiệm vụ** để tới Dược Viên ở Tham Lang Thành. Trạm Bắc và Khe Cạn trong bản thử nằm dọc đường bờ đông của từng quê nhà.
 
-Từ cấp 6, xem tên vùng, trạm giao và tiến độ trong **Q**. Tại trạm đích, chọn **Giao nhiệm vụ** trong sổ này. Có thể xem lại ghi chép mới nhất ở đầu **J**. Nếu đang giữ lệnh khác vùng, hãy giao xong hoặc bỏ lệnh trước khi dịch chuyển.
+Từ cấp 6, chạm tên nhiệm vụ hoặc nhấn **Q** để đọc lời nhờ. Nút cạnh tên nhiệm vụ dẫn đường, mở vật chứng khi đến gần và cho giao việc khi về trạm. Khi cần đổi vùng, kiểm tra tên trạm và cảnh báo PvP trước khi xác nhận. Có thể xem lại ghi chép mới nhất ở đầu **J**. Nếu đang giữ lệnh khác vùng, hãy giao xong hoặc bỏ lệnh trước khi dịch chuyển.
 
 - Cấp 6–10 đưa mẫu tới Dược Viên, luyện một bình, theo dấu thú bên guồng nước, tập chiêu và tìm hơi thở đầu tiên dưới thác. Hái một thang miễn phí tại Dược Viên, đến Đan Các và chọn đúng công thức đã hái.
+- Từ Bến Lê ở cấp 8, có [16 chặng điều tra và năm lựa chọn để lại dấu vết](docs/ngoai-vuc.md). Ở các chặng này, có thể giải dấu thay cho săn thú hoặc luyện chiêu. Điều tra chỉ hoàn tất mục tiêu truyện. Thử luyện vẫn đếm số thú thực sự hạ được.
 - Cấp 11–59 đan xen truy dấu, luyện đan, vận tiêu, săn yêu thú, hạ tinh anh và luyện chiêu giữa sáu vùng. Mỗi lần luyện bình hoặc thi triển thành công trong đúng vùng tính một lượt. Đòn kết liễu thú mới tính cho người ra tay. Vận tiêu phải giao hàng xong.
 - Cấp 60 vẫn còn một lần chọn nơi lưu sổ tại Lang Đài. Lựa chọn cuối khép chính tuyến và mở điều kiện truyện cho lần thử luyện cuối. [Danh sách các chặng thử nghiệm](apps/game-server/Trail.cs).
 
@@ -222,7 +225,7 @@ Biến môi trường `GAME_BOTS` đặt số nhân vật tự hành mỗi vùng
 
 ### Năm vùng săn chung
 
-Nhấn **T → Đi tới trạm gần nhất**. Khi gặp người giữ trạm, nhấn **E**, chọn vùng và bến đến. Bốn quê nhà vẫn riêng theo xuất thân. Trong vùng chung, **M**, **Q** và **T** cùng mở địa đồ có bảng việc. Bấm tên trạm trên tranh để đi bộ. Các nút bên dưới cho phép dịch chuyển khi ở gần trạm. Hoàn thành hoặc bỏ việc trước khi rời vùng. Chọn **Về quê** để trở lại Q0001.
+Nhấn **T → Đi tới trạm gần nhất**. Khi gặp người giữ trạm, nhấn **E**, chọn vùng và bến đến. Bốn quê nhà vẫn riêng theo xuất thân. Trong vùng chung, **M** và **T** mở địa đồ có bảng việc. Dùng **Q** để theo chính tuyến. Bấm tên trạm trên tranh để đi bộ. Các nút bên dưới cho phép dịch chuyển khi ở gần trạm. Hoàn thành hoặc bỏ việc trước khi rời vùng. Chọn **Về quê** để trở lại Q0001.
 
 Chạm dòng tin trên màn hình hoặc nhấn **L** để đọc lịch 00:00 hằng ngày theo giờ Việt Nam. Cùng dòng này hiển thị tin hệ thống và các hội đang mở.
 

@@ -327,7 +327,11 @@ export class Society {
       } finally {
         this.pending = false;
         input.readOnly = false;
-        input.focus();
+        if (
+          current() &&
+          !document.documentElement.classList.contains("touch-game")
+        )
+          input.focus({ preventScroll: true });
       }
     };
     root.onclick = async (e) => {
