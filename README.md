@@ -4,7 +4,7 @@ Bản chơi local có [tông môn, truyền âm, bế quan](#truyền-âm-bế-q
 
 ## Đưa game lên filemdf.site
 
-Đọc [hướng dẫn VPS từng bước](docs/deploy.html) trước khi chạy [deploy.sh](deploy.sh). Tên miền hiện do Vercel phục vụ ứng dụng FileMDF. Để thay bằng game, chuyển DNS về VPS theo phần đầu hướng dẫn và dùng [cấu hình Nginx](deploy/nginx/filemdf.site.conf). Script đặt origin thành `https://filemdf.site`, dùng stack `cuukhe` và cổng nội bộ 5454 hiện có. CMS của VPS mở qua SSH trên cổng 5089. Dữ liệu game ở volume riêng `cuukhe_world`.
+Đọc [hướng dẫn VPS từng bước](docs/deploy.html) trước khi chạy [deploy.sh](deploy.sh). Tên miền hiện do Vercel phục vụ ứng dụng FileMDF. Để thay bằng game, trỏ DNS về VPS, chép `ssl.zip` cạnh mã nguồn rồi chạy `sudo bash deploy.sh`. Script tự kiểm tra và cài [cấu hình Nginx](deploy/nginx/filemdf.site.conf), chứng chỉ máy chủ (Cloudflare Origin nếu bạn dùng loại đó), origin `https://filemdf.site`, stack `cuukhe` và cổng nội bộ 5454. CMS của VPS mở qua SSH trên cổng 5089. Dữ liệu game ở volume riêng `cuukhe_world`; không commit khóa riêng vào Git.
 
 ## Khởi chạy
 

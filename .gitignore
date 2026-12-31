@@ -8,3 +8,6 @@ test-results/
 playwright-report/
 *.log
 .DS_Store
+# TLS private material is supplied to the VPS separately and must not enter Git.
+ssl/
+ssl.zip

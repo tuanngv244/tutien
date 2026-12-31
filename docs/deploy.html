@@ -86,7 +86,7 @@
 <main>
   <section class="start" id="run">
     <h2><span class="step">01</span>Chạy lệnh trên VPS</h2>
-    <p><a href="#domain">Chuyển tên miền từ Vercel về VPS</a> trước lần đầu. Sau đó đăng nhập SSH vào VPS, chọn trường hợp của bạn rồi dán cả khối lệnh vào Terminal.</p>
+    <p><a href="#domain">Chuyển tên miền từ Vercel về VPS</a> trước lần đầu. Chép cả <code>ssl.zip</code> lên VPS cùng mã nguồn, sau đó đăng nhập SSH và chạy một lệnh.</p>
     <div class="choose" role="group" aria-label="Mã nguồn trên VPS" hidden>
       <button type="button" aria-pressed="true" aria-controls="ready">Đã có mã</button>
       <button type="button" aria-pressed="false" aria-controls="first">Tải lần đầu</button>
@@ -110,7 +110,7 @@ git pull --ff-only origin main &amp;&amp;
 sudo bash deploy.sh</pre></div>
       <p>Nếu Git báo xung đột, lệnh sẽ dừng trước khi triển khai. Kiểm tra thay đổi trên VPS bằng <code>git status</code>.</p>
     </div>
-    <aside class="note"><strong>Chuyển từ DuckPilot lần đầu?</strong> <a href="#nginx">Kiểm tra dòng X-Real-IP trong Nginx</a> trước khi chạy để tránh lỗi 403. Khi bản mới chạy thử thành công, script sẽ dừng DuckPilot và chuyển tên miền sang game.</aside>
+    <aside class="note"><strong>Chuyển từ DuckPilot lần đầu?</strong> Script tự sao lưu và nạp cấu hình Nginx có <code>X-Real-IP</code> sau khi image mới chạy thử thành công. Nếu bước kiểm tra lỗi, nó sẽ khôi phục dịch vụ trước đó.</aside>
 
     <div class="verify">
       <h2><span class="step">02</span>Kiểm tra game</h2>
@@ -130,16 +130,13 @@ sudo bash deploy.sh</pre></div>
       <p>Bản deploy này chuyển cả web, API và WebSocket của game sang VPS. Máy chủ .NET hiện giữ thế giới chung trong một tiến trình và lưu trong volume <code>cuukhe_world</code>.</p>
       <ol>
         <li>Tại nơi quản lý DNS, trỏ bản ghi gốc <code>@</code> của <code>filemdf.site</code> về IP VPS. Thay bản ghi A/CNAME trỏ Vercel. Chỉ giữ AAAA nếu IPv6 đó thực sự tới VPS này. Giữ các bản ghi MX, TXT và tên miền con đang phục vụ việc khác.</li>
-        <li>Chép cấu hình bên dưới lên Nginx. Nếu VPS đã có khối <code>server_name filemdf.site</code>, sửa khối đang dùng thay vì tạo hai khối cùng tên miền. Mẫu khởi đầu dùng HTTP để cấp chứng chỉ lần đầu.</li>
+        <li>Chép mã nguồn, thư mục <code>deploy/nginx/</code> và <code>ssl.zip</code> lên cùng một thư mục trên VPS. Nếu VPS đã có khối <code>server_name filemdf.site</code>, script sẽ sao lưu rồi thay bằng cấu hình chuẩn của dự án.</li>
       </ol>
-      <div class="terminal" data-label="VPS · Tại thư mục game"><pre>sudo install -m 0644 deploy/nginx/filemdf.site.conf /etc/nginx/sites-available/filemdf.site
-sudo ln -sfn /etc/nginx/sites-available/filemdf.site /etc/nginx/sites-enabled/filemdf.site
-sudo nginx -t &amp;&amp; sudo systemctl reload nginx</pre></div>
-      <p>Sau khi DNS đã tới VPS và cổng 80/443 mở, dùng Certbot với plugin Nginx để cấp chứng chỉ và bật chuyển hướng HTTPS. Chạy lệnh này với Certbot đã cài trên VPS.</p>
-      <div class="terminal" data-label="VPS · Cấp chứng chỉ HTTPS"><pre>sudo certbot --nginx --redirect -d filemdf.site
-sudo nginx -t &amp;&amp; sudo systemctl reload nginx</pre></div>
-      <p>Khi cập nhật các lần sau, giữ cấu hình HTTPS mà Certbot đã bổ sung. Mẫu <a href="../deploy/nginx/filemdf.site.conf">filemdf.site.conf</a> chỉ dùng lúc thiết lập lần đầu. Các lệnh này dùng bố cục sites-available/sites-enabled của Debian và Ubuntu.</p>
-      <p>Tiếp tục <a href="#run">chạy deploy.sh</a>. Script tự đặt <code>GAME_PUBLIC_ORIGIN=https://filemdf.site</code>, kiểm tra trang chính, API và WebSocket trước khi báo thành công. Nếu DNS còn ở Vercel, script sẽ báo rõ và thử quay lại dịch vụ trước đó.</p>
+      <p>Không cần chạy Certbot nếu dùng Cloudflare Origin Server Certificate. Script tự kiểm tra cặp khóa và Extended Key Usage server, cài vào <code>/etc/nginx/filemdf_ssl/</code>, nạp HTTPS và chuyển HTTP sang HTTPS. Cloudflare cần bật proxy và SSL/TLS mode <strong>Full (strict)</strong>. Nếu chứng chỉ là client certificate hoặc không có tên <code>filemdf.site</code>, script sẽ dừng trước khi đổi Nginx.</p>
+      <div class="terminal" data-label="VPS · Build, cài Nginx và chạy game"><pre>cd ~/tutien
+sudo bash deploy.sh</pre></div>
+      <p>Script tự đặt <code>GAME_PUBLIC_ORIGIN=https://filemdf.site</code>, kiểm tra trang chính, API và WebSocket trước khi báo thành công. Nếu DNS còn ở Vercel, script sẽ báo rõ và thử quay lại dịch vụ trước đó.</p>
+      <p class="note">Không commit <code>ssl.zip</code> hoặc khóa riêng vào Git. Khi dùng Git clone, hãy chép riêng <code>ssl.zip</code> lên VPS trước khi chạy script.</p>
       <p class="note">Script tiếp tục dùng stack <code>cuukhe</code> tại cổng 5454 và dữ liệu game hiện có. Nếu VPS đang chạy game cho ans-game.fun trên stack này, lần deploy sẽ đổi origin của chính stack đó sang filemdf.site. Tên miền con <code>converts.filemdf.site</code> của FileMDF không thuộc cấu hình này.</p>
     </details>
     <details id="admin">
@@ -177,10 +174,10 @@ curl -fsS https://filemdf.site/health</pre></div>
 
     <details id="copy">
       <summary>Chép mã từ máy cá nhân nếu không dùng Git</summary>
-      <p>Chạy tại thư mục dự án trên máy cá nhân. Thay <code>user@VPS_IP</code> bằng địa chỉ SSH. Lệnh tạo thư mục mới trên VPS để tránh lẫn tệp cũ, bỏ qua <code>.local</code> và <code>.env</code>.</p>
+      <p>Chạy tại thư mục dự án trên máy cá nhân. Thay <code>user@VPS_IP</code> bằng địa chỉ SSH. Lệnh tạo thư mục mới trên VPS để tránh lẫn tệp cũ, bỏ qua <code>.local</code>, <code>.env</code> và không đưa khóa riêng vào Git.</p>
       <div class="terminal" data-label="Máy cá nhân · Gửi mã nguồn"><pre>tar --exclude=node_modules --exclude=bin --exclude=obj \
   --exclude=.local --exclude='.env*' --exclude=.git \
-  -czf - deploy.sh deploy/nginx package.json package-lock.json tsconfig.json \
+  -czf - deploy.sh deploy/nginx ssl.zip package.json package-lock.json tsconfig.json \
   playwright.config.ts apps/game-server apps/web-game content packages \
   art/manifest.json art/generated scripts/validate-content.mjs tests/browser |
 ssh user@VPS_IP 'dir=$(mktemp -d "$HOME/tutien.XXXXXXXX") &amp;&amp; tar -xzf - -C "$dir" &amp;&amp; echo "cd $dir &amp;&amp; sudo bash deploy.sh"'</pre></div>
@@ -188,14 +185,14 @@ ssh user@VPS_IP 'dir=$(mktemp -d "$HOME/tutien.XXXXXXXX") &amp;&amp; tar -xzf - 
     </details>
 
     <details id="nginx">
-      <summary>Sửa lỗi 403 khi chuyển từ DuckPilot · Nginx và WebSocket</summary>
-      <p>Trong tệp Nginx đang dùng cho <code>filemdf.site</code>, tìm <code>location /</code> trỏ đến <code>127.0.0.1:5454</code>. Nếu đã có <code>proxy_set_header Host $host;</code> thì chỉ cần thêm dòng sau ngay dưới nó một lần.</p>
+      <summary>Kiểm tra Nginx và WebSocket</summary>
+      <p>Script đã cài sẵn cấu hình chuẩn tại <code>/etc/nginx/sites-available/filemdf.site</code> (hoặc <code>/etc/nginx/conf.d/filemdf.site.conf</code>). Khối chuyển tiếp phải có <code>Host</code>, <code>X-Real-IP</code>, <code>Upgrade</code> và <code>Connection</code> như mẫu dưới đây.</p>
       <div class="terminal" data-label="Nginx · Thêm vào tệp cấu hình"><pre>proxy_set_header X-Real-IP $remote_addr;</pre></div>
       <p>Kiểm tra nội bộ của script tự gửi header này. Khi truy cập qua tên miền, Nginx phải đặt lại giá trị cho game. Nếu thiếu hoặc sai địa chỉ IP, game trả 403.</p>
       <div class="terminal" data-label="VPS · Sau khi lưu tệp"><pre>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</pre></div>
       <p>Khi Nginx nạp thành công, <a href="#run">chạy lại lệnh triển khai</a> từ thư mục game. Kiểm tra WebSocket không kèm vé sẽ nhận <code>401 INVALID_TICKET</code> đúng như dự kiến.</p>
       <h3>Mẫu đối chiếu cho cấu hình một location</h3>
-      <p>Giữ chứng chỉ và khối <code>server</code> hiện tại. Không dán thêm một <code>location /</code> thứ hai.</p>
+      <p>Không dán thêm một <code>location /</code> thứ hai cho cùng tên miền. Nginx phải chuyển cả trang, API và WebSocket tới cùng một cổng game.</p>
       <div class="terminal" data-label="Nginx · Trong khối server HTTPS"><pre>location / {
     proxy_pass http://127.0.0.1:5454;
     proxy_http_version 1.1;

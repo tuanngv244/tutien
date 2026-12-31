@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Cửu Khê Giới · Vụ Mạch. Run on the VPS serving filemdf.site through Nginx.
+# Cửu Khê Giới · Vụ Mạch. Deploy game + Nginx + TLS for filemdf.site.
 set -Eeuo pipefail
 cd "$(dirname "$0")"
-domain=filemdf.site
+domain=${GAME_DOMAIN:-filemdf.site}
+[[ $domain =~ ^[A-Za-z0-9.-]+$ ]] || { echo "GAME_DOMAIN không hợp lệ." >&2; exit 2; }
 public="https://$domain"
 runtime=/opt/cuukhe-runtime
+nginx_source=${NGINX_CONFIG:-deploy/nginx/$domain.conf}
 mode=deploy
 if (( $# )); then mode=$1; shift; fi
 if (( $# )) || [[ $mode != deploy && $mode != --check && $mode != --diagnose && $mode != --duckpilot ]]; then
@@ -51,9 +53,112 @@ if [[ $mode == --diagnose ]]; then
 fi
 stack(){ docker compose --env-file /dev/null -p cuukhe -f "$runtime/compose.yaml" "$@"; }
 service(){ docker inspect -f '{{index .Config.Labels "com.docker.compose.service"}}' "$1"; }
+nginx_reload(){
+  if command -v systemctl >/dev/null && systemctl is-system-running >/dev/null 2>&1; then
+    systemctl reload nginx
+  else
+    nginx -s reload
+  fi
+}
+save_nginx_entry(){
+  local source=$1 backup=$2
+  if [[ -e $source || -L $source ]]; then cp -a "$source" "$backup"; else : >"$backup.missing"; fi
+}
+restore_nginx_entry(){
+  local destination=$1 backup=$2
+  rm -rf -- "$destination"
+  if [[ -e $backup ]]; then
+    install -d "$(dirname "$destination")"
+    cp -a "$backup" "$destination"
+  fi
+}
+nginx_touched=false
+nginx_backup=""
+nginx_config_destination=""
+nginx_enabled_destination=""
+tls_destination=/etc/nginx/filemdf_ssl
+restore_nginx(){
+  [[ -n $nginx_backup && $nginx_touched == true ]] || return 0
+  echo "Khôi phục Nginx/TLS sau khi deploy lỗi." >&2
+  restore_nginx_entry "$nginx_config_destination" "$nginx_backup/config"
+  if [[ -n $nginx_enabled_destination ]]; then
+    restore_nginx_entry "$nginx_enabled_destination" "$nginx_backup/enabled"
+  fi
+  restore_nginx_entry "$tls_destination/cert.pem" "$nginx_backup/cert.pem"
+  restore_nginx_entry "$tls_destination/private.key" "$nginx_backup/private.key"
+  nginx -t >/dev/null 2>&1 && nginx_reload >/dev/null 2>&1 || true
+}
+resolve_tls(){
+  local cert_source=${SSL_CERT_FILE:-} key_source=${SSL_KEY_FILE:-} extracted
+  if [[ -z $cert_source && -z $key_source && -f ssl/cert.pem && -f ssl/private.key ]]; then
+    cert_source=ssl/cert.pem
+    key_source=ssl/private.key
+  elif [[ -z $cert_source && -z $key_source && -f ssl.zip ]]; then
+    command -v unzip >/dev/null || fail "Có ssl.zip nhưng VPS thiếu unzip."
+    extracted="$stage/tls"
+    install -d -m 0700 "$extracted"
+    unzip -p ssl.zip ssl/cert.pem >"$extracted/cert.pem" 2>/dev/null || fail "ssl.zip thiếu ssl/cert.pem."
+    unzip -p ssl.zip ssl/private.key >"$extracted/private.key" 2>/dev/null || fail "ssl.zip thiếu ssl/private.key."
+    cert_source="$extracted/cert.pem"
+    key_source="$extracted/private.key"
+  fi
+  [[ -s $cert_source && -s $key_source ]] || fail "Thiếu chứng chỉ. Đặt ssl.zip hoặc ssl/cert.pem + ssl/private.key trong thư mục dự án."
+  command -v openssl >/dev/null || fail "Thiếu openssl để kiểm tra TLS."
+  openssl x509 -in "$cert_source" -noout >/dev/null || fail "ssl cert.pem không hợp lệ."
+  openssl pkey -in "$key_source" -check -noout >/dev/null 2>&1 || fail "ssl private.key không hợp lệ hoặc đang được mã hóa bằng mật khẩu."
+  [[ $(openssl x509 -in "$cert_source" -noout -purpose | awk -F: '/^SSL server[[:space:]]*:/{gsub(/[[:space:]]/,"",$2); print $2}') == Yes ]] ||
+    fail "ssl cert.pem không dành cho TLS server (cần Extended Key Usage: serverAuth)."
+  local domain_re=${domain//./\\.} cert_text
+  cert_text=$(openssl x509 -in "$cert_source" -noout -text)
+  grep -Eq "DNS:(\\*\\.)?$domain_re([,[:space:]]|$)|CN[[:space:]]*=[[:space:]]*(\\*\\.)?$domain_re([,/[:space:]]|$)" <<<"$cert_text" ||
+    fail "ssl cert.pem không bao phủ tên miền $domain (cần SAN hoặc CN phù hợp)."
+  openssl x509 -in "$cert_source" -checkend 604800 -noout >/dev/null || fail "Chứng chỉ sẽ hết hạn trong 7 ngày."
+  local cert_hash key_hash
+  cert_hash=$(openssl x509 -in "$cert_source" -pubkey -noout | openssl pkey -pubin -outform DER | openssl dgst -sha256)
+  key_hash=$(openssl pkey -in "$key_source" -pubout | openssl pkey -pubin -outform DER | openssl dgst -sha256)
+  [[ $cert_hash == "$key_hash" ]] || fail "ssl cert.pem và private.key không cùng một cặp."
+  printf '%s\n' "$cert_source|$key_source"
+}
+install_nginx(){
+  [[ -s $nginx_source ]] || fail "Thiếu cấu hình Nginx $nginx_source."
+  command -v nginx >/dev/null || fail "VPS chưa cài nginx. Cài nginx trước khi chạy deploy.sh."
+  if [[ -d /etc/nginx/sites-available && -d /etc/nginx/sites-enabled ]]; then
+    nginx_config_destination="/etc/nginx/sites-available/$domain"
+    nginx_enabled_destination="/etc/nginx/sites-enabled/$domain"
+  elif [[ -d /etc/nginx/conf.d ]]; then
+    nginx_config_destination="/etc/nginx/conf.d/$domain.conf"
+  else
+    fail "Không tìm thấy /etc/nginx/sites-available hoặc /etc/nginx/conf.d."
+  fi
+  local pair cert_source key_source tmp
+  pair=${tls_pair:-}
+  [[ -n $pair ]] || pair=$(resolve_tls)
+  cert_source=${pair%%|*}
+  key_source=${pair#*|}
+  nginx_backup="$runtime/backups/nginx-$(date -u +%Y%m%dT%H%M%SZ)"
+  install -d -m 0700 "$nginx_backup" "$tls_destination"
+  save_nginx_entry "$nginx_config_destination" "$nginx_backup/config"
+  [[ -z $nginx_enabled_destination ]] || save_nginx_entry "$nginx_enabled_destination" "$nginx_backup/enabled"
+  save_nginx_entry "$tls_destination/cert.pem" "$nginx_backup/cert.pem"
+  save_nginx_entry "$tls_destination/private.key" "$nginx_backup/private.key"
+  nginx_touched=true
+  tmp=$(mktemp "$tls_destination/.cert.XXXXXX")
+  install -m 0644 "$cert_source" "$tmp"
+  mv -f "$tmp" "$tls_destination/cert.pem"
+  tmp=$(mktemp "$tls_destination/.key.XXXXXX")
+  install -m 0600 "$key_source" "$tmp"
+  mv -f "$tmp" "$tls_destination/private.key"
+  tmp=$(mktemp "$(dirname "$nginx_config_destination")/.${domain}.XXXXXX")
+  install -m 0644 "$nginx_source" "$tmp"
+  mv -f "$tmp" "$nginx_config_destination"
+  if [[ -n $nginx_enabled_destination ]]; then ln -sfn "$nginx_config_destination" "$nginx_enabled_destination"; fi
+  nginx -t
+  nginx_reload
+  echo "Đã nạp Nginx HTTPS cho $domain → 127.0.0.1:5454."
+}
 if [[ $mode != --check ]]; then
   [[ $EUID == 0 ]] || fail "Chạy với sudo trên VPS."
-  for cmd in flock docker curl tar; do command -v "$cmd" >/dev/null || fail "Thiếu $cmd"; done
+  for cmd in flock docker curl tar nginx openssl; do command -v "$cmd" >/dev/null || fail "Thiếu $cmd"; done
   exec 9>/run/cuukhe-deploy.lock
   flock -n 9 || fail "Có lần triển khai khác đang chạy."
   docker info >/dev/null
@@ -72,13 +177,14 @@ if [[ $mode == --duckpilot ]]; then
   stack start game
   fail "Không xác nhận được Duckpilot, đã gọi lại game."
 fi
-for f in package.json package-lock.json tsconfig.json playwright.config.ts apps/game-server/GameServer.csproj apps/web-game/index.html content/onboarding.json scripts/validate-content.mjs art/manifest.json art/generated/realm16/web/soil0.webp packages/protocol tests/browser deploy/nginx/filemdf.site.conf; do
+for f in package.json package-lock.json tsconfig.json playwright.config.ts apps/game-server/GameServer.csproj apps/web-game/index.html content/onboarding.json scripts/validate-content.mjs art/manifest.json art/generated/realm16/web/soil0.webp packages/protocol tests/browser "$nginx_source"; do
   [[ -e $f ]] || fail "Thiếu $f trong thư mục mã nguồn."
 done
 stage=$(mktemp -d)
 probe=""
 previous=""
 switched=false
+tls_pair=""
 finish(){
   code=$?
   trap - EXIT INT TERM
@@ -95,11 +201,13 @@ finish(){
       docker start "$owner" || echo "Cần khởi động lại Duckpilot bằng tay." >&2
     fi
   fi
+  if [[ $code != 0 ]]; then restore_nginx; fi
   rm -rf -- "$stage"
   exit "$code"
 }
 trap finish EXIT
 trap 'exit 130' INT TERM
+if [[ $mode == deploy ]]; then tls_pair=$(resolve_tls); fi
 cat >"$stage/compose.yaml" <<YAML
 name: cuukhe
 services:
@@ -151,7 +259,7 @@ ENTRYPOINT ["dotnet","GameServer.dll"]
 DOCKER
 if [[ $mode == --check ]]; then
   docker compose --env-file /dev/null -f "$stage/compose.yaml" config -q
-  echo "Đã kiểm tra nguồn và Compose. Nginx $public → 127.0.0.1:5454. Chưa kiểm tra dịch vụ hay DNS."
+  echo "Đã kiểm tra nguồn và Compose. Nginx $public → 127.0.0.1:5454. Deploy thật sẽ nạp TLS từ ssl.zip hoặc ssl/."
   exit 0
 fi
 docker compose --env-file /dev/null -f "$stage/compose.yaml" config -q
@@ -211,6 +319,7 @@ install -m 0644 "$stage/compose.yaml" "$runtime/compose.yaml"
 docker tag cuukhe-game:next cuukhe-game:current
 stack up -d --force-recreate game
 wait_ready http://127.0.0.1:5454 || fail "Game chưa sẵn sàng ở cổng 5454."
+install_nginx
 check_public /health 200 '"status":"ok"'
 check_public / 200 'id="app"'
 # A correctly upgraded connection without a game ticket must return INVALID_TICKET.
@@ -218,4 +327,5 @@ check_public /world/connect 401 '"code":"INVALID_TICKET"' --http1.1 -H "Origin: 
   -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' ||
   fail "Kiểm tra chuyển tiếp WebSocket trong docs/deploy.html."
 switched=false
+nginx_touched=false
 echo "Game đã sẵn sàng tại $public. Xem docs/deploy.html để mở CMS qua SSH."
