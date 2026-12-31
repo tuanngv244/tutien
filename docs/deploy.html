@@ -136,7 +136,7 @@ sudo bash deploy.sh</pre></div>
       <div class="terminal" data-label="VPS · Build, cài Nginx và chạy game"><pre>cd ~/tutien
 sudo bash deploy.sh</pre></div>
       <p>Script tự đặt <code>GAME_PUBLIC_ORIGIN=https://filemdf.site</code>, kiểm tra trang chính, API và WebSocket trước khi báo thành công. Nếu DNS còn ở Vercel, script sẽ báo rõ và thử quay lại dịch vụ trước đó.</p>
-      <p class="note">Không commit <code>ssl.zip</code> hoặc khóa riêng vào Git. Khi dùng Git clone, hãy chép riêng <code>ssl.zip</code> lên VPS trước khi chạy script.</p>
+      <p class="note"><code>ssl.zip</code> được giữ cùng mã nguồn để Git clone có thể triển khai một lệnh. Repository phải là private vì gói chứa khóa riêng; nếu đổi repository sang public, hãy xóa/đổi chứng chỉ ngay.</p>
       <p class="note">Script tiếp tục dùng stack <code>cuukhe</code> tại cổng 5454 và dữ liệu game hiện có. Nếu VPS đang chạy game cho ans-game.fun trên stack này, lần deploy sẽ đổi origin của chính stack đó sang filemdf.site. Tên miền con <code>converts.filemdf.site</code> của FileMDF không thuộc cấu hình này.</p>
     </details>
     <details id="admin">

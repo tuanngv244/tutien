@@ -63,7 +63,7 @@ server {
 1. `ssl/cert.pem` và `ssl/private.key`.
 2. `ssl.zip` với đúng hai tệp `ssl/cert.pem` và `ssl/private.key`.
 
-Script kiểm tra PEM, khóa riêng, hạn dùng còn ít nhất 7 ngày và fingerprint public key của cert/key trước khi cài vào `/etc/nginx/filemdf_ssl/`. Khóa riêng không nên commit vào Git; hãy chép `ssl.zip` lên VPS riêng cùng thư mục chứa `deploy.sh`.
+Script kiểm tra PEM, khóa riêng, hạn dùng còn ít nhất 7 ngày và fingerprint public key của cert/key trước khi cài vào `/etc/nginx/filemdf_ssl/`. Nếu commit `ssl.zip`, repository phải là private vì gói chứa khóa riêng.
 
 Nếu dùng Cloudflare Origin Certificate, chứng chỉ phải có Extended Key Usage `TLS Web Server Authentication` và SAN/CN chứa `filemdf.site`. DNS cần bật proxy Cloudflare (đám mây màu cam) và SSL/TLS mode `Full (strict)`. Nếu truy cập thẳng IP VPS, trình duyệt có thể không coi Origin Certificate là chứng chỉ công khai. Gói `ssl.zip` hiện có trong thư mục làm việc đang là chứng chỉ client (`SSL server: No`), nên `deploy.sh` sẽ dừng trước khi thay đổi Nginx; hãy xuất lại Origin Server Certificate cho `filemdf.site` rồi thay gói này.
 

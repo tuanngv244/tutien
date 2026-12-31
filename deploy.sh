@@ -2,11 +2,19 @@
 # Cửu Khê Giới · Vụ Mạch. Deploy game + Nginx + TLS for filemdf.site.
 set -Eeuo pipefail
 cd "$(dirname "$0")"
+project_dir=$PWD
 domain=${GAME_DOMAIN:-filemdf.site}
 [[ $domain =~ ^[A-Za-z0-9.-]+$ ]] || { echo "GAME_DOMAIN không hợp lệ." >&2; exit 2; }
 public="https://$domain"
 runtime=/opt/cuukhe-runtime
 nginx_source=${NGINX_CONFIG:-deploy/nginx/$domain.conf}
+ssl_dir=${SSL_DIR:-$project_dir/ssl}
+ssl_archive=${SSL_ZIP_FILE:-}
+if [[ -z $ssl_archive ]]; then
+  for candidate in "$project_dir/ssl.zip" "$project_dir/deploy/ssl.zip" "$runtime/ssl.zip"; do
+    if [[ -f $candidate ]]; then ssl_archive=$candidate; break; fi
+  done
+fi
 mode=deploy
 if (( $# )); then mode=$1; shift; fi
 if (( $# )) || [[ $mode != deploy && $mode != --check && $mode != --diagnose && $mode != --duckpilot ]]; then
@@ -90,19 +98,19 @@ restore_nginx(){
 }
 resolve_tls(){
   local cert_source=${SSL_CERT_FILE:-} key_source=${SSL_KEY_FILE:-} extracted
-  if [[ -z $cert_source && -z $key_source && -f ssl/cert.pem && -f ssl/private.key ]]; then
-    cert_source=ssl/cert.pem
-    key_source=ssl/private.key
-  elif [[ -z $cert_source && -z $key_source && -f ssl.zip ]]; then
+  if [[ -z $cert_source && -z $key_source && -f "$ssl_dir/cert.pem" && -f "$ssl_dir/private.key" ]]; then
+    cert_source="$ssl_dir/cert.pem"
+    key_source="$ssl_dir/private.key"
+  elif [[ -z $cert_source && -z $key_source && -n $ssl_archive && -f $ssl_archive ]]; then
     command -v unzip >/dev/null || fail "Có ssl.zip nhưng VPS thiếu unzip."
     extracted="$stage/tls"
     install -d -m 0700 "$extracted"
-    unzip -p ssl.zip ssl/cert.pem >"$extracted/cert.pem" 2>/dev/null || fail "ssl.zip thiếu ssl/cert.pem."
-    unzip -p ssl.zip ssl/private.key >"$extracted/private.key" 2>/dev/null || fail "ssl.zip thiếu ssl/private.key."
+    unzip -p "$ssl_archive" ssl/cert.pem >"$extracted/cert.pem" 2>/dev/null || fail "$ssl_archive thiếu ssl/cert.pem."
+    unzip -p "$ssl_archive" ssl/private.key >"$extracted/private.key" 2>/dev/null || fail "$ssl_archive thiếu ssl/private.key."
     cert_source="$extracted/cert.pem"
     key_source="$extracted/private.key"
   fi
-  [[ -s $cert_source && -s $key_source ]] || fail "Thiếu chứng chỉ. Đặt ssl.zip hoặc ssl/cert.pem + ssl/private.key trong thư mục dự án."
+  [[ -s $cert_source && -s $key_source ]] || fail "Không thấy chứng chỉ. Đã kiểm tra $ssl_dir/cert.pem + $ssl_dir/private.key và ${ssl_archive:-$project_dir/ssl.zip}. Nếu dùng git clone, hãy chép ssl.zip riêng cạnh deploy.sh trên VPS."
   command -v openssl >/dev/null || fail "Thiếu openssl để kiểm tra TLS."
   openssl x509 -in "$cert_source" -noout >/dev/null || fail "ssl cert.pem không hợp lệ."
   openssl pkey -in "$key_source" -check -noout >/dev/null 2>&1 || fail "ssl private.key không hợp lệ hoặc đang được mã hóa bằng mật khẩu."
@@ -259,6 +267,11 @@ ENTRYPOINT ["dotnet","GameServer.dll"]
 DOCKER
 if [[ $mode == --check ]]; then
   docker compose --env-file /dev/null -f "$stage/compose.yaml" config -q
+  if [[ -n $ssl_archive ]]; then
+    echo "Đã tìm thấy gói TLS: $ssl_archive"
+  else
+    echo "Chưa tìm thấy ssl.zip cạnh deploy.sh; deploy thật sẽ dừng trước khi build." >&2
+  fi
   echo "Đã kiểm tra nguồn và Compose. Nginx $public → 127.0.0.1:5454. Deploy thật sẽ nạp TLS từ ssl.zip hoặc ssl/."
   exit 0
 fi
