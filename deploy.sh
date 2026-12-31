@@ -24,15 +24,21 @@ fail(){ echo "$*" >&2; exit 1; }
 # Keep the HTTP status and selected diagnostics even when an upstream returns
 # an error. Never dump a public response body, cookies or arbitrary headers.
 check_public(){
-  local path=$1 expected=$2 match=$3 status ray
+  local path=$1 expected=$2 match=$3 status ray location
   shift 3
   if ! status=$(curl -sS --max-time 10 -D "$stage/headers" -o "$stage/body" -w '%{http_code}' "$@" "$public$path"); then
     echo "$public$path — không kết nối được. Kiểm tra lỗi curl ở trên." >&2
     return 1
   fi
   echo "$public$path — HTTP $status"
+  location=$(awk 'tolower($1)=="location:" {sub(/^[[:space:]]*/,"",$2); print $2; exit}' "$stage/headers")
   if grep -Eiq '^cf-mitigated:[[:space:]]*challenge[[:space:]]*$' "$stage/headers"; then
     echo "Cloudflare yêu cầu xác minh trình duyệt. Tra sự kiện theo Ray ID và IP của VPS." >&2
+  elif [[ $status =~ ^30[1278]$ && $location == "$public$path" ]]; then
+    echo "Cloudflare đang tạo vòng lặp HTTPS: origin trả redirect HTTP→HTTPS cho chính URL này." >&2
+    echo "Đổi SSL/TLS mode của filemdf.site trên Cloudflare thành Full (strict), rồi chạy lại deploy.sh." >&2
+  elif [[ $status =~ ^30[1278]$ ]]; then
+    echo "Tên miền chuyển hướng tới ${location:-địa chỉ không xác định}; kiểm tra Redirect Rules/Ingress của Cloudflare." >&2
   elif [[ $status == 403 ]] && grep -Fq '"code":"ORIGIN_REJECTED"' "$stage/body"; then
     echo 'Game trả ORIGIN_REJECTED. Kiểm tra Host, Origin và hai dòng trong location của Nginx:' >&2
     echo '  proxy_set_header Host $host;' >&2
