@@ -297,6 +297,7 @@ export interface WorldSnapshot {
   version: number;
   encounter: Encounter;
   ackSeq: number;
+  moveSpeed?: number;
   mana: number;
   tradeRevision: number;
   x: number;

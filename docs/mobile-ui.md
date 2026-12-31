@@ -27,6 +27,10 @@ Khi tới gần đại yêu, camera chừa khoảng trống phía trên để th
 
 ## Kiểm tra khi thay đổi giao diện
 
+Cần di chuyển gửi đổi hướng trong tối đa 40 ms và nhắc lại lệnh đang giữ mỗi 100 ms. Nhân vật phản hồi ngay trên máy bằng một đoạn di chuyển dự đoán có kiểm tra va chạm. Máy chủ gửi tốc độ hiện tại để khớp thú cưỡi, vận tiêu và hiệu ứng chậm. Vị trí dùng để đánh, tương tác và nhận nhiệm vụ vẫn do máy chủ xác nhận. Khi mất gói vị trí quá 300 ms, phần dự đoán ngừng đi thêm. Chạm cần sẽ hủy đường đi tự động, giữ mục tiêu chiến đấu cho ngón còn lại thao tác.
+
+Kiểm thử `joystick.spec.ts` thêm độ trễ hai chiều 130–170 ms vào kết nối WebSocket, đo phản hồi trước gói máy chủ đầu tiên, đảo hướng, thả tay, giới hạn số lệnh và thao tác hai ngón. Các phép đo này chạy trên Chrome mô phỏng điện thoại.
+
 - Chạy `npm run build` và `npm run test:browser`. Xem các ảnh `test-results/phone-*.png` ở kích thước thật. Đối chiếu các khung ngang 568 × 320, 667 × 375, 844 × 390, 852 × 393 và 932 × 430.
 - Trên màn hình mật độ cao, so vị trí chạm với chân NPC và kiểm tra cả tám ô chiêu. Độ phân giải vẽ tối đa 2× với ngân sách khoảng 1,45 triệu điểm ảnh, luôn giữ ít nhất 1×. Trình duyệt hỗ trợ xử lý nền sẽ vẽ chi tiết địa hình trong Web Worker.
 - **Cần xác nhận trên thiết bị thật** với Safari iOS và Chrome Android. Thử bàn phím tiếng Việt ở đăng nhập, đặt tên, tìm đồ và truyền âm. Kiểm tra hai hướng tai thỏ, kéo cần đồng thời bấm né, nghe tiếng chân và cảnh báo bằng loa máy, rồi đi qua nhiều vùng để theo dõi giật hình khi máy nóng. Kiểm thử tự động dùng Chrome với vùng nhìn và bàn phím mô phỏng.

@@ -1,3 +1,4 @@
+import { TouchPrediction } from "./joystick-motion";
 import { GroundDetail } from "./terrain-detail";
 import { cue } from "./sound";
 import { entries } from "./collection";
@@ -71,6 +72,8 @@ export class CreekScene extends Phaser.Scene {
   private stepDistance = 0;
   private density = 1;
   private mobile = false;
+  private prediction = new TouchPrediction();
+  private movementAck = -1;
   private speaking = false;
   private nextGesture = 0;
   private closeToNpc = false;
@@ -464,6 +467,7 @@ export class CreekScene extends Phaser.Scene {
       this.remote = { x: snapshot.x, y: snapshot.y };
       this.sampleTick = tick;
       this.velocity = { x: 0, y: 0 };
+      this.prediction.reset(snapshot);
       this.hero.snap(snapshot);
       this.activePlayer = true;
       this.resizeCamera();
@@ -482,6 +486,13 @@ export class CreekScene extends Phaser.Scene {
       snapshot.knowledge.some((k) => k.id === "K_VUSALT_OBSERVED") ? 0.45 : 1,
     );
   }
+  movementFrame(seq: number, speed?: number) {
+    this.movementAck = seq;
+    this.prediction.speed = speed ?? this.prediction.speed;
+  }
+  sentMovement(seq: number, input: Point, now: number) {
+    this.prediction.noteSent(seq, input, now);
+  }
   setPosition(x: number, y: number, tick?: number) {
     // Simulation ticks are 50 ms. Never infer speed from packet arrival times.
     if (tick == null && x === this.remote.x && y === this.remote.y) return;
@@ -494,12 +505,23 @@ export class CreekScene extends Phaser.Scene {
     this.sampleTick = tick;
     this.remote = { x, y };
     this.sampleAge = 0;
-    const snap = distance(this.player, this.remote) > 95;
+    this.prediction.confirm(
+      this.remote,
+      this.movementAck,
+      this.prediction.speed,
+      performance.now(),
+    );
+    const snap =
+      distance(this.player, this.remote) >
+      Math.max(160, this.prediction.speed * 0.6);
     this.velocity =
       !snap && elapsed > 0 && elapsed <= 200
         ? { x: dx / elapsed, y: dy / elapsed }
         : { x: 0, y: 0 };
-    if (snap) this.hero.snap(this.remote);
+    if (snap) {
+      this.prediction.reset(this.remote);
+      this.hero.snap(this.remote);
+    }
   }
 
   private followPosition(delta: number) {
@@ -509,7 +531,7 @@ export class CreekScene extends Phaser.Scene {
     // Continue a confirmed stride through a late packet, at most one extra
     // server tick. Never extend a stop, a turn, or a stride through a wall.
     const along = v.x * this.direction.x + v.y * this.direction.y;
-    const lead = along > 0 ? Math.min(50, this.sampleAge - 65) : 0;
+    const lead = along > 0 ? Math.min(50, Math.max(0, this.sampleAge - 65)) : 0;
     let x = this.remote.x + v.x * lead,
       y = this.remote.y + v.y * lead;
     if (
@@ -522,7 +544,40 @@ export class CreekScene extends Phaser.Scene {
     ) {
       ({ x, y } = this.remote);
     }
-    const f = 1 - Math.exp(-delta / 36);
+    const predicted = this.prediction.advance(
+      delta,
+      performance.now(),
+      (from, dx, dy) => {
+        let { x, y } = from;
+        const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 5));
+        for (let i = 0; i < steps; i++) {
+          const hall = this.frontier.hall;
+          if (hall) {
+            x = Phaser.Math.Clamp(x + dx / steps, hall.x - 360, hall.x + 360);
+            y = Phaser.Math.Clamp(y + dy / steps, hall.y - 15, hall.y + 280);
+          } else {
+            const nx = Phaser.Math.Clamp(
+              x + dx / steps,
+              45,
+              this.land.width - 45,
+            );
+            if (!this.blocked(nx, y, 14)) x = nx;
+            const ny = Phaser.Math.Clamp(
+              y + dy / steps,
+              45,
+              this.land.height - 45,
+            );
+            if (!this.blocked(x, ny, 14)) y = ny;
+          }
+        }
+        return { x, y };
+      },
+    );
+    if (predicted) {
+      x = predicted.x;
+      y = predicted.y;
+    }
+    const f = predicted ? 1 : 1 - Math.exp(-delta / 36);
     const dx = x - p.x,
       dy = y - p.y;
     const blend = Math.abs(dx) + Math.abs(dy) < 0.12 ? 1 : f;
@@ -592,14 +647,19 @@ export class CreekScene extends Phaser.Scene {
     this.waypoints = this.pathTo({ x: x - 68, y });
   }
   setTouch(x: number, y: number) {
+    // Taking the stick cancels navigation even before it leaves the dead zone.
+    // Keep the combat selection so the other thumb can still strike it.
+    this.trackedPoint = undefined;
+    this.waypoints = [];
+    this.prediction.setInput({ x, y }, this.player, performance.now());
     this.touch = { x, y };
-    if (x || y) this.waypoints = [];
     this.direction = this.touch;
   }
   movement(): Point {
     return this.direction;
   }
   stop() {
+    this.prediction.reset(this.remote);
     this.trackedPoint = undefined;
     this.waypoints = [];
     this.touch = { x: 0, y: 0 };

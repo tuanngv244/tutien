@@ -79,14 +79,14 @@
 <body>
 <header><div>
   <div class="brand">CỬU KHÊ GIỚI　·　VỤ MẠCH</div>
-  <h1>Đưa game lên ans-game.fun</h1>
-  <p>VPS đã có Docker Compose, Nginx và HTTPS. Script sẽ tự build web và máy chủ trong Docker.</p>
+  <h1>Đưa game lên filemdf.site</h1>
+  <p>Tên miền đích là filemdf.site. Game chạy trên VPS bằng Docker Compose và Nginx, gồm web, API và WebSocket.</p>
 </div></header>
 
 <main>
   <section class="start" id="run">
     <h2><span class="step">01</span>Chạy lệnh trên VPS</h2>
-    <p>Đăng nhập SSH vào VPS, chọn trường hợp của bạn rồi dán cả khối lệnh vào Terminal.</p>
+    <p><a href="#domain">Chuyển tên miền từ Vercel về VPS</a> trước lần đầu. Sau đó đăng nhập SSH vào VPS, chọn trường hợp của bạn rồi dán cả khối lệnh vào Terminal.</p>
     <div class="choose" role="group" aria-label="Mã nguồn trên VPS" hidden>
       <button type="button" aria-pressed="true" aria-controls="ready">Đã có mã</button>
       <button type="button" aria-pressed="false" aria-controls="first">Tải lần đầu</button>
@@ -114,16 +114,34 @@ sudo bash deploy.sh</pre></div>
 
     <div class="verify">
       <h2><span class="step">02</span>Kiểm tra game</h2>
-      <p>Chờ dòng <strong>Game đã sẵn sàng tại https://ans-game.fun</strong>. Mở game, vào nhân vật và thử di chuyển khi thấy <strong>Đã kết nối</strong>.</p>
+      <p>Chờ dòng <strong>Game đã sẵn sàng tại https://filemdf.site</strong>. Mở game, vào nhân vật và thử di chuyển khi thấy <strong>Đã kết nối</strong>.</p>
       <div class="links">
-        <a href="https://ans-game.fun/" target="_blank" rel="noopener">Mở game ↗</a>
-        <a href="https://ans-game.fun/health" target="_blank" rel="noopener">Kiểm tra máy chủ ↗</a>
+        <a href="https://filemdf.site/" target="_blank" rel="noopener">Mở game ↗</a>
+        <a href="https://filemdf.site/health" target="_blank" rel="noopener">Kiểm tra máy chủ ↗</a>
         <a href="#admin">Cách vào trang quản trị</a>
       </div>
     </div>
   </section>
 
   <section class="more" aria-label="Hướng dẫn bổ sung">
+    <details id="domain" open>
+      <summary>Chuyển filemdf.site từ FileMDF trên Vercel sang game</summary>
+      <p>Ngày 30/12/2026, tên miền trả ứng dụng FileMDF với header <code>server: Vercel</code>. Source tương ứng trong máy là <code>Personal/file-mdf</code>, repo <code>tuanngv244/file-mdf</code>. Source game là repo <code>tuanngv244/tutien</code>. Chưa có kết nối tài khoản Vercel để xác nhận Project ID và nhánh production của site cũ.</p>
+      <p>Bản deploy này chuyển cả web, API và WebSocket của game sang VPS. Máy chủ .NET hiện giữ thế giới chung trong một tiến trình và lưu trong volume <code>cuukhe_world</code>.</p>
+      <ol>
+        <li>Tại nơi quản lý DNS, trỏ bản ghi gốc <code>@</code> của <code>filemdf.site</code> về IP VPS. Thay bản ghi A/CNAME trỏ Vercel. Chỉ giữ AAAA nếu IPv6 đó thực sự tới VPS này. Giữ các bản ghi MX, TXT và tên miền con đang phục vụ việc khác.</li>
+        <li>Chép cấu hình bên dưới lên Nginx. Nếu VPS đã có khối <code>server_name filemdf.site</code>, sửa khối đang dùng thay vì tạo hai khối cùng tên miền. Mẫu khởi đầu dùng HTTP để cấp chứng chỉ lần đầu.</li>
+      </ol>
+      <div class="terminal" data-label="VPS · Tại thư mục game"><pre>sudo install -m 0644 deploy/nginx/filemdf.site.conf /etc/nginx/sites-available/filemdf.site
+sudo ln -sfn /etc/nginx/sites-available/filemdf.site /etc/nginx/sites-enabled/filemdf.site
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx</pre></div>
+      <p>Sau khi DNS đã tới VPS và cổng 80/443 mở, dùng Certbot với plugin Nginx để cấp chứng chỉ và bật chuyển hướng HTTPS. Chạy lệnh này với Certbot đã cài trên VPS.</p>
+      <div class="terminal" data-label="VPS · Cấp chứng chỉ HTTPS"><pre>sudo certbot --nginx --redirect -d filemdf.site
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx</pre></div>
+      <p>Khi cập nhật các lần sau, giữ cấu hình HTTPS mà Certbot đã bổ sung. Mẫu <a href="../deploy/nginx/filemdf.site.conf">filemdf.site.conf</a> chỉ dùng lúc thiết lập lần đầu. Các lệnh này dùng bố cục sites-available/sites-enabled của Debian và Ubuntu.</p>
+      <p>Tiếp tục <a href="#run">chạy deploy.sh</a>. Script tự đặt <code>GAME_PUBLIC_ORIGIN=https://filemdf.site</code>, kiểm tra trang chính, API và WebSocket trước khi báo thành công. Nếu DNS còn ở Vercel, script sẽ báo rõ và thử quay lại dịch vụ trước đó.</p>
+      <p class="note">Script tiếp tục dùng stack <code>cuukhe</code> tại cổng 5454 và dữ liệu game hiện có. Nếu VPS đang chạy game cho ans-game.fun trên stack này, lần deploy sẽ đổi origin của chính stack đó sang filemdf.site. Tên miền con <code>converts.filemdf.site</code> của FileMDF không thuộc cấu hình này.</p>
+    </details>
     <details id="admin">
       <summary>Đăng nhập CMS qua SSH</summary>
       <p>Trên VPS, lấy mật khẩu của tài khoản <code>admin</code>. Giữ riêng mật khẩu này.</p>
@@ -142,7 +160,7 @@ sudo bash deploy.sh</pre></div>
       <div class="terminal" data-label="VPS · Kiểm tra dịch vụ"><pre>sudo docker ps --format 'table {{.Names}}\t{{.Ports}}'
 sudo docker compose -f /opt/cuukhe-runtime/compose.yaml ps
 sudo docker compose -f /opt/cuukhe-runtime/compose.yaml logs --tail=40 game
-curl -fsS https://ans-game.fun/health</pre></div>
+curl -fsS https://filemdf.site/health</pre></div>
       <ul>
         <li><strong>Thiếu tệp hoặc build lỗi.</strong> Kiểm tra thư mục mã nguồn có đủ <code>art/generated</code> và dung lượng đĩa với <code>df -h</code>. Nếu lần đầu build lỗi, xem lỗi ngay trong Terminal vì có thể chưa có file Compose.</li>
         <li><strong>Cổng bị chiếm.</strong> Game dùng <code>127.0.0.1:5454</code> và CMS dùng <code>127.0.0.1:5089</code>. Xác định dịch vụ đang giữ cổng trước khi thay đổi.</li>
@@ -162,7 +180,7 @@ curl -fsS https://ans-game.fun/health</pre></div>
       <p>Chạy tại thư mục dự án trên máy cá nhân. Thay <code>user@VPS_IP</code> bằng địa chỉ SSH. Lệnh tạo thư mục mới trên VPS để tránh lẫn tệp cũ, bỏ qua <code>.local</code> và <code>.env</code>.</p>
       <div class="terminal" data-label="Máy cá nhân · Gửi mã nguồn"><pre>tar --exclude=node_modules --exclude=bin --exclude=obj \
   --exclude=.local --exclude='.env*' --exclude=.git \
-  -czf - deploy.sh package.json package-lock.json tsconfig.json \
+  -czf - deploy.sh deploy/nginx package.json package-lock.json tsconfig.json \
   playwright.config.ts apps/game-server apps/web-game content packages \
   art/manifest.json art/generated scripts/validate-content.mjs tests/browser |
 ssh user@VPS_IP 'dir=$(mktemp -d "$HOME/tutien.XXXXXXXX") &amp;&amp; tar -xzf - -C "$dir" &amp;&amp; echo "cd $dir &amp;&amp; sudo bash deploy.sh"'</pre></div>
@@ -171,7 +189,7 @@ ssh user@VPS_IP 'dir=$(mktemp -d "$HOME/tutien.XXXXXXXX") &amp;&amp; tar -xzf - 
 
     <details id="nginx">
       <summary>Sửa lỗi 403 khi chuyển từ DuckPilot · Nginx và WebSocket</summary>
-      <p>Trong tệp Nginx đang dùng cho <code>ans-game.fun</code>, tìm <code>location /</code> trỏ đến <code>127.0.0.1:5454</code>. Nếu đã có <code>proxy_set_header Host $host;</code> thì chỉ cần thêm dòng sau ngay dưới nó một lần.</p>
+      <p>Trong tệp Nginx đang dùng cho <code>filemdf.site</code>, tìm <code>location /</code> trỏ đến <code>127.0.0.1:5454</code>. Nếu đã có <code>proxy_set_header Host $host;</code> thì chỉ cần thêm dòng sau ngay dưới nó một lần.</p>
       <div class="terminal" data-label="Nginx · Thêm vào tệp cấu hình"><pre>proxy_set_header X-Real-IP $remote_addr;</pre></div>
       <p>Kiểm tra nội bộ của script tự gửi header này. Khi truy cập qua tên miền, Nginx phải đặt lại giá trị cho game. Nếu thiếu hoặc sai địa chỉ IP, game trả 403.</p>
       <div class="terminal" data-label="VPS · Sau khi lưu tệp"><pre>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</pre></div>
@@ -212,7 +230,7 @@ ssh user@VPS_IP 'dir=$(mktemp -d "$HOME/tutien.XXXXXXXX") &amp;&amp; tar -xzf - 
   docker compose run --rm -T --no-deps --entrypoint sh game \
     -ec 'cat &gt; state/recovery.tmp; test -s state/recovery.tmp; mv state/recovery.tmp state/game-state.json' &lt;"$save"
 )</pre></div>
-      <p>Kiểm tra lại <a href="https://ans-game.fun/health">/health</a> và nhân vật, rồi gõ <code>exit</code> để thoát phiên root.</p>
+      <p>Kiểm tra lại <a href="https://filemdf.site/health">/health</a> và nhân vật, rồi gõ <code>exit</code> để thoát phiên root.</p>
     </details>
 
     <details id="rollback">

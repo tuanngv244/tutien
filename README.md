@@ -2,9 +2,9 @@
 
 Bản chơi local có [tông môn, truyền âm, bế quan](#truyền-âm-bế-quan-và-tông-môn), Tham Lang Thành, năm vùng săn chung và tuyến cấp 1–5 từ **Một bát nước đắng** đến **Khe Cạn** dựa trên [tài liệu đồng bộ V0.2](docs/reference/synchronized-v02.txt). Sau Khe Cạn có 55 chặng thử nghiệm đến cấp 60 và 15 thử luyện mở cảnh giới. Xem [checklist](CHECKLIST.md) và [các quyết định còn mở](docs/canon/DECISIONS.md).
 
-## Đưa game lên ans-game.fun
+## Đưa game lên filemdf.site
 
-Đọc [hướng dẫn VPS từng bước](docs/deploy.html) trước khi chạy [deploy.sh](deploy.sh). Bản thử dùng lại Nginx và cổng nội bộ 5454 của Duckpilot. CMS của VPS mở qua SSH trên cổng 5089. Dữ liệu game ở volume riêng `cuukhe_world`.
+Đọc [hướng dẫn VPS từng bước](docs/deploy.html) trước khi chạy [deploy.sh](deploy.sh). Tên miền hiện do Vercel phục vụ ứng dụng FileMDF. Để thay bằng game, chuyển DNS về VPS theo phần đầu hướng dẫn và dùng [cấu hình Nginx](deploy/nginx/filemdf.site.conf). Script đặt origin thành `https://filemdf.site`, dùng stack `cuukhe` và cổng nội bộ 5454 hiện có. CMS của VPS mở qua SSH trên cổng 5089. Dữ liệu game ở volume riêng `cuukhe_world`.
 
 ## Khởi chạy
 

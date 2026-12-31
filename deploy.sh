@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Cửu Khê Giới · Vụ Mạch. Run on the existing ans-game.fun Nginx host.
+# Cửu Khê Giới · Vụ Mạch. Run on the VPS serving filemdf.site through Nginx.
 set -Eeuo pipefail
 cd "$(dirname "$0")"
-domain=ans-game.fun
+domain=filemdf.site
 public="https://$domain"
 runtime=/opt/cuukhe-runtime
 mode=deploy
@@ -33,6 +33,8 @@ check_public(){
     echo "403 không có mã ORIGIN_REJECTED. Đối chiếu log Nginx và sự kiện Cloudflare tại thời điểm này." >&2
   elif [[ $path == /health ]] && grep -Fiq '<title>DuckPilot' "$stage/body"; then
     echo "Tên miền đang trả trang DuckPilot, chưa thấy JSON của game." >&2
+  elif grep -Eiq '^server:[[:space:]]*Vercel[[:space:]]*$|^x-vercel-id:' "$stage/headers"; then
+    echo "Tên miền vẫn do Vercel phục vụ. Trỏ DNS filemdf.site về VPS và nạp deploy/nginx/filemdf.site.conf trước khi triển khai." >&2
   else
     echo "Phản hồi không khớp game (cần HTTP $expected). Kiểm tra định tuyến $path và bộ nhớ đệm." >&2
   fi
@@ -70,7 +72,7 @@ if [[ $mode == --duckpilot ]]; then
   stack start game
   fail "Không xác nhận được Duckpilot, đã gọi lại game."
 fi
-for f in package.json package-lock.json tsconfig.json playwright.config.ts apps/game-server/GameServer.csproj apps/web-game/index.html content/onboarding.json scripts/validate-content.mjs art/manifest.json art/generated/realm16/web/soil0.webp packages/protocol tests/browser; do
+for f in package.json package-lock.json tsconfig.json playwright.config.ts apps/game-server/GameServer.csproj apps/web-game/index.html content/onboarding.json scripts/validate-content.mjs art/manifest.json art/generated/realm16/web/soil0.webp packages/protocol tests/browser deploy/nginx/filemdf.site.conf; do
   [[ -e $f ]] || fail "Thiếu $f trong thư mục mã nguồn."
 done
 stage=$(mktemp -d)

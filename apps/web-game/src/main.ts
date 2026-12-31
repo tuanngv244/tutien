@@ -27,6 +27,7 @@ import "./entry.css";
 import "./palace.css";
 import "./journey.css";
 import "./realm.css";
+import { MovementSender } from "./joystick-motion";
 import { mountMobile } from "./mobile";
 import { fieldTasks, illustrate, investigation } from "./field-book";
 import { showModel, originFace } from "./wardrobe";
@@ -756,6 +757,7 @@ async function connect() {
           message.version < character.version
         )
           return;
+        scene.movementFrame(message.ackSeq, message.moveSpeed);
         town.signal(message.invitations, message.unread);
         if (message.field) {
           if (!message.field.self && message.version !== character.version)
@@ -876,11 +878,10 @@ async function connect() {
   }
 }
 byId("reconnect-button").addEventListener("click", () => void connect());
-let lastMove = -Infinity;
 function sendMove() {
   if (!connected || socket?.readyState !== WebSocket.OPEN || !scene) return;
-  lastMove = performance.now();
   const movement = scene.locked ? { x: 0, y: 0 } : scene.movement();
+  scene.sentMovement(seq + 1, movement, performance.now());
   socket.send(
     JSON.stringify({
       t: "input.move",
@@ -890,10 +891,8 @@ function sendMove() {
     }),
   );
 }
-// Coalesce pointer events and keep the heartbeat below the server input limit.
-setInterval(() => {
-  if (performance.now() - lastMove >= 75) sendMove();
-}, 40);
+const movementSender = new MovementSender(sendMove);
+setInterval(() => movementSender.heartbeat(), 25);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     scene?.stop();
@@ -1492,15 +1491,6 @@ document.addEventListener("keydown", (event) => {
 const stick = byId("touch-stick");
 let stickPointer: number | null = null;
 let stickBounds: DOMRect;
-let stickFrame = 0;
-function flushStick() {
-  if (stickFrame) return;
-  stickFrame = requestAnimationFrame(() => {
-    stickFrame = 0;
-    if (performance.now() - lastMove >= 42) sendMove();
-    else flushStick();
-  });
-}
 function moveStick(event: PointerEvent) {
   if (event.pointerId !== stickPointer) return;
   const rect = stickBounds;
@@ -1512,11 +1502,9 @@ function moveStick(event: PointerEvent) {
   x /= len;
   y /= len;
   scene.setTouch(x, y);
-  flushStick();
-  stick.firstElementChild!.setAttribute(
-    "style",
-    `transform:translate(${x * radius * 0.82}px,${y * radius * 0.82}px)`,
-  );
+  movementSender.request();
+  (stick.firstElementChild as HTMLElement).style.transform =
+    `translate3d(${x * radius * 0.82}px,${y * radius * 0.82}px,0)`;
 }
 stick.addEventListener("pointerdown", (event) => {
   if (stickPointer !== null || scene?.locked) return;
@@ -1527,9 +1515,12 @@ stick.addEventListener("pointerdown", (event) => {
 });
 stick.addEventListener("pointermove", moveStick);
 function releaseStick() {
-  if (stickPointer !== null) flushStick();
+  const held = stickPointer !== null;
   stickPointer = null;
-  scene?.setTouch(0, 0);
+  if (held) {
+    scene?.setTouch(0, 0);
+    movementSender.request();
+  }
   stick.firstElementChild!.removeAttribute("style");
 }
 for (const type of ["pointerup", "pointercancel", "lostpointercapture"])

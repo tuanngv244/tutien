@@ -285,9 +285,11 @@ public sealed partial class GameStore
                 cursor.Bulletin=state.AdminRevision;
                 if(changed)cursor.NextExpiry=state.Festivals.Where(f=>f.Until>now).Select(f=>f.Until).DefaultIfEmpty(long.MaxValue).Min();
             }
-            return new { bulletin, festivals, c.Journey.Room, invitations, unread, t = "snapshot", serverTick = TickNumber, ackSeq = movements.GetValueOrDefault(id)?.Seq ?? -1, c.X, c.Y, c.Hp, c.Mana, c.Version, c.TradeRevision, events=c.Journey.Events, encounter = c.Encounter with { }, region=c.Journey.Region, field=Field(c,full) };
+            return new { bulletin, festivals, c.Journey.Room, invitations, unread, t = "snapshot", serverTick = TickNumber, moveSpeed = MoveSpeed(c)*20, ackSeq = movements.GetValueOrDefault(id)?.Seq ?? -1, c.X, c.Y, c.Hp, c.Mana, c.Version, c.TradeRevision, events=c.Journey.Events, encounter = c.Encounter with { }, region=c.Journey.Region, field=Field(c,full) };
         }
     }
+
+    private double MoveSpeed(CharacterState c) => (c.Encounter.Response == "dodge" && c.Encounter.Recovery >= 8 ? 18 : c.Journey.Job=="escort" ? 9 : 10.5)*Stride(c);
 
     public void Tick()
     {
@@ -310,8 +312,7 @@ public sealed partial class GameStore
                 var world=Content.Worlds[Origin(c.OriginId).Lens];
                 var area=Content.Regions.GetValueOrDefault(c.Journey.Region);
                 var walls=area?.Obstacles??world.Obstacles;
-                var step = c.Encounter.Response == "dodge" && c.Encounter.Recovery >= 8 ? 18 : c.Journey.Job=="escort"? 9 : 10.5;
-                step*=Stride(c);
+                var step = MoveSpeed(c);
                 var x = Math.Clamp(c.X + move.Dx * step, 45, (area?.Width??world.Width) - 45);
                 var y = Math.Clamp(c.Y + move.Dy * step, 45, (area?.Height??world.Height) - 45);
                 var beforeX = c.X; var beforeY = c.Y;
